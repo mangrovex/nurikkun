@@ -1,4 +1,0 @@
-id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-caribe_plans.access_caribe_plan,access_caribe_plan,caribe_plans.model_caribe_plan,base.group_user,1,1,1,1
-caribe_plans.access_caribe_quintil,access_caribe_quintil,caribe_plans.model_caribe_quintil,base.group_user,1,1,1,1
-caribe_plans.access_caribe_taxes,access_caribe_taxes,caribe_plans.model_caribe_taxes,base.group_user,1,1,1,1
