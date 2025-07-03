@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="mws_api_res_config_settings_form" model="ir.ui.view">
+        <field name="name">res.config.settings.form (mws_api)</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="5"/>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//*[hasclass('oe_form_configuration')]" position="inside">
+                <div class="app_settings_block" data-string="mw_api" string="API" data-key="mw_api">
+                    <h2>API</h2>
+                    <div class="row mt16">
+                        <div class="col-xs-12 col-md-12 o_setting_box" id="api">
+                            <div class="o_setting_right_pane">
+                                <div class="content-group">
+                                    <div class="row mt16">
+                                        <label class="col-lg-5 o_light_label" for="mw_api_token_length"/>
+                                        <field name="mw_api_token_length"/>
+                                    </div>
+                                    <div class="row">
+                                        <label class="col-lg-5 o_light_label" for="mw_api_token_prefix"/>
+                                        <field name="mw_api_token_prefix"/>
+                                    </div>
+                                    <div class="row">
+                                        <label class="col-lg-5 o_light_label" for="mw_api_token_expire_hours"/>
+                                        <field name="mw_api_token_expire_hours"/>
+                                    </div>
+                                    <div class="row">
+                                        <label class="col-lg-5 o_light_label" for="mw_api_refresh_token_expire_hours"/>
+                                        <field name="mw_api_refresh_token_expire_hours"/>
+                                    </div>
+                                    <div class="row">
+                                        <label class="col-lg-5 o_light_label" for="mw_api_first_page_number"/>
+                                        <field name="mw_api_first_page_number"/>
+                                    </div>
+                                    <div class="row">
+                                        <label class="col-lg-5 o_light_label" for="mw_api_ensure_ascii"/>
+                                        <field name="mw_api_ensure_ascii"/>
+                                    </div>
+                                    <div class="row">
+                                        <label class="col-lg-5 o_light_label" for="mw_api_update_lang_from_header"/>
+                                        <field name="mw_api_update_lang_from_header"/>
+                                    </div>
+                                    <div class="row">
+                                        <label class="col-lg-5 o_light_label" for="mw_api_update_lang_param_name"/>
+                                        <field name="mw_api_update_lang_param_name"/>
+                                    </div>
+                                    <div class="row">
+                                        <label class="col-lg-5 o_light_label" for="mw_api_one_token_per_user"/>
+                                        <field name="mw_api_one_token_per_user"/>
+                                    </div>
+                                    <div class="row">
+                                        <label class="col-lg-5 o_light_label" for="mw_api_user_result_wrapper"/>
+                                        <field name="mw_api_user_result_wrapper"/>
+                                    </div>
+                                    <div class="row">
+                                        <label class="col-lg-5 o_light_label" for="mw_api_use_false_if_empty"/>
+                                        <field name="mw_api_use_false_if_empty"/>
+                                    </div>
+                                    <div class="row">
+                                        <label class="col-lg-5 o_light_label" for="mw_api_key_attachment_required"/>
+                                        <field name="mw_api_key_attachment_required"/>
+                                    </div>
+                                    <div class="row">
+                                        <label class="col-lg-5 o_light_label" for="mw_api_is_log_enabled"/>
+                                        <field name="mw_api_is_log_enabled"/>
+                                    </div>
+                                    <div class="row">
+                                        <label class="col-lg-5 o_light_label" for="mw_api_log_storage_days"/>
+                                        <field name="mw_api_log_storage_days"/>
+                                    </div>
+                                    <div class="row">
+                                        <label class="col-lg-5 o_light_label" for="mw_api_text_log_limit"/>
+                                        <field name="mw_api_text_log_limit"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="mws_api_res_config_settings_act_window" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_id" ref="mws_api_res_config_settings_form"/>
+        <field name="view_mode">form</field>
+        <field name="target">inline</field>
+        <field name="context">{'module': 'mw_api', }</field>
+    </record>
+
+    <menuitem id="mws_api_res_config_settings_menu" action="mws_api_res_config_settings_act_window"
+              parent="mw_api_settings_main_menu" name="Settings" sequence="0"/>
+</odoo>

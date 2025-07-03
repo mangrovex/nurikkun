@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template
+            id="external_standard_layout_images_template"
+            primary="True"
+            inherit_id="web.external_layout_standard"
+            priority="99"
+    >
+        <xpath expr="//div[contains(@t-attf-class, 'header')]" position="replace">
+            <div class="header">
+                <div class="row">
+                    <div class="col-12 mb4">
+                        <img
+                                t-if="company.mw_header_img"
+                                t-att-src="image_data_uri(company.mw_header_img)"
+                                class="header-full-image"
+                                alt="Logo_header"
+                        />
+                    </div>
+                </div>
+            </div>
+        </xpath>
+        <xpath expr="//div[contains(@t-attf-class, 'footer')]" position="replace">
+            <div class="footer o_standard_footer">
+                <div class="text-center">
+                    <ul class="list-inline mb4">
+                        <div class="row">
+                            <div class="col-12 mb4">
+                                <img
+                                        t-if="company.mw_footer_img"
+                                        t-att-src="image_data_uri(company.mw_footer_img)"
+                                        class="footer-image"
+                                        alt="Footer logo"
+                                />
+                            </div>
+                        </div>
+                    </ul>
+
+                    <div t-if="report_type == 'pdf' and display_name_in_footer" class="text-muted">
+                        <span t-out="o.name">(document name)</span>
+                    </div>
+                </div>
+
+            </div>
+        </xpath>
+
+    </template>
+
+
+</odoo>

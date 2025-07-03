@@ -1,0 +1,40 @@
+<odoo>
+
+        <record id="smart_olt_connector_view_tree" model="ir.ui.view" >
+            <field name="name">smart.olt.connector.view.tree</field>
+            <field name="model">smart.olt.connector</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name"/>
+                    <field name="url"/>
+                    <field name="description"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="smart_olt_connector_view_form" model="ir.ui.view">
+            <field name="name">smart.olt.connector.view.form</field>
+            <field name="model">smart.olt.connector</field>
+            <field name="arch" type="xml">
+                <form string="smart_olt Connector">
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                            <field name="active" widget="boolean_toggle"/>
+                            <field name="url"/>
+                            <field name="apiToken"/>
+                            <field name="description"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="smart_olt_connector_action" model="ir.actions.act_window">
+            <field name="name">SmartOlt Connector</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">smart.olt.connector</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+</odoo>

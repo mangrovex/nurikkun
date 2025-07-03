@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2025 Manexware S.A.
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+
+<odoo>
+
+    <record id="cable_caribe_plan_view_form" model="ir.ui.view" >
+        <field name="model">cable.caribe.plan</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <!-- TODO -->
+                </header>
+                <sheet>
+                    <!-- TODO -->
+                    <group>
+                        <field name="name"/>
+                        <field name="amount_duo"/>
+                        <field name="amount"/>
+                        <field name="tv_percent"/>
+                        <field name="sop_percent"/>
+                        <field name="internet_percent"/>
+
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" groups="base.group_user"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="cable_caribe_plan_view_search" model="ir.ui.view" >
+        <field name="model">cable.caribe.plan</field>
+        <field name="arch" type="xml">
+            <search>
+                <!-- TODO -->
+            </search>
+        </field>
+    </record>
+
+    <record id="cable_caribe_plan_view_tree" model="ir.ui.view" >
+        <field name="model">cable.caribe.plan</field>
+        <field name="arch" type="xml">
+            <tree>
+                <!-- TODO -->
+                <field name="name"/>
+                <field name="amount_duo"/>
+                <field name="amount"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="cable_caribe_plan_action" model="ir.actions.act_window" >
+        <field name="name">Caribe Plan</field> <!-- TODO -->
+        <field name="res_model">cable.caribe.plan</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[]</field>
+        <field name="context">{}</field>
+    </record>
+
+
+</odoo>
