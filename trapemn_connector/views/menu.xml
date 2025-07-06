@@ -2,96 +2,20 @@
 <odoo>
     <data>
 
-        <menuitem name="Wispro"
-                  id="menu_wispro_root"
-                  web_icon="smart_olt_connector,static/description/icon.png"
+        <menuitem name="Trapemn"
+                  id="menu_trapemn_root"
+                  web_icon="trapemn_connector,static/description/icon.png"
                   sequence="55">
-            <menuitem id="menu_wispro"
-                      name="Wispro"
-                      groups="group_streetfiber_user"
+            <menuitem id="menu_trapemn"
+                      name="trapemn"
+                      groups="base.group_user"
                       sequence="1">
-                <menuitem id="menu_contract_contract_customer"
-                          name="Contratos"
-                          groups="group_streetfiber_user"
-                          action="contract.action_customer_contract"
+                <menuitem id="menu_trapemn_connector"
+                          name="Connector TRAPEMN"
+                          action="trapemn_connector_action"
+                          groups="base.group_erp_manager"
                           sequence="1"/>
-                <menuitem id="menu_contract_contact_customer"
-                          name="Clientes"
-                          groups="group_streetfiber_user"
-                          action="streetfiber_action_contacts"
-                          sequence="2"/>
-                <menuitem id="menu_wispro_order"
-                          name="Orden de instalación"
-                          groups="group_streetfiber_user"
-                          action="wp_installation_order_action"
-                          sequence="3"/>
-            </menuitem>
-            <menuitem id="menu_wispro_conf"
-                      name="Configuración"
-                      groups="base.group_erp_manager"
-                      sequence="2">
-                <menuitem id="menu_wispro_sync_wizard"
-                              name="Importar Datos"
-                              action="wispro_sync_action"
-                              sequence="1"/>
-                <menuitem id="menu_wispro_wp_conf"
-                          name="WISPRO"
-                          groups="base.group_erp_manager"
-                          sequence="2">
-                    <menuitem id="menu_wispro_connector"
-                              name="Connector Wispro"
-                              action="wispro_odoo_connector_action"
-                              groups="base.group_erp_manager"
-                              sequence="2"/>
-                    <menuitem id="product_product_menu_sellable"
-                              name="Planes"
-                              action="account.product_product_action_sellable"
-                              sequence="4"/>
-                    <menuitem id="menu_account_customer"
-                              name="Clientes"
-                              action="account.res_partner_action_customer"
-                              sequence="5"/>
-                    <menuitem id="menu_wispro_employee"
-                              name="Empleados"
-                              action="wispro_employee_form_view_act_window"
-                              sequence="6"/>
-                    <menuitem id="menu_wispro_nodes"
-                              name="Nodos"
-                              action="wispro_nodes_form_view_act_window"
-                              sequence="7"/>
-                    <menuitem id="menu_wispro_naps"
-                              name="NAPS"
-                              action="wispro_naps_form_view_act_window"
-                              sequence="8"/>
-                    <menuitem id="menu_wispro_coverages"
-                              name="COVERAGES"
-                              action="wispro_coverages_form_view_act_window"
-                              sequence="9"/>
-                    <menuitem id="menu_wispro_feedback"
-                              name="Feedback"
-                              action="feedback_action"
-                              sequence="10"/>
-                    <menuitem id="menu_wispro_gps"
-                              name="GPS"
-                              action="gps_point_attributes_action"
-                              sequence="11"/>
-
-                </menuitem>
-                <menuitem id="menu_wispro_tr_conf"
-                          name="TRAPEMN"
-                          groups="base.group_erp_manager"
-                          sequence="3">
-                    <menuitem id="menu_trapemn_connector"
-                              name="Connector TRAPEMN"
-                              action="trapemn_odoo_connector_action"
-                              groups="base.group_erp_manager"
-                              sequence="1"/>
-                    <menuitem id="menu_trapemn_sync_wizard"
-                              name="Importar Datos clientes"
-                              sequence="2"/>
-                </menuitem>
             </menuitem>
         </menuitem>
-
     </data>
 </odoo>
