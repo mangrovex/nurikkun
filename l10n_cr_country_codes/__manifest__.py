@@ -1,10 +1,10 @@
 {
     'name': 'Códigos País para Facturación electrónica Costa Rica',
-    'version': '17.0.1.0.0',
-    'author': 'Odoo CR',
+    'version': '17.0.0.0.0',
+    'author': 'Singulary',
     'license': 'AGPL-3',
-    'website': 'https://github.com/odoocr',
-    'category': 'Account',
+    'website': 'https://singulary.online',
+    'category': 'Hidden',
     'description': '''Códigos País para Facturación electrónica Costa Rica.''',
     'depends': [
         'base',
@@ -22,6 +22,5 @@
         'views/res_company_views.xml',
         'views/res_partner_views.xml',
     ],
-    # "pre_init_hook": "pre_init_hook",
     'installable': True,
 }

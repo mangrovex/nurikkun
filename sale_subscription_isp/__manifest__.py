@@ -1,0 +1,28 @@
+# Copyright 2025 Manexware S.A.
+# License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
+
+{
+    'name': 'ISP Subscription Automation',
+    'summary': """Automatiza activación y suspensión de servicios para ISP vía SmartOLT.
+        Módulo para definir planes de ventas, con esta información se genera las lineas del pedido""",
+    'version': '17.0.1.0.0',
+    'license': 'AGPL-3',
+    'author': 'Manexware S.A.',
+    'category': 'Subscription',
+    'website': 'www.manexware.com',
+    'depends': ['sale','sale_subscription'],
+    'data': [
+        'security/ir.model.access.csv',
+        'data/cc_isp_quintil_data.xml',
+        'data/cc_isp_plan_data.xml',
+        'data/cc_isp_taxes_data.xml',
+        'data/isp_product_data.xml',
+        'views/cc_isp_quintil_views.xml',
+        'views/cc_isp_plan_views.xml',
+        'views/cc_isp_taxes_views.xml',
+        'views/sale_order_views.xml',
+        'views/cc_isp_menu.xml',
+    ],
+    'demo': [
+    ],
+}

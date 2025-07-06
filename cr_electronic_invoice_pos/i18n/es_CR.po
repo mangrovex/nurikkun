@@ -4,11 +4,11 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 14.0-20220204\n"
+"Project-Id-Version: Odoo Server 17.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-04-11 21:19+0000\n"
-"PO-Revision-Date: 2022-04-11 21:19+0000\n"
-"Last-Translator: Norlan Ruiz<ruiznorlan@gmail.com>\n"
+"POT-Creation-Date: 2025-02-27 22:31+0000\n"
+"PO-Revision-Date: 2025-02-27 22:31+0000\n"
+"Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -71,7 +71,7 @@ msgid ""
 "        <p></p>\n"
 "    </div>\n"
 "</div>\n"
-"            "
+"                    "
 msgstr ""
 "\n"
 "<div style=\"font-family: 'Lucica Grande', Ubuntu, Arial, Verdana, sans-serif; font-size: 12px; color: rgb(34, 34, 34); background-color: #FFF; \">\n"
@@ -129,47 +129,126 @@ msgstr ""
 "            "
 
 #. module: cr_electronic_invoice_pos
-#: code:addons/cr_electronic_invoice_pos/models/electronic_invoice.py:0
+#: model:ir.model.fields,field_description:cr_electronic_invoice_pos.field_pos_payment_method__account_payment_method_id
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice_pos.pos_payment_method_form
+msgid "Accounting Payment Method"
+msgstr "Método de pago contable"
+
+
+#. module: cr_electronic_invoice_pos
+#. odoo-python
+#: code:addons/cr_electronic_invoice_pos/models/pos_order.py:0
+#: code:addons/cr_electronic_invoice_pos/models/pos_order.py:0
 #, python-format
 msgid " REFUND"
 msgstr "REEMBOLSO"
 
 #. module: cr_electronic_invoice_pos
-#: model:mail.template,subject:cr_electronic_invoice_pos.email_template_pos_invoice
-msgid "${object.company_id.name|safe} Invoice (Ref ${object.number or 'n/a'})"
-msgstr ""
-"${object.company_id.name|safe} Factura (Ref ${object.number or 'n/a'})"
+#: model:ir.actions.report,print_report_name:cr_electronic_invoice_pos.pos_orders
+msgid "'POS Order - %s' % (object.name)"
+msgstr "'Orden de Punto de Venta - %s' % (object.name)"
 
 #. module: cr_electronic_invoice_pos
-#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice_pos.pos_order_report
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice_pos.res_config_settings_view_form
+msgid "<span class=\"o_form_label\">Sequences:</span>"
+msgstr "<span class=\"o_form_label\">Secuencias:</span>"
+
+#. module: cr_electronic_invoice_pos
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice_pos.pos_order_report_document
+msgid "<span>Amount Tax</span>"
+msgstr "<span>Monto de Impuesto</span>"
+
+#. module: cr_electronic_invoice_pos
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice_pos.pos_order_report_document
+msgid "<span>Amount Total</span>"
+msgstr "<span>Monto Total</span>"
+
+#. module: cr_electronic_invoice_pos
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice_pos.pos_order_report_document
 msgid ""
-"<br/>\n"
-"                            Cédula:"
+"<span>Autorizada mediante resolución N° DGT-R-033-2019 del 20 de junio de "
+"2019.</span>"
 msgstr ""
 
 #. module: cr_electronic_invoice_pos
-#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice_pos.pos_order_report
-msgid ""
-"<br/>\n"
-"                            Teléfono:"
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice_pos.pos_order_report_document
+msgid "<span>Customer</span>"
+msgstr "<span>Cliente</span>"
+
+#. module: cr_electronic_invoice_pos
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice_pos.pos_order_report_document
+msgid "<span>Description</span>"
+msgstr "<span>Descripción</span>"
+
+#. module: cr_electronic_invoice_pos
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice_pos.pos_order_report_document
+msgid "<span>Disc.%</span>"
+msgstr "<span>Desc.%</span>"
+
+#. module: cr_electronic_invoice_pos
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice_pos.pos_order_report_document
+msgid "<span>Lot</span>"
+msgstr "<span>Lote</span>"
+
+#. module: cr_electronic_invoice_pos
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice_pos.pos_order_report_document
+msgid "<span>Quantity</span>"
+msgstr "<span>Cantidad</span>"
+
+#. module: cr_electronic_invoice_pos
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice_pos.pos_order_report_document
+msgid "<span>Subtotal</span>"
 msgstr ""
 
 #. module: cr_electronic_invoice_pos
-#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice_pos.pos_order_report
-msgid ""
-"<br/>\n"
-"                            Versión Documento: 4.3<br/>"
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice_pos.pos_order_report_document
+msgid "<span>Summary</span>"
+msgstr "<span>Resumen</span>"
+
+#. module: cr_electronic_invoice_pos
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice_pos.pos_order_report_document
+msgid "<span>Taxes</span>"
+msgstr "<span>Impuestos</span>"
+
+#. module: cr_electronic_invoice_pos
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice_pos.pos_order_report_document
+msgid "<span>Total</span>"
 msgstr ""
 
 #. module: cr_electronic_invoice_pos
-#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice_pos.pos_order_report
-msgid "<strong>IVA y Servicio incluidos</strong>"
-msgstr ""
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice_pos.pos_order_report_document
+msgid "<span>Unit Price</span>"
+msgstr "<span>Precio Unitario</span>"
 
 #. module: cr_electronic_invoice_pos
-#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice_pos.pos_order_report
-msgid "<strong>Total</strong>"
-msgstr ""
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice_pos.pos_order_report_document
+msgid "<strong>Customer Code:</strong>"
+msgstr "<strong>Código del Cliente:</strong>"
+
+#. module: cr_electronic_invoice_pos
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice_pos.pos_order_report_document
+msgid "<strong>Date:</strong>"
+msgstr "<strong>Fecha:</strong>"
+
+#. module: cr_electronic_invoice_pos
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice_pos.pos_order_report_document
+msgid "<strong>Electronic Number:</strong>"
+msgstr "<strong>Número Electrónico:</strong>"
+
+#. module: cr_electronic_invoice_pos
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice_pos.pos_order_report_document
+msgid "<strong>Electronic consecutive:</strong>"
+msgstr "<strong>Consecutivo Electrónico:</strong>"
+
+#. module: cr_electronic_invoice_pos
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice_pos.pos_order_report_document
+msgid "<strong>Issuance Date:</strong>"
+msgstr "<strong>Fecha de Emisión:</strong>"
+
+#. module: cr_electronic_invoice_pos
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice_pos.pos_order_report_document
+msgid "<strong>Reference:</strong>"
+msgstr "<strong>Referencia:</strong>"
 
 #. module: cr_electronic_invoice_pos
 #: model:ir.model.fields.selection,name:cr_electronic_invoice_pos.selection__pos_order__state_tributacion__aceptado
@@ -192,19 +271,15 @@ msgid "Attachment Count"
 msgstr "Recuento de archivos adjuntos"
 
 #. module: cr_electronic_invoice_pos
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice_pos.pos_order_report_document
+msgid "Authorization Type"
+msgstr "Tipo de Autorización"
+
+#. module: cr_electronic_invoice_pos
 #: model:ir.model.fields,field_description:cr_electronic_invoice_pos.field_pos_config__sucursal
+#: model:ir.model.fields,field_description:cr_electronic_invoice_pos.field_res_config_settings__sucursal
 msgid "Branch"
 msgstr "Sucursal"
-
-#. module: cr_electronic_invoice_pos
-#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice_pos.pos_order_report
-msgid "Cajero:"
-msgstr ""
-
-#. module: cr_electronic_invoice_pos
-#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice_pos.pos_order_report
-msgid "Cant"
-msgstr ""
 
 #. module: cr_electronic_invoice_pos
 #: model:pos.payment.method,name:cr_electronic_invoice_pos.PaymentMethods_3
@@ -212,21 +287,58 @@ msgid "Cheque"
 msgstr ""
 
 #. module: cr_electronic_invoice_pos
-#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice_pos.pos_order_report
-msgid "Clave Numérica:"
-msgstr ""
-
-#. module: cr_electronic_invoice_pos
-#. openerp-web
-#: code:addons/cr_electronic_invoice_pos/static/src/xml/pos.xml:0
+#. odoo-javascript
+#: code:addons/cr_electronic_invoice_pos/static/src/xml/custom_orderReceipt.xml:0
 #, python-format
-msgid "Clave:"
-msgstr ""
+msgid "Document Type:"
+msgstr "Tipo Documento:"
 
 #. module: cr_electronic_invoice_pos
-#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice_pos.pos_order_report
-msgid "Cliente:"
-msgstr ""
+#. odoo-javascript
+#: code:addons/cr_electronic_invoice_pos/static/src/xml/custom_orderReceipt.xml:0
+#, python-format
+msgid "Electronic Invoice"
+msgstr "Factura Electrónica"
+
+#. module: cr_electronic_invoice_pos
+#. odoo-javascript
+#: code:addons/cr_electronic_invoice_pos/static/src/xml/custom_orderReceipt.xml:0
+#, python-format
+msgid "Electronic Ticket"
+msgstr "Tiquete Electrónico"
+
+#. module: cr_electronic_invoice_pos
+#. odoo-javascript
+#: code:addons/cr_electronic_invoice_pos/static/src/xml/custom_orderReceipt.xml:0
+#, python-format
+msgid "Key:"
+msgstr "Clave:"
+
+#. module: cr_electronic_invoice_pos
+#. odoo-javascript
+#: code:addons/cr_electronic_invoice_pos/static/src/xml/custom_orderReceipt.xml:0
+#, python-format
+msgid "Consecutive:"
+msgstr "Consecutivo:"
+
+#. module: cr_electronic_invoice_pos
+#. odoo-javascript
+#: code:addons/cr_electronic_invoice_pos/static/src/xml/custom_orderReceipt.xml:0
+#, python-format
+msgid "Customer:"
+msgstr "Cliente:"
+
+#. module: cr_electronic_invoice_pos
+#. odoo-javascript
+#: code:addons/cr_electronic_invoice_pos/static/src/xml/custom_orderReceipt.xml:0
+#, python-format
+msgid "Email:"
+msgstr "Correo:"
+
+#. module: cr_electronic_invoice_pos
+#: model:ir.model,name:cr_electronic_invoice_pos.model_res_config_settings
+msgid "Config Settings"
+msgstr "Ajustes de configuración"
 
 #. module: cr_electronic_invoice_pos
 #: model:ir.model.fields,field_description:cr_electronic_invoice_pos.field_pos_order__sequence
@@ -234,42 +346,29 @@ msgid "Consecutive"
 msgstr "Consecutivo"
 
 #. module: cr_electronic_invoice_pos
-#. openerp-web
-#: code:addons/cr_electronic_invoice_pos/static/src/xml/pos.xml:0
-#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice_pos.pos_order_report
-#, python-format
-msgid "Consecutivo:"
-msgstr ""
-
-#. module: cr_electronic_invoice_pos
 #: model:ir.actions.server,name:cr_electronic_invoice_pos.ir_cron_consultahacienda_pos_ir_actions_server
 #: model:ir.cron,cron_name:cr_electronic_invoice_pos.ir_cron_consultahacienda_pos
-#: model:ir.cron,name:cr_electronic_invoice_pos.ir_cron_consultahacienda_pos
 msgid "Consulta Hacienda POS"
 msgstr ""
 
 #. module: cr_electronic_invoice_pos
-#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice_pos.view_pos_config_electronic_invoice_form
-msgid "Crear Secuencias"
-msgstr ""
+#: model:ir.model.fields,field_description:cr_electronic_invoice_pos.field_pos_config__default_partner_id
+#: model:ir.model.fields,field_description:cr_electronic_invoice_pos.field_res_config_settings__pos_default_partner_id
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice_pos.res_config_settings_view_form
+msgid "Default Customer"
+msgstr "Cliente Predeterminado"
 
 #. module: cr_electronic_invoice_pos
-#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice_pos.pos_order_report
-msgid "Cédula:"
-msgstr ""
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice_pos.res_config_settings_view_form
+msgid "Create Sequences"
+msgstr "Crear Secuencias"
 
-#. module: cr_electronic_invoice_pos
-#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice_pos.pos_order_report
-msgid "Descripción"
-msgstr ""
-
-#. module: cr_electronic_invoice_pos
-#: model:ir.model.fields,field_description:cr_electronic_invoice_pos.field_account_journal__display_name
-#: model:ir.model.fields,field_description:cr_electronic_invoice_pos.field_pos_config__display_name
-#: model:ir.model.fields,field_description:cr_electronic_invoice_pos.field_pos_order__display_name
-#: model:ir.model.fields,field_description:cr_electronic_invoice_pos.field_pos_payment_method__display_name
-msgid "Display Name"
-msgstr "Mostrar nombre"
+#. module: point_of_sale
+#. odoo-javascript
+#: code:addons/point_of_sale/static/src/app/screens/receipt_screen/receipt/order_receipt.xml:0
+#, python-format
+msgid "CHANGE"
+msgstr "VUELTO"
 
 #. module: cr_electronic_invoice_pos
 #: model:ir.model.fields,field_description:cr_electronic_invoice_pos.field_pos_order__economic_activity_id
@@ -283,29 +382,42 @@ msgstr ""
 
 #. module: cr_electronic_invoice_pos
 #: model:ir.model.fields.selection,name:cr_electronic_invoice_pos.selection__pos_order__tipo_documento__nc
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice_pos.pos_order_report_document
 msgid "Electronic Credit Note"
 msgstr "Nota de Crédito Electrónica"
 
 #. module: cr_electronic_invoice_pos
 #: model:ir.model.fields,field_description:cr_electronic_invoice_pos.field_pos_config__NC_sequence_id
+#: model:ir.model.fields,field_description:cr_electronic_invoice_pos.field_res_config_settings__NC_sequence_id
 msgid "Electronic Credit Note Sequence"
 msgstr "Secuencia de Nota de Crédito Electrónica"
 
 #. module: cr_electronic_invoice_pos
 #: model:ir.model.fields.selection,name:cr_electronic_invoice_pos.selection__pos_order__tipo_documento__fe
-#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice_pos.view_pos_config_electronic_invoice_form
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice_pos.pos_order_report_document
 msgid "Electronic Invoice"
 msgstr "Factura Electrónica"
 
 #. module: cr_electronic_invoice_pos
 #: model:ir.model.fields,field_description:cr_electronic_invoice_pos.field_pos_config__FE_sequence_id
+#: model:ir.model.fields,field_description:cr_electronic_invoice_pos.field_res_config_settings__FE_sequence_id
 msgid "Electronic Invoice Sequence"
 msgstr "Secuencia de Factura Electrónica"
+
+#. module: cr_electronic_invoice_pos
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice_pos.res_config_settings_view_form
+msgid "Electronic Invoicing Costa Rica"
+msgstr "Factura Electrónica de Costa Rica"
 
 #. module: cr_electronic_invoice_pos
 #: model:ir.model.fields,field_description:cr_electronic_invoice_pos.field_pos_order__number_electronic
 msgid "Electronic Number"
 msgstr "Número Electrónico"
+
+#. module: cr_electronic_invoice_pos
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice_pos.pos_order_report_document
+msgid "Electronic Receipt"
+msgstr "Tiquete Electrónico"
 
 #. module: cr_electronic_invoice_pos
 #: model:ir.model.fields.selection,name:cr_electronic_invoice_pos.selection__pos_order__tipo_documento__te
@@ -314,6 +426,7 @@ msgstr "Tiquete Electrónico"
 
 #. module: cr_electronic_invoice_pos
 #: model:ir.model.fields,field_description:cr_electronic_invoice_pos.field_pos_config__TE_sequence_id
+#: model:ir.model.fields,field_description:cr_electronic_invoice_pos.field_res_config_settings__TE_sequence_id
 msgid "Electronic Ticket Sequence"
 msgstr "Secuencia de Tiquete Electrónico"
 
@@ -323,10 +436,12 @@ msgid "Email state"
 msgstr "Estado del correo electrónico"
 
 #. module: cr_electronic_invoice_pos
-#: code:addons/cr_electronic_invoice_pos/models/electronic_invoice.py:0
-#: code:addons/cr_electronic_invoice_pos/models/electronic_invoice.py:0
-#: code:addons/cr_electronic_invoice_pos/models/electronic_invoice.py:0
-#: code:addons/cr_electronic_invoice_pos/models/electronic_invoice.py:0
+#. odoo-python
+#: code:addons/cr_electronic_invoice_pos/models/pos_order.py:0
+#: code:addons/cr_electronic_invoice_pos/models/pos_order.py:0
+#: code:addons/cr_electronic_invoice_pos/models/pos_order.py:0
+#: code:addons/cr_electronic_invoice_pos/models/pos_order.py:0
+#: code:addons/cr_electronic_invoice_pos/models/pos_order.py:0
 #: model:ir.model.fields.selection,name:cr_electronic_invoice_pos.selection__pos_order__state_tributacion__error
 #, python-format
 msgid "Error"
@@ -340,12 +455,22 @@ msgstr ""
 #. module: cr_electronic_invoice_pos
 #: model_terms:ir.ui.view,arch_db:cr_electronic_invoice_pos.view_pos_order_electronic_invoice_filter
 msgid "Estado Tributacion"
-msgstr ""
+msgstr "Estado Tributación"
 
 #. module: cr_electronic_invoice_pos
-#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice_pos.pos_order_report
-msgid "FACTURA ELECTRÓNICA"
-msgstr ""
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice_pos.pos_order_report_document
+msgid "Exoneration Issuer"
+msgstr "Emisor de Exoneración"
+
+#. module: cr_electronic_invoice_pos
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice_pos.pos_order_report_document
+msgid "Exoneration Number"
+msgstr "Número de Exoneración"
+
+#. module: cr_electronic_invoice_pos
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice_pos.pos_order_report_document
+msgid "Expiration Date"
+msgstr "Fecha de Expiración"
 
 #. module: cr_electronic_invoice_pos
 #: model:ir.model.fields,field_description:cr_electronic_invoice_pos.field_pos_order__state_tributacion
@@ -355,13 +480,8 @@ msgstr "Estado FE"
 #. module: cr_electronic_invoice_pos
 #: model:mail.template,report_name:cr_electronic_invoice_pos.email_template_pos_invoice
 msgid ""
-"FE_${(object.number_electronic or '').replace('/','_')}_${object.state == "
-"'draft' and 'draft' or ''}"
-msgstr ""
-
-#. module: cr_electronic_invoice_pos
-#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice_pos.pos_order_report
-msgid "Fecha:"
+"FE_{{(object.number_electronic or '').replace('/','_')}}_{{object.state == "
+"'draft' and 'draft' or ''}}"
 msgstr ""
 
 #. module: cr_electronic_invoice_pos
@@ -370,26 +490,17 @@ msgid "Followers"
 msgstr "Seguidores"
 
 #. module: cr_electronic_invoice_pos
-#: model:ir.model.fields,field_description:cr_electronic_invoice_pos.field_pos_order__message_channel_ids
-msgid "Followers (Channels)"
-msgstr "Seguidores (Canales)"
-
-#. module: cr_electronic_invoice_pos
 #: model:ir.model.fields,field_description:cr_electronic_invoice_pos.field_pos_order__message_partner_ids
 msgid "Followers (Partners)"
 msgstr "Seguidores (Socios)"
 
 #. module: cr_electronic_invoice_pos
-#: model:ir.model.fields,field_description:cr_electronic_invoice_pos.field_account_journal__id
-#: model:ir.model.fields,field_description:cr_electronic_invoice_pos.field_pos_config__id
-#: model:ir.model.fields,field_description:cr_electronic_invoice_pos.field_pos_order__id
-#: model:ir.model.fields,field_description:cr_electronic_invoice_pos.field_pos_payment_method__id
-msgid "ID"
-msgstr "Identificación"
+#: model:ir.model.fields,field_description:cr_electronic_invoice_pos.field_pos_order__has_message
+msgid "Has Message"
+msgstr "Tiene mensaje"
 
 #. module: cr_electronic_invoice_pos
 #: model:ir.model.fields,help:cr_electronic_invoice_pos.field_pos_order__message_needaction
-#: model:ir.model.fields,help:cr_electronic_invoice_pos.field_pos_order__message_unread
 msgid "If checked, new messages require your attention."
 msgstr "Si está marcado, los nuevos mensajes requieren su atención. "
 
@@ -410,6 +521,11 @@ msgid "Is Follower"
 msgstr "Es seguidor"
 
 #. module: cr_electronic_invoice_pos
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice_pos.pos_order_report_document
+msgid "Issue Date"
+msgstr "Fecha de Emisión"
+
+#. module: cr_electronic_invoice_pos
 #: model:ir.model.fields,field_description:cr_electronic_invoice_pos.field_pos_order__date_issuance
 msgid "Issue date"
 msgstr "Fecha de emisión"
@@ -423,14 +539,6 @@ msgstr "Diario"
 #: model:ir.model.constraint,message:cr_electronic_invoice_pos.constraint_pos_order_number_electronic_uniq
 msgid "La clave de comprobante debe ser única"
 msgstr ""
-
-#. module: cr_electronic_invoice_pos
-#: model:ir.model.fields,field_description:cr_electronic_invoice_pos.field_account_journal____last_update
-#: model:ir.model.fields,field_description:cr_electronic_invoice_pos.field_pos_config____last_update
-#: model:ir.model.fields,field_description:cr_electronic_invoice_pos.field_pos_order____last_update
-#: model:ir.model.fields,field_description:cr_electronic_invoice_pos.field_pos_payment_method____last_update
-msgid "Last Modified on"
-msgstr "Última modificación el"
 
 #. module: cr_electronic_invoice_pos
 #: model:ir.model.fields,field_description:cr_electronic_invoice_pos.field_pos_order__message_main_attachment_id
@@ -448,18 +556,8 @@ msgid "Messages"
 msgstr "Mensajes"
 
 #. module: cr_electronic_invoice_pos
-#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice_pos.pos_order_report
-msgid "Monto"
-msgstr ""
-
-#. module: cr_electronic_invoice_pos
 #: model:ir.model,name:cr_electronic_invoice_pos.model_pos_payment_method
 msgid "Métodos de pago POS"
-msgstr ""
-
-#. module: cr_electronic_invoice_pos
-#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice_pos.pos_order_report
-msgid "NOTA DE CRÉDITO ELECTRÓNICA"
 msgstr ""
 
 #. module: cr_electronic_invoice_pos
@@ -493,21 +591,18 @@ msgid "Number of messages with delivery error"
 msgstr "Número de mensajes con error de entrega"
 
 #. module: cr_electronic_invoice_pos
-#: model:ir.model.fields,help:cr_electronic_invoice_pos.field_pos_order__message_unread_counter
-msgid "Number of unread messages"
-msgstr "Número de mensajes no leídos"
-
-#. module: cr_electronic_invoice_pos
 #: model:pos.payment.method,name:cr_electronic_invoice_pos.PaymentMethods_99
 msgid "Otros (se debe indicar el medio de pago)"
 msgstr ""
 
 #. module: cr_electronic_invoice_pos
-#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice_pos.pos_order_report
-msgid "Pago"
-msgstr ""
+#: model:mail.template,name:cr_electronic_invoice_pos.email_template_pos_invoice
+msgid "POS Invoice - Send by Email"
+msgstr "Factura de PdV - Enviar por Correo"
 
 #. module: cr_electronic_invoice_pos
+#: model:ir.model.fields,field_description:cr_electronic_invoice_pos.field_pos_order__payment_methods_id
+#: model:ir.model.fields,field_description:cr_electronic_invoice_pos.field_account_bank_statement_import_journal_creation__payment_method_id
 #: model:ir.model.fields,field_description:cr_electronic_invoice_pos.field_account_journal__payment_method_id
 msgid "Payment Methods"
 msgstr "Métodos de pago"
@@ -520,17 +615,22 @@ msgstr "Configuración del TPV"
 #. module: cr_electronic_invoice_pos
 #: model:ir.model,name:cr_electronic_invoice_pos.model_pos_order
 msgid "Point of Sale Orders"
-msgstr "Pedidos del TPV"
+msgstr "Pedidos del Punto de venta"
+
+#. module: cr_electronic_invoice_pos
+#: model:ir.model,name:cr_electronic_invoice_pos.model_pos_payment_method
+msgid "Point of Sale Payment Methods"
+msgstr "Métodos de pago del Punto de venta"
+
+#. module: cr_electronic_invoice_pos
+#: model:ir.model,name:cr_electronic_invoice_pos.model_pos_session
+msgid "Point of Sale Session"
+msgstr "Sesión del Punto de venta"
 
 #. module: cr_electronic_invoice_pos
 #: model:ir.actions.report,name:cr_electronic_invoice_pos.pos_orders
 msgid "PosOrders"
-msgstr "Ordenes del PdV"
-
-#. module: cr_electronic_invoice_pos
-#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice_pos.pos_order_report
-msgid "Precio"
-msgstr ""
+msgstr "Ordenes del Punto de venta"
 
 #. module: cr_electronic_invoice_pos
 #: model:ir.model.fields.selection,name:cr_electronic_invoice_pos.selection__pos_order__state_tributacion__procesando
@@ -560,7 +660,6 @@ msgstr "Recibido"
 #. module: cr_electronic_invoice_pos
 #: model:ir.actions.server,name:cr_electronic_invoice_pos.ir_cron_reenvia_correos_pos_ir_actions_server
 #: model:ir.cron,cron_name:cr_electronic_invoice_pos.ir_cron_reenvia_correos_pos
-#: model:ir.cron,name:cr_electronic_invoice_pos.ir_cron_reenvia_correos_pos
 msgid "Reenvia Correos POS"
 msgstr ""
 
@@ -585,12 +684,8 @@ msgid "Rejected2"
 msgstr "Rechazado2"
 
 #. module: cr_electronic_invoice_pos
-#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice_pos.pos_order_report
-msgid "Res DGT-R-033-2019 del 20 / 06 / 2019"
-msgstr ""
-
-#. module: cr_electronic_invoice_pos
-#: code:addons/cr_electronic_invoice_pos/models/electronic_invoice.py:0
+#. odoo-python
+#: code:addons/cr_electronic_invoice_pos/models/pos_order.py:0
 #, python-format
 msgid "Return Products"
 msgstr "Devolver productos"
@@ -599,21 +694,6 @@ msgstr "Devolver productos"
 #: model:ir.model.fields,field_description:cr_electronic_invoice_pos.field_pos_order__message_has_sms_error
 msgid "SMS Delivery error"
 msgstr "Error de entrega de SMS"
-
-#. module: cr_electronic_invoice_pos
-#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice_pos.view_pos_config_electronic_invoice_form
-msgid "Secuencia de Facturas Electrónicas"
-msgstr ""
-
-#. module: cr_electronic_invoice_pos
-#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice_pos.view_pos_config_electronic_invoice_form
-msgid "Secuencia de Notas de Crédito Electrónicas"
-msgstr ""
-
-#. module: cr_electronic_invoice_pos
-#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice_pos.view_pos_config_electronic_invoice_form
-msgid "Secuencia de Tiquetes Electrónicos"
-msgstr ""
 
 #. module: cr_electronic_invoice_pos
 #: model:ir.model.fields.selection,name:cr_electronic_invoice_pos.selection__pos_order__state_email__sent
@@ -634,19 +714,14 @@ msgstr ""
 "Hacienda"
 
 #. module: cr_electronic_invoice_pos
-#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice_pos.view_pos_config_electronic_invoice_form
-msgid "Sucursal"
-msgstr ""
-
-#. module: cr_electronic_invoice_pos
-#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice_pos.pos_order_report
-msgid "TIQUETE ELECTRÓNICO"
-msgstr ""
-
-#. module: cr_electronic_invoice_pos
 #: model:pos.payment.method,name:cr_electronic_invoice_pos.PaymentMethods_2
 msgid "Tarjeta"
 msgstr ""
+
+#. module: cr_electronic_invoice_pos
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice_pos.pos_order_report_document
+msgid "Tax ID"
+msgstr "Identificación"
 
 #. module: cr_electronic_invoice_pos
 #: model:ir.model.fields,field_description:cr_electronic_invoice_pos.field_pos_order__xml_respuesta_tributacion
@@ -660,17 +735,28 @@ msgstr "Nombre de archivo XML Respuesta Tributación"
 
 #. module: cr_electronic_invoice_pos
 #: model:ir.model.fields,field_description:cr_electronic_invoice_pos.field_pos_config__terminal
-#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice_pos.view_pos_config_electronic_invoice_form
+#: model:ir.model.fields,field_description:cr_electronic_invoice_pos.field_res_config_settings__terminal
 msgid "Terminal"
 msgstr ""
 
 #. module: cr_electronic_invoice_pos
 #: model:ir.model.fields,help:cr_electronic_invoice_pos.field_pos_config__terminal
+#: model:ir.model.fields,help:cr_electronic_invoice_pos.field_res_config_settings__terminal
 msgid "Terminal number"
-msgstr ""
+msgstr "Número de Terminal"
 
 #. module: cr_electronic_invoice_pos
-#: code:addons/cr_electronic_invoice_pos/models/electronic_invoice.py:0
+#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice_pos.res_config_settings_view_form
+msgid ""
+"This will be the default customer in receipt for electronic tickets when "
+"name is not needed."
+msgstr ""
+"Este será el cliente predeterminado que se utiliza en los recibos cuando "
+"no se haya seleccionado un cliente."
+
+#. module: cr_electronic_invoice_pos
+#. odoo-python
+#: code:addons/cr_electronic_invoice_pos/models/pos_order.py:0
 #, python-format
 msgid ""
 "To return product(s), you need to open a session that will be used to "
@@ -683,19 +769,8 @@ msgid "Transferencia – depósito"
 msgstr ""
 
 #. module: cr_electronic_invoice_pos
-#: model:ir.model.fields,field_description:cr_electronic_invoice_pos.field_pos_order__message_unread
-msgid "Unread Messages"
-msgstr "Mensajes no leídos"
-
-#. module: cr_electronic_invoice_pos
-#: model:ir.model.fields,field_description:cr_electronic_invoice_pos.field_pos_order__message_unread_counter
-msgid "Unread Messages Counter"
-msgstr "Contador de mensajes no leídos"
-
-#. module: cr_electronic_invoice_pos
 #: model:ir.actions.server,name:cr_electronic_invoice_pos.ir_cron_valida_hacienda_pos_ir_actions_server
 #: model:ir.cron,cron_name:cr_electronic_invoice_pos.ir_cron_valida_hacienda_pos
-#: model:ir.cron,name:cr_electronic_invoice_pos.ir_cron_valida_hacienda_pos
 msgid "Valida Hacienda POS"
 msgstr ""
 
@@ -725,17 +800,14 @@ msgid "XML receipt filename"
 msgstr "Nombre del comprobante XML"
 
 #. module: cr_electronic_invoice_pos
-#: code:addons/cr_electronic_invoice_pos/models/electronic_invoice.py:0
+#. odoo-python
+#: code:addons/cr_electronic_invoice_pos/models/pos_order.py:0
 #, python-format
 msgid "Ya recibido anteriormente, se pasa a consultar"
 msgstr ""
 
 #. module: cr_electronic_invoice_pos
-#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice_pos.view_pos_config_electronic_invoice_form
-msgid "e.g. 1"
+#: model:mail.template,subject:cr_electronic_invoice_pos.email_template_pos_invoice
+msgid "{{object.company_id.name}} Invoice (Ref {{object.number or 'n/a'}})"
 msgstr ""
-
-#. module: cr_electronic_invoice_pos
-#: model_terms:ir.ui.view,arch_db:cr_electronic_invoice_pos.view_pos_config_electronic_invoice_form
-msgid "e.g. 2"
-msgstr ""
+"${object.company_id.name|safe} Factura (Ref ${object.number or 'n/a'})"

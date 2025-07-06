@@ -3,7 +3,7 @@
 
 {
     'name': 'Odoo 17 Recurring Payment Manexware',
-    'author': 'Manexware',
+    'author': 'Manexware S.A.',
     'category': 'Accounting',
     'version': '17.0.1.0.0',
     'description': """Odoo 17 Recurring Payment, Recurring Payment In Odoo, Odoo 17 Accounting""",

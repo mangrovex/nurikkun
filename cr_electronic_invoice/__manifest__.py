@@ -1,12 +1,11 @@
 
-
 {
     'name': 'Facturación electrónica Costa Rica',
-    'version': '17.0.1.0.0',
-    'author': 'Odoo CR Community',
+    'version': '17.0.0.0.0',
+    'author': 'Singulary',
     'license': 'AGPL-3',
-    'website': 'https://github.com/odoocr',
-    'category': 'Account',
+    'website': 'https://singulary.online',
+    'category': 'Accounting/Accounting',
     'description':
         '''
         Facturación electronica Costa Rica.
@@ -26,8 +25,7 @@
         ],
     'data': [
         'data/account_tax_group_data.xml',
-        'data/account_tax_data.xml',
-        # 'data/account_tax_template_data.xml',
+        # 'data/account_tax_data.xml',
         'data/aut_ex_data.xml',
         'data/code_type_product_data.xml',
         'data/identification_type_data.xml',
@@ -38,12 +36,11 @@
         'data/reference_document_data.xml',
         'data/sale_conditions_data.xml',
         'data/product_category_data.xml',
-        'data/product_data.xml',
+        # 'data/product_data.xml',
         'data/uom_data.xml',
         'data/economic_activity_data.xml',
         'data/sequence.xml',
         'data/res.currency.xml',
-        'data/res_partner_data.xml',
         'data/decimal_precision.xml',
         'views/uom_views.xml',
         'views/account_move_views.xml',
@@ -54,7 +51,7 @@
         'views/product_views.xml',
         'views/reference_document_views.xml',
         'views/res_company_views.xml',
-        'views/res_config_settings_views.xml',
+        # 'views/res_config_settings_views.xml',
         'views/res_partner_views.xml',
         'views/resolution_views.xml',
         'views/sale_condition_views.xml',
@@ -62,11 +59,10 @@
         'views/economic_activity_views.xml',
         'views/menu_views.xml',
         'views/account_move_reversal_views.xml',
-        'views/report_templates.xml',
-        # 'views/report_invoice_document.xml',
-        'views/qr_code_invoice_view.xml',
+        'views/report_invoice.xml',
         'views/account_portal_templates.xml',
         'security/ir.model.access.csv',
+        # 'data/account_tax_template_data.xml',
     ],
     'external_dependencies': {
         "python": [

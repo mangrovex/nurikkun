@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2025 Manexware S.A.
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+
+<odoo noupdate="1">
+
+    <record model="cc.isp.plan" id="caribe_plan_demo_1">
+        <field name="name">6 MEGAS</field>
+        <field name="amount_duo">0.00</field>
+        <field name="amount">14424.00</field>
+    </record>
+    <record model="cc.isp.plan" id="caribe_plan_demo_2">
+        <field name="name">15 MEGAS</field>
+        <field name="amount_duo">20740.00</field>
+        <field name="amount">18500.00</field>
+    </record>
+    <record model="cc.isp.plan" id="caribe_plan_demo_3">
+        <field name="name">20 MEGAS</field>
+        <field name="amount_duo">22200.00</field>
+        <field name="amount">16250.00</field>
+    </record>
+    <record model="cc.isp.plan" id="caribe_plan_demo_4">
+        <field name="name">30 MEGAS</field>
+        <field name="amount_duo">0.00</field>
+        <field name="amount">0.00</field>
+    </record>
+    <record model="cc.isp.plan" id="caribe_plan_demo_5">
+        <field name="name">50 MEGAS</field>
+        <field name="amount_duo">22900.00</field>
+        <field name="amount">19800.00</field>
+    </record>
+    <record model="cc.isp.plan" id="caribe_plan_demo_6">
+        <field name="name">75 MEGAS</field>
+        <field name="amount_duo">26900.00</field>
+        <field name="amount">21325.00</field>
+    </record>
+    <record model="cc.isp.plan" id="caribe_plan_demo_7">
+        <field name="name">100 MEGAS</field>
+        <field name="amount_duo">0.00</field>
+        <field name="amount">0.00</field>
+    </record>
+    <record model="cc.isp.plan" id="caribe_plan_demo_8">
+        <field name="name">175 MEGAS</field>
+        <field name="amount_duo">30845.00</field>
+        <field name="amount">23900.00</field>
+    </record>
+    <record model="cc.isp.plan" id="caribe_plan_demo_9">
+        <field name="name">250 MEGAS</field>
+        <field name="amount_duo">33000.00</field>
+        <field name="amount">25000.00</field>
+    </record>
+    <record model="cc.isp.plan" id="caribe_plan_demo_10">
+        <field name="name">300 MEGAS</field>
+        <field name="amount_duo">35500.00</field>
+        <field name="amount">27000.00</field>
+    </record>
+
+</odoo>

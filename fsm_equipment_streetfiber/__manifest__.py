@@ -7,7 +7,7 @@
     "author": "Manexware S.A.",
     "website": "https://www.manexware.com",
     "license": "LGPL-3",
-    "depends": ["industry_fsm", "account", "contacts", "incrementing_sequence_mixin", "smart_olt_connector"],
+    "depends": ["industry_fsm", "account", "contacts", "incrementing_sequence_mixin", "smartolt_connector"],
     "data": [
         "security/ir.model.access.csv",
         "views/equipment_views.xml",

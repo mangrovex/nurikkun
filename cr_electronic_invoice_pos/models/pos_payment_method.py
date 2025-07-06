@@ -1,11 +1,7 @@
-from odoo import fields, models
-
-import logging
-_logger = logging.getLogger(__name__)
+from odoo import fields, models, api
 
 
-class POSPaymentMethods(models.Model):
-    _inherit = 'pos.payment.method'
-    _description = "Métodos de pago POS"
+class PosPaymentMethod(models.Model):
+    _inherit = "pos.payment.method"
 
-    sequence = fields.Char()
+    account_payment_method_id = fields.Many2one('payment.methods', string="Accounting Payment Method")
