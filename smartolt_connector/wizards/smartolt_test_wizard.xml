@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="smartolt_test_wizard_form" model="ir.ui.view">
+            <field name="name">smartolt_test_wizard_form</field>
+            <field name="model">smartolt.test.wizard</field>
+            <field name="arch" type="xml">
+                <form string="_form">
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                            <field name="command"/>
+                        </group>
+                        <footer>
+                            <button name="action_get_olts" type="object" string="Ejecutar" class="btn-primary"/>
+                            <button string="Cancelar" class="btn-secondary" special="cancel"/>
+                        </footer>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="action_smartolt_test_wizard">
+               <field name="name">Pruebas SmartOLT"</field>
+                <field name="res_model">smartolt.test.wizard</field>
+                <field name="view_mode">form</field>
+                <field name="target">new</field>
+        </record>
+
+    </data>
+</odoo>

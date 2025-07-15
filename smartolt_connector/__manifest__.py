@@ -11,8 +11,9 @@
     'depends': ['base', 'mail'],
     'data': [
         'security/ir.model.access.csv',
-        'views/smartolt_connector_views.xml',
-        'views/menu.xml',
+        'views/res_company_views.xml',
+        'wizards/smartolt_test_wizard.xml',
+        'views/smartolt_connector_menu.xml',
     ],
     'demo': [],
     'assets': {},

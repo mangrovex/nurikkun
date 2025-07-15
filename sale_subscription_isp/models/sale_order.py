@@ -49,10 +49,10 @@ class SaleOrder(models.Model):
             if rec.plan_flag:
                 if rec.plan_type == 'simple':
                     plan_amount = rec.plan_isp_id.amount
-                    product_id = self.env['product.template'].search([('default_code', '=', 'simple')])
+                    product_id = self.env['product.product'].search([('default_code', '=', 'simple')])
                 else:
                     plan_amount = rec.plan_isp_id.amount_duo
-                    product_id = self.env['product.template'].search([('default_code', '=', 'duo')])
+                    product_id = self.env['product.product'].search([('default_code', '=', 'duo')])
                 if rec.quintil_flag:
                     quintil = rec.quintil_id.amount
                 else:
@@ -67,36 +67,45 @@ class SaleOrder(models.Model):
                 cruz_roja_amount = internet_amount * taxes_CR.percent / 100
                 price_unit = tv_amount + sop_amount + internet_amount
                 data = {
+                    'product_id': product_id.id,
                     'name': product_id.name,
                     'order_id': rec.id,
-                    'product_id': product_id.id,
                     'product_uom_qty': 1,
                     'product_uom': product_id.uom_id.id,
                     'price_unit': price_unit,
+                    'display_type': None
                 }
                 new_line = self.env['sale.order.line'].sudo().create(data)
                 rec.order_line += new_line
 
-                product_911 = self.env['product.template'].search([('default_code', '=', '911')])
-                data_911_insurance = {
-                    'name': "{}".format('911'),
-                    'order_id': rec.id,
-                    'product_id': product_911.id,
-                    'product_uom_qty': 1,
-                    'product_uom': product_911.uom_id.id,
-                    'price_unit': nine_one_one_amount,
-                }
-                new_line = self.env['sale.order.line'].sudo().create(data_911_insurance)
-                rec.order_line += new_line
+                # product_911 = self.env['product.product'].search([('default_code', '=', '911')])
+                # data_911_insurance = {
+                #     'name': "{}".format('911'),
+                #     'order_id': rec.id,
+                #     'product_id': product_911.id,
+                #     'product_uom_qty': 1,
+                #     'product_uom': product_911.uom_id.id,
+                #     'price_unit': nine_one_one_amount,
+                #     'tax_id': [(6, 0, product_911.taxes_id.ids)],
+                #     'display_type': None
+                # }
+                # new_line = self.env['sale.order.line'].sudo().create(data_911_insurance)
+                # rec.order_line += new_line
+                #
+                # product_cr = self.env['product.product'].search([('default_code', '=', 'cruz_roja')])
+                # data_cr_insurance = {
+                #     'name': "{}".format('CRUZ ROJA'),
+                #     'order_id': rec.id,
+                #     'product_id': product_cr.id,
+                #     'product_uom_qty': 1,
+                #     'product_uom': product_cr.uom_id.id,
+                #     'price_unit': cruz_roja_amount,
+                #     'tax_id': [(6, 0, product_cr.taxes_id.ids)],
+                #     'display_type': None
+                # }
+                # new_line = self.env['sale.order.line'].sudo().create(data_cr_insurance)
+                # rec.order_line += new_line
 
-                product_cr = self.env['product.template'].search([('default_code', '=', 'cruz_roja')])
-                data_cr_insurance = {
-                    'name': "{}".format('CRUZ ROJA'),
-                    'order_id': rec.id,
-                    'product_id': product_cr.id,
-                    'product_uom_qty': 1,
-                    'product_uom': product_cr.uom_id.id,
-                    'price_unit': cruz_roja_amount,
-                }
-                new_line = self.env['sale.order.line'].sudo().create(data_cr_insurance)
-                rec.order_line += new_line
+                rec.order_line[0].price_unit = price_unit
+                # rec.order_line[1].price_unit = nine_one_one_amount
+                # rec.order_line[2].price_unit = cruz_roja_amount

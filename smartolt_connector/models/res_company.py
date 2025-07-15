@@ -11,34 +11,39 @@ _logger = logging.getLogger(__name__)
 
 def set_result():
     return {
-        'status': 999,
-        'meta': '',
+        'status': False,
         'data': '',
+        'response_code': '',
         'message': 'OK',
         'errors': ''
     }
 
 
-class SmartOltConnector(models.Model):
-    _name = 'smartolt.connector'
-    _description = 'Interfaz con SmartOLT'
+class ResCompany(models.Model):
+    """ Se adiciona la interfaz con Smartolt"""
+    _inherit = 'res.company'
 
-    name = fields.Char()
-    active = fields.Boolean(
-        string='Estado')
-    url = fields.Char()
-    api_key = fields.Char()
-    description = fields.Text()
+    smartolt_url = fields.Char(
+        string='SmartOLT url',
+        default='https://cablecaribe.concable.com.mx')
+    smartolt_api_key = fields.Char(
+        string='SmartOLT Apikey',
+        default='09a72facea3f4ebabaf2c0abb197c6be')
+
+    def get_smartolt_url(self):
+        url = self.smartolt_url or """https://cablecaribe.concable.com.mx"""
+        return url
 
     @api.model
     def handle_response(self, result, response):
         if response.status_code == 200:
             try:
                 json_data = json.loads(response.content.decode('utf-8'))
-                if json_data['status'] == 200:
+                if json_data['status'] == True and json_data['response_code'] == 'success':
                     result.update({
                         'status': json_data['status'],
-                        'meta': json_data['text']
+                        'response_code': json_data['response_code'],
+                        'data': json_data['response']
                     })
             except ValueError as e:
                 result.update({
@@ -48,11 +53,10 @@ class SmartOltConnector(models.Model):
 
     def get_olts(self, params=None):
         result = set_result()
-        headers = {
-            'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({})
         try:
-            url = self.url + '/api/system/get_olts'
+            url = self.get_smartolt_url() + '/api/system/get_olts'
             req = PreparedRequest()
             req.prepare_url(url, params)
             data_received = rq(method='GET', url=req.url, data=payload, headers=headers)
@@ -69,11 +73,10 @@ class SmartOltConnector(models.Model):
 
     def get_olts_uptime(self):
         result = set_result()
-        headers = {
-            'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({})
         try:
-            url = self.url + '/api/olt/get_olts_uptime_and_env_temperature'
+            url = self.get_smartolt_url() + '/api/olt/get_olts_uptime_and_env_temperature'
             data_received = rq(method='GET', url=url, headers=headers, data=payload)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -88,11 +91,10 @@ class SmartOltConnector(models.Model):
 
     def get_olt_cards(self, olt_id):
         result = set_result()
-        headers = {
-            'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({payload_in})
         try:
-            url = self.url + f'/api/system/get_olt_cards_details/{olt_id}'
+            url = self.get_smartolt_url() + f'/api/system/get_olt_cards_details/{olt_id}'
             data_received = rq('GET', url, headers=headers, data=payload)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -107,11 +109,10 @@ class SmartOltConnector(models.Model):
 
     def get_olt_pon_port(self, olt_id):
         result = set_result()
-        headers = {
-            'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({payload_in})
         try:
-            url = self.url + f'/api/system/get_olt_pon_ports_details/{olt_id}'
+            url = self.get_smartolt_url() + f'/api/system/get_olt_pon_ports_details/{olt_id}'
             data_received = rq('GET', url, headers=headers, data=payload)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -126,10 +127,10 @@ class SmartOltConnector(models.Model):
 
     def get_outage_pons(self, olt_id):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({})
         try:
-            url = self.url + f'/api/system/get_outage_pons/{olt_id}'
+            url = self.get_smartolt_url() + f'/api/system/get_outage_pons/{olt_id}'
             data_received = rq('GET', url, headers=headers, data=payload)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -144,10 +145,10 @@ class SmartOltConnector(models.Model):
 
     def get_olt_uplink(self, olt_id):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({})
         try:
-            url = self.url + f'/api/system/get_olt_uplink_ports_details/{olt_id}'
+            url = self.get_smartolt_url() + f'/api/system/get_olt_uplink_ports_details/{olt_id}'
             data_received = rq('GET', url, headers=headers, data=payload)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -162,11 +163,11 @@ class SmartOltConnector(models.Model):
 
     def get_onu_types(self, client_in=None):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({})
         try:
             if client_in:
-                url = self.url + '/api/system/get_onu_types'
+                url = self.get_smartolt_url() + '/api/system/get_onu_types'
                 data_received = rq('GET', url, headers=headers, data=payload)
                 result = self.handle_response(result, data_received)
             else:
@@ -185,10 +186,10 @@ class SmartOltConnector(models.Model):
 
     def get_onu_types_by_pon_type(self, pon_type):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({})
         try:
-            url = self.url + f'/api/system/get_onu_types_by_pon_type/{pon_type}'
+            url = self.get_smartolt_url() + f'/api/system/get_onu_types_by_pon_type/{pon_type}'
             req = PreparedRequest()
             req.prepare_url(url, params)
             data_received = rq('GET', req.url, headers=headers, data=payload)
@@ -205,10 +206,10 @@ class SmartOltConnector(models.Model):
 
     def get_oun_type_image(self, onu_type_unique_id):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({})
         try:
-            url = self.url + f'/api/system/get_onu_type_image/{onu_type_unique_id}'
+            url = self.get_smartolt_url() + f'/api/system/get_onu_type_image/{onu_type_unique_id}'
             # req = PreparedRequest()
             # req.prepare_url(url, params)
             data_received = rq('GET', url, headers=headers, data=payload)
@@ -225,7 +226,7 @@ class SmartOltConnector(models.Model):
 
     def add_oun_type(self, name, pon_type, ports, wifi, voip, catv, profile, capability):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({
             'name': name,
             'pon_type': pon_type,
@@ -238,7 +239,7 @@ class SmartOltConnector(models.Model):
         })
         files = []
         try:
-            url = self.url + '/api/system/add_onu_type'
+            url = self.get_smartolt_url() + '/api/system/add_onu_type'
             data_received = rq('POST', url=url, headers=headers, data=payload, files=files)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -253,10 +254,10 @@ class SmartOltConnector(models.Model):
 
     def get_zone_list(self):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({})
         try:
-            url = self.url + '/api/system/get_zones'
+            url = self.get_smartolt_url() + '/api/system/get_zones'
             data_received = rq('GET', url, headers=headers, data=payload)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -271,11 +272,11 @@ class SmartOltConnector(models.Model):
 
     def add_zone(self, zone):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({'zone': zone})
         files = []
         try:
-            url = self.url + '/api/system/add_zone'
+            url = self.get_smartolt_url() + '/api/system/add_zone'
             data_received = rq('POST', url, headers=headers, data=payload, files=files)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -290,10 +291,10 @@ class SmartOltConnector(models.Model):
 
     def get_odbs(self, zone_id):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({})
         try:
-            url = self.url + f'/api/system/get_odbs/{zone_id}'
+            url = self.get_smartolt_url() + f'/api/system/get_odbs/{zone_id}'
             req = PreparedRequest()
             req.prepare_url(url, params)
             data_received = rq('GET', req.url, headers=headers, data=payload)
@@ -310,7 +311,7 @@ class SmartOltConnector(models.Model):
 
     def add_odb(self, zone, name, ports, latitude=None, longitude=None):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps(
             {'zone': zone,
              'name': name,
@@ -320,7 +321,7 @@ class SmartOltConnector(models.Model):
              })
         files = []
         try:
-            url = self.url + '/api/system/add_odb'
+            url = self.get_smartolt_url() + '/api/system/add_odb'
             data_received = rq('POST', url, headers=headers, data=payload, files=files)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -335,11 +336,11 @@ class SmartOltConnector(models.Model):
 
     def get_speed_profiles(self):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({})
         try:
-            url = self.url + '/api/system/get_speed_profiles'
-            data_received = rq('GET', url, headers=headers, data=payload)
+            url = self.get_smartolt_url() + '/api/system/get_speed_profiles'
+            data_received = rq('GET', url=url, headers=headers, data=payload)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
             result.update({
@@ -353,10 +354,10 @@ class SmartOltConnector(models.Model):
 
     def get_vlans(self, olt_id):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({})
         try:
-            url = self.url + f'/api/olt/get_vlans/{olt_id}'
+            url = self.get_smartolt_url() + f'/api/olt/get_vlans/{olt_id}'
             data_received = rq('GET', url, headers=headers, data=payload)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -369,9 +370,13 @@ class SmartOltConnector(models.Model):
             })
         return result
 
+    def get_headers(self):
+        headers = {'X-Token': self.smartolt_api_key, 'Content-Type': 'application/json'}
+        return headers
+
     def add_vlan(self, vlan, description, iptv, voip, dhcp, to_lan):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({
             'vlan': vlan,
             'description': description,
@@ -382,7 +387,7 @@ class SmartOltConnector(models.Model):
         })
         files = []
         try:
-            url = self.url + '/api/olt/add_vlan/{olt_id}'
+            url = self.get_smartolt_url() + '/api/olt/add_vlan/{olt_id}'
             data_received = rq('GET', url, headers=headers, data=payload, files=files)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -397,10 +402,10 @@ class SmartOltConnector(models.Model):
 
     def get_billing_details(self):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({})
         try:
-            url = self.url + '/api/system/get_billing_details'
+            url = self.get_smartolt_url() + '/api/system/get_billing_details'
             data_received = rq('GET', url, headers=headers, data=payload)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -415,10 +420,10 @@ class SmartOltConnector(models.Model):
 
     def unconfigured_onus(self, params=None):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({})
         try:
-            url = self.url + '/api/onu/unconfigured_onus'
+            url = self.get_smartolt_url() + '/api/onu/unconfigured_onus'
             req = PreparedRequest()
             req.prepare_url(url, params)
             data_received = rq('GET', re.url, headers=headers, data=payload)
@@ -435,10 +440,10 @@ class SmartOltConnector(models.Model):
 
     def unconfigured_onus_for_olt(self, olt_id, params=None):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps(data)
         try:
-            url = self.url + f'/api/onu/unconfigured_onus_for_olt/{olt_id}'
+            url = self.get_smartolt_url() + f'/api/onu/unconfigured_onus_for_olt/{olt_id}'
             req = PreparedRequest()
             req.prepare_url(url, params)
             data_received = rq('GET', req.url, headers=headers, data=payload)
@@ -455,11 +460,11 @@ class SmartOltConnector(models.Model):
 
     def get_onus_statuses(self, params=None):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({data})
         # url = "https://{{subdomain}}.smartolt.com/api/onu/get_onus_statuses?olt_id=1&board=2&port=3&zone=City Centre"
         try:
-            url = self.url + '/api/onu/get_onus_statuses'
+            url = self.get_smartolt_url() + '/api/onu/get_onus_statuses'
             req = PreparedRequest()
             req.prepare_url(url, params)
             data_received = rq('GET', url, headers=headers, data=payload)
@@ -476,11 +481,11 @@ class SmartOltConnector(models.Model):
 
     def order_assing(self, params=None):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({data})
         # url = "https://{{subdomain}}.smartolt.com/api/onu/get_onus_administrative_statuses?olt_id=1&board=2&port=3&zone=City Centre"
         try:
-            url = self.url + '/api/onu/get_onus_administrative_statuses'
+            url = self.get_smartolt_url() + '/api/onu/get_onus_administrative_statuses'
             req = PreparedRequest()
             req.prepare_url(url, params)
             data_received = rq('GET', url, headers=headers, data=payload)
@@ -497,11 +502,11 @@ class SmartOltConnector(models.Model):
 
     def get_onus_catv_statuses(self, params=None):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({})
         # url = "https://{{subdomain}}.smartolt.com/api/onu/get_onus_catv_statuses?olt_id=1&board=2&port=3&zone=City Centre"
         try:
-            url = self.url + '/api/onu/get_onus_catv_statuses'
+            url = self.get_smartolt_url() + '/api/onu/get_onus_catv_statuses'
             req = PreparedRequest()
             req.prepare_url(url, params)
             data_received = rq('GET', req.url, headers=headers, data=payload)
@@ -518,11 +523,11 @@ class SmartOltConnector(models.Model):
 
     def get_onus_signals(self, params=None):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({})
         # url = "https://{{subdomain}}.smartolt.com/api/onu/get_onus_signals?olt_id=1&board=2&port=3&zone=City Centre"
         try:
-            url = self.url + '/api/onu/get_onus_signals'
+            url = self.get_smartolt_url() + '/api/onu/get_onus_signals'
             req = PreparedRequest()
             req.prepare_url(url, params)
             data_received = rq('GET', req.url, headers=headers, data=payload)
@@ -539,11 +544,11 @@ class SmartOltConnector(models.Model):
 
     def get_all_onus_details(self, params):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({})
         # url = "https://{{subdomain}}.smartolt.com/api/onu/get_all_onus_details?olt_id=1&board=2&port=3&zone=City Centre"
         try:
-            url = self.url + '/api/onu/get_all_onus_details'
+            url = self.get_smartolt_url() + '/api/onu/get_all_onus_details'
             req = PreparedRequest()
             req.prepare_url(url, params)
             data_received = rq('GET', req.url, headers=headers, data=payload)
@@ -560,11 +565,11 @@ class SmartOltConnector(models.Model):
 
     def get_all_onus_gps_coordinates(self):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({})
         # url = "https://{{subdomain}}.smartolt.com/api/onu/get_all_onus_gps_coordinates"
         try:
-            url = self.url + '/api/onu/get_all_onus_gps_coordinates'
+            url = self.get_smartolt_url() + '/api/onu/get_all_onus_gps_coordinates'
             data_received = rq('GET', url=url, headers=headers, data=payload)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -579,11 +584,11 @@ class SmartOltConnector(models.Model):
 
     def get_onu_status(self, onu_external_id):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({})
         # url = "https://{{subdomain}}.smartolt.com/api/onu/get_onu_status/{{onu_external_id}}"
         try:
-            url = self.url + f'/api/onu/get_onu_status/{onu_external_id}'
+            url = self.get_smartolt_url() + f'/api/onu/get_onu_status/{onu_external_id}'
             data_received = rq('GET', url, headers=headers, data=payload)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -598,11 +603,11 @@ class SmartOltConnector(models.Model):
 
     def get_onu_administrative_status(self, onu_external_id):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({})
         # url = "https://{{subdomain}}.smartolt.com/api/onu/get_onu_administrative_status/{{onu_external_id}}"
         try:
-            url = self.url + f'/api/onu/get_onu_administrative_status/{onu_external_id}'
+            url = self.get_smartolt_url() + f'/api/onu/get_onu_administrative_status/{onu_external_id}'
             data_received = rq('GET', url, headers=headers, data=payload)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -617,11 +622,11 @@ class SmartOltConnector(models.Model):
 
     def get_onu_catv_status(self, onu_external_id):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({})
         # url = "https://{{subdomain}}.smartolt.com/api/onu/get_onu_catv_status/{{onu_external_id}}"
         try:
-            url = self.url + f'/api/onu/get_onu_catv_status/{onu_external_id}'
+            url = self.get_smartolt_url() + f'/api/onu/get_onu_catv_status/{onu_external_id}'
             data_received = rq('GET', url, headers=headers, data=payload)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -636,11 +641,11 @@ class SmartOltConnector(models.Model):
 
     def get_onu_signal(self, onu_external_id):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({})
         # url = "https://{{subdomain}}.smartolt.com/api/onu/get_onu_signal/{{onu_external_id}}"
         try:
-            url = self.url + f'/api/onu/get_onu_signal/{onu_external_id}'
+            url = self.get_smartolt_url() + f'/api/onu/get_onu_signal/{onu_external_id}'
             data_received = rq('GET', url, headers=headers, data=payload)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -655,11 +660,11 @@ class SmartOltConnector(models.Model):
 
     def get_onu_details(self, onu_external_id):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({})
         # url = "https://{{subdomain}}.smartolt.com/api/onu/get_onu_details/{{onu_external_id}}"
         try:
-            url = self.url + f'/api/onu/get_onu_details/{onu_external_id}'
+            url = self.get_smartolt_url() + f'/api/onu/get_onu_details/{onu_external_id}'
             data_received = requests.request(method='GET', url=url, headers=headers, data=payload)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -674,11 +679,11 @@ class SmartOltConnector(models.Model):
 
     def get_onus_details_by_sn(self, onu_sn):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({})
         # url = "https://{{subdomain}}.smartolt.com/api/onu/get_onus_details_by_sn/ZTEGC1D48C98"
         try:
-            url = self.url + f'/api/onu/get_onus_details_by_sn/{onu_sn}'
+            url = self.get_smartolt_url() + f'/api/onu/get_onus_details_by_sn/{onu_sn}'
             data_received = requests.request(method='GET', url=url, headers=headers, data=payload)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -693,11 +698,11 @@ class SmartOltConnector(models.Model):
 
     def get_onu_full_status_info(self, onu_external_id):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({})
         # url = "https://{{subdomain}}.smartolt.com/api/onu/get_onu_full_status_info/{{onu_external_id}}"
         try:
-            url = self.url + f'/api/onu/get_onu_full_status_info/{onu_external_id}'
+            url = self.get_smartolt_url() + f'/api/onu/get_onu_full_status_info/{onu_external_id}'
             data_received = requests.request(method='GET', url=url, headers=headers, data=payload)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -712,11 +717,11 @@ class SmartOltConnector(models.Model):
 
     def get_running_config(self, onu_external_id):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({})
         # url = "https://{{subdomain}}.smartolt.com/api/onu/get_running_config/{{onu_external_id}}"
         try:
-            url = self.url + f'/api/onu/get_running_config/{onu_external_id}'
+            url = self.get_smartolt_url() + f'/api/onu/get_running_config/{onu_external_id}'
             data_received = requests.request(method='GET', url=url, headers=headers, data=payload)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -731,11 +736,11 @@ class SmartOltConnector(models.Model):
 
     def get_onu_signal_graph(self, onu_external_id, graph_type):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({})
         # url = "https://{{subdomain}}.smartolt.com/api/onu/get_onu_signal_graph/{{onu_external_id}}/{{graph_type}}"
         try:
-            url = self.url + f'/api/onu/get_onu_signal_graph/{onu_external_id}/{graph_type}'
+            url = self.get_smartolt_url() + f'/api/onu/get_onu_signal_graph/{onu_external_id}/{graph_type}'
             data_received = requests.request(method='GET', url=url, headers=headers, data=payload)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -750,11 +755,11 @@ class SmartOltConnector(models.Model):
 
     def get_onu_traffic_graph(self, onu_external_id, graph_type):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({})
         # url = "https://{{subdomain}}.smartolt.com/api/onu/get_onu_traffic_graph/{{onu_external_id}}/{{graph_type}}"
         try:
-            url = self.url + f'/api/onu/get_onu_traffic_graph/{onu_external_id}/{graph_type}'
+            url = self.get_smartolt_url() + f'/api/onu/get_onu_traffic_graph/{onu_external_id}/{graph_type}'
             data_received = requests.request(method='GET', url=url, headers=headers, data=payload)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -769,11 +774,11 @@ class SmartOltConnector(models.Model):
 
     def get_onu_speed_profiles(self, onu_external_id):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({})
         # url = "https://{{subdomain}}.smartolt.com/api/onu/get_onu_speed_profiles/{{onu_external_id}}"
         try:
-            url = self.url + f'/api/onu/get_onu_speed_profiles/{onu_external_id}'
+            url = self.get_smartolt_url() + f'/api/onu/get_onu_speed_profiles/{onu_external_id}'
             data_received = requests.request(method='GET', url=url, headers=headers, data=payload)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -788,11 +793,11 @@ class SmartOltConnector(models.Model):
 
     def save_config(self):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({})
         # url = "https://{{subdomain}}.smartolt.com/api/system/save_config"
         try:
-            url = self.url + f'/api/system/save_config'
+            url = self.get_smartolt_url() + f'/api/system/save_config'
             data_received = requests.request(method='POST', url=url, headers=headers, data=payload)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -810,7 +815,7 @@ class SmartOltConnector(models.Model):
                       tag_transform_mode=None, use_other_all_tls_vlan=None, upload_speed_profile_name=None,
                       download_speed_profile_name=None):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({
             'olt_id': olt_id,
             'pon_type': pon_type,
@@ -836,7 +841,7 @@ class SmartOltConnector(models.Model):
         files = []
         # url = "https://{{subdomain}}.smartolt.com/api/onu/authorize_onu"
         try:
-            url = self.url + f'/api/onu/authorize_onu'
+            url = self.get_smartolt_url() + f'/api/onu/authorize_onu'
             data_received = requests.request(method='POST', url=url, headers=headers, data=payload, files=files)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -851,7 +856,7 @@ class SmartOltConnector(models.Model):
 
     def move_onu(self, onu_external_id, olt_id, board, port):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({
             'olt_id': olt_id,
             'board': board,
@@ -860,7 +865,7 @@ class SmartOltConnector(models.Model):
         files = []
         # url = "https://{{subdomain}}.smartolt.com/api/onu/move/{{onu_external_id}}"
         try:
-            url = self.url + f'/api/onu/move/{onu_external_id}'
+            url = self.get_smartolt_url() + f'/api/onu/move/{onu_external_id}'
             data_received = requests.request(method='POST', url=url, headers=headers, data=payload, files=files)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -875,14 +880,14 @@ class SmartOltConnector(models.Model):
 
     def update_sn(self, onu_external_id, new_sn):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({
             'new_sn': new_sn
         })
         files = []
         # url = "https://{{subdomain}}.smartolt.com/api/onu/update_sn/{{onu_external_id}}"
         try:
-            url = self.url + f'/api/onu/update_sn/{onu_external_id}'
+            url = self.get_smartolt_url() + f'/api/onu/update_sn/{onu_external_id}'
             data_received = requests.request(method='POST', url=url, headers=headers, data=payload, files=files)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -897,14 +902,14 @@ class SmartOltConnector(models.Model):
 
     def change_onu_type(self, onu_external_id, onu_type):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({
             'onu_type': onu_type
         })
         files = []
         # url = "https://{{subdomain}}.smartolt.com/api/onu/change_onu_type/{{onu_external_id}}"
         try:
-            url = self.url + f'/api/onu/change_onu_type/{onu_external_id}'
+            url = self.get_smartolt_url() + f'/api/onu/change_onu_type/{onu_external_id}'
             data_received = requests.request(method='POST', url=url, headers=headers, data=payload, files=files)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -919,14 +924,14 @@ class SmartOltConnector(models.Model):
 
     def change_custom_profile(self, onu_external_id, custom_profile):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({
             'custom_profile': custom_profile
         })
         files = []
         # url = "https://{{subdomain}}.smartolt.com/api/onu/change_custom_profile/{{onu_external_id}}"
         try:
-            url = self.url + f'/api/onu/change_custom_profile/{onu_external_id}'
+            url = self.get_smartolt_url() + f'/api/onu/change_custom_profile/{onu_external_id}'
             data_received = requests.request(method='POST', url=url, headers=headers, data=payload, files=files)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -942,7 +947,7 @@ class SmartOltConnector(models.Model):
     def update_location_details(self, onu_external_id, zone, odb, name, address_or_comment, contact, latitude,
                                 longitude):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({
             'zone': zone,
             'odb': odb,
@@ -955,7 +960,7 @@ class SmartOltConnector(models.Model):
         files = []
         # url = "https://{{subdomain}}.smartolt.com/api/onu/update_location_details/{{onu_external_id}}"
         try:
-            url = self.url + f'/api/onu/update_location_details/{onu_external_id}'
+            url = self.get_smartolt_url() + f'/api/onu/update_location_details/{onu_external_id}'
             data_received = requests.request(method='POST', url=url, headers=headers, data=payload, files=files)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -970,14 +975,14 @@ class SmartOltConnector(models.Model):
 
     def update_unique_external_id(self, onu_external_id):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({
             'onu_external_id': onu_external_id,
         })
         files = []
         # url = "https://{{subdomain}}.smartolt.com/api/onu/update_unique_external_id/{{onu_external_id}}"
         try:
-            url = self.url + f'/api/onu/update_unique_external_id/{onu_external_id}'
+            url = self.get_smartolt_url() + f'/api/onu/update_unique_external_id/{onu_external_id}'
             data_received = requests.request(method='POST', url=url, headers=headers, data=payload, files=files)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -992,7 +997,7 @@ class SmartOltConnector(models.Model):
 
     def update_unique_external_id_by_board_port_onu(self, olt_id, board, port, onu_number, onu_external_id):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({
             'olt_id': olt_id,
             'board': board,
@@ -1003,7 +1008,7 @@ class SmartOltConnector(models.Model):
         files = []
         # url = "https://{{subdomain}}.smartolt.com/api/onu/update_unique_external_id_by_board_port_onu"
         try:
-            url = self.url + f'/api/onu/update_unique_external_id_by_board_port_onu'
+            url = self.get_smartolt_url() + f'/api/onu/update_unique_external_id_by_board_port_onu'
             data_received = requests.request(method='POST', url=url, headers=headers, data=payload, files=files)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -1018,7 +1023,7 @@ class SmartOltConnector(models.Model):
 
     def update_unique_external_id_by_sn(self, olt_id, sn, onu_external_id):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({
             'olt_id': olt_id,
             'sn': sn,
@@ -1027,7 +1032,7 @@ class SmartOltConnector(models.Model):
         files = []
         # url = "https://{{subdomain}}.smartolt.com/api/onu/update_unique_external_id_by_sn"
         try:
-            url = self.url + f'/api/onu/update_unique_external_id_by_sn'
+            url = self.get_smartolt_url() + f'/api/onu/update_unique_external_id_by_sn'
             data_received = requests.request(method='POST', url=url, headers=headers, data=payload, files=files)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -1042,7 +1047,7 @@ class SmartOltConnector(models.Model):
 
     def update_attached_vlans(self, add_vlans, remove_vlans, onu_external_id):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({
             'add_vlans': add_vlans,
             'remove_vlans': remove_vlans
@@ -1050,7 +1055,7 @@ class SmartOltConnector(models.Model):
         files = []
         # url = "https://{{subdomain}}.smartolt.com/api/onu/update_attached_vlans/{{onu_external_id}}"
         try:
-            url = self.url + f'/api/onu/update_attached_vlans/{onu_external_id}'
+            url = self.get_smartolt_url() + f'/api/onu/update_attached_vlans/{onu_external_id}'
             data_received = requests.request(method='POST', url=url, headers=headers, data=payload, files=files)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -1065,14 +1070,14 @@ class SmartOltConnector(models.Model):
 
     def update_main_vlan(self, vlan, onu_external_id):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({
             'vlan': vlan
         })
         files = []
         # url = "https://{{subdomain}}.smartolt.com/api/onu/update_main_vlan/{{onu_external_id}}"
         try:
-            url = self.url + f'/api/onu/update_main_vlan/{onu_external_id}'
+            url = self.get_smartolt_url() + f'/api/onu/update_main_vlan/{onu_external_id}'
             data_received = requests.request(method='POST', url=url, headers=headers, data=payload, files=files)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -1087,14 +1092,14 @@ class SmartOltConnector(models.Model):
 
     def update_onu_mode(self, onu_mode, onu_external_id):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({
             'onu_mode': onu_mode
         })
         files = []
         # url = "https://{{subdomain}}.smartolt.com/api/onu/update_onu_mode/{{onu_external_id}}"
         try:
-            url = self.url + f'/api/onu/update_onu_mode/{onu_external_id}'
+            url = self.get_smartolt_url() + f'/api/onu/update_onu_mode/{onu_external_id}'
             data_received = requests.request(method='POST', url=url, headers=headers, data=payload, files=files)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -1109,12 +1114,12 @@ class SmartOltConnector(models.Model):
 
     def set_onu_mgmt_ip_inactive(self, onu_external_id):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({})
         files = []
         # url = "https://{{subdomain}}.smartolt.com/api/onu/set_onu_mgmt_ip_inactive/{{onu_external_id}}"
         try:
-            url = self.url + f'/api/onu/set_onu_mgmt_ip_inactive/{onu_external_id}'
+            url = self.get_smartolt_url() + f'/api/onu/set_onu_mgmt_ip_inactive/{onu_external_id}'
             data_received = requests.request(method='POST', url=url, headers=headers, data=payload, files=files)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -1130,7 +1135,7 @@ class SmartOltConnector(models.Model):
     def set_onu_mgmt_ip_static_ip(self, onu_external_id, vlan, ipv4_address, subnet_mask, gateway, dns1, dns2,
                                   cvlan=None, svlan=None, tag_transform_mode=None):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({
             'vlan': vlan,
             'cvlan': cvlan,
@@ -1145,7 +1150,7 @@ class SmartOltConnector(models.Model):
         files = []
         # url = "https://{{subdomain}}.smartolt.com/api/onu/set_onu_mgmt_ip_static_ip/{{onu_external_id}}"
         try:
-            url = self.url + f'/api/onu/set_onu_mgmt_ip_static_ip/{onu_external_id}'
+            url = self.get_smartolt_url() + f'/api/onu/set_onu_mgmt_ip_static_ip/{onu_external_id}'
             data_received = requests.request(method='POST', url=url, headers=headers, data=payload, files=files)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -1160,7 +1165,7 @@ class SmartOltConnector(models.Model):
 
     def set_onu_mgmt_ip_dhcp(self, onu_external_id, vlan, cvlan=None, svlan=None, tag_transform_mode=None):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({
             'vlan': vlan,
             'cvlan': cvlan,
@@ -1170,7 +1175,7 @@ class SmartOltConnector(models.Model):
         files = []
         # url = "https://{{subdomain}}.smartolt.com/api/onu/set_onu_mgmt_ip_dhcp/{{onu_external_id}}"
         try:
-            url = self.url + f'/api/onu/set_onu_mgmt_ip_dhcp/{onu_external_id}'
+            url = self.get_smartolt_url() + f'/api/onu/set_onu_mgmt_ip_dhcp/{onu_external_id}'
             data_received = requests.request(method='POST', url=url, headers=headers, data=payload, files=files)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -1185,14 +1190,14 @@ class SmartOltConnector(models.Model):
 
     def enable_tr069(self, onu_external_id, tr069_profile):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({
             'tr069_profile': tr069_profile
         })
         files = []
         # url = "https://{{subdomain}}.smartolt.com/api/onu/enable_tr069/{{onu_external_id}}"
         try:
-            url = self.url + f'/api/onu/enable_tr069/{onu_external_id}'
+            url = self.get_smartolt_url() + f'/api/onu/enable_tr069/{onu_external_id}'
             data_received = requests.request(method='POST', url=url, headers=headers, data=payload, files=files)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -1207,12 +1212,12 @@ class SmartOltConnector(models.Model):
 
     def disable_tr069(self, onu_external_id):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({})
         files = []
         # url = "https://{{subdomain}}.smartolt.com/api/onu/disable_tr069/{{onu_external_id}}"
         try:
-            url = self.url + f'/api/onu/disable_tr069/{onu_external_id}'
+            url = self.get_smartolt_url() + f'/api/onu/disable_tr069/{onu_external_id}'
             data_received = requests.request(method='POST', url=url, headers=headers, data=payload, files=files)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -1227,12 +1232,12 @@ class SmartOltConnector(models.Model):
 
     def set_onu_voip_disabled(self, onu_external_id):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({})
         files = []
         # url = "https://{{subdomain}}.smartolt.com/api/onu/set_onu_voip_disabled/{{onu_external_id}}"
         try:
-            url = self.url + f'/api/onu/set_onu_voip_disabled/{onu_external_id}'
+            url = self.get_smartolt_url() + f'/api/onu/set_onu_voip_disabled/{onu_external_id}'
             data_received = requests.request(method='POST', url=url, headers=headers, data=payload, files=files)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -1247,14 +1252,14 @@ class SmartOltConnector(models.Model):
 
     def set_onu_voip_enabled(self, onu_external_id, voip_attach_to):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({
             'voip_attach_to': voip_attach_to
         })
         files = []
         # url = "https://{{subdomain}}.smartolt.com/api/onu/set_onu_voip_enabled/{{onu_external_id}}"
         try:
-            url = self.url + f'/api/onu/set_onu_voip_enabled/{onu_external_id}'
+            url = self.get_smartolt_url() + f'/api/onu/set_onu_voip_enabled/{onu_external_id}'
             data_received = requests.request(method='POST', url=url, headers=headers, data=payload, files=files)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -1270,7 +1275,7 @@ class SmartOltConnector(models.Model):
     def enable_onu_voip_port(self, onu_external_id, voip_port, phone_number, password, voip_profile_name=None,
                              sip_userid=None):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({
             'voip_port': voip_port,
             'voip_profile_name': voip_profile_name,
@@ -1281,7 +1286,7 @@ class SmartOltConnector(models.Model):
         files = []
         # url = "https://{{subdomain}}.smartolt.com/api/onu/enable_onu_voip_port/{{onu_external_id}}"
         try:
-            url = self.url + f'/api/onu/enable_onu_voip_port/{onu_external_id}'
+            url = self.get_smartolt_url() + f'/api/onu/enable_onu_voip_port/{onu_external_id}'
             data_received = requests.request(method='POST', url=url, headers=headers, data=payload, files=files)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -1296,14 +1301,14 @@ class SmartOltConnector(models.Model):
 
     def disable_onu_voip_port(self, onu_external_id, voip_port):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({
             'voip_port': voip_port
         })
         files = []
         # url = "https://{{subdomain}}.smartolt.com/api/onu/disable_onu_voip_port/{{onu_external_id}}"
         try:
-            url = self.url + f'/api/onu/disable_onu_voip_port/{onu_external_id}'
+            url = self.get_smartolt_url() + f'/api/onu/disable_onu_voip_port/{onu_external_id}'
             data_received = requests.request(method='POST', url=url, headers=headers, data=payload, files=files)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -1318,12 +1323,12 @@ class SmartOltConnector(models.Model):
 
     def set_onu_wan_mode_setup_via_onu_webpage(self, onu_external_id):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({})
         files = []
         # url = "https://{{subdomain}}.smartolt.com/api/onu/set_onu_wan_mode_setup_via_onu_webpage/{{onu_external_id}}"
         try:
-            url = self.url + f'/api/onu/set_onu_wan_mode_setup_via_onu_webpage/{onu_external_id}'
+            url = self.get_smartolt_url() + f'/api/onu/set_onu_wan_mode_setup_via_onu_webpage/{onu_external_id}'
             data_received = requests.request(method='POST', url=url, headers=headers, data=payload, files=files)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -1339,7 +1344,7 @@ class SmartOltConnector(models.Model):
     def set_onu_wan_mode_dhcp(self, onu_external_id, configuration_method, ip_protocol, ipv6_address_mode, ipv6_address,
                               ipv6_gateway, ipv6_prefix_delegation_mode, ipv6_prefix_address):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({
             'configuration_method': configuration_method,
             'ip_protocol': ip_protocol,
@@ -1352,7 +1357,7 @@ class SmartOltConnector(models.Model):
         files = []
         # url = "https://{{subdomain}}.smartolt.com/api/onu/set_onu_wan_mode_dhcp/{{onu_external_id}}"
         try:
-            url = self.url + f'/api/onu/set_onu_wan_mode_dhcp/{onu_external_id}'
+            url = self.get_smartolt_url() + f'/api/onu/set_onu_wan_mode_dhcp/{onu_external_id}'
             data_received = requests.request(method='POST', url=url, headers=headers, data=payload, files=files)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -1370,7 +1375,7 @@ class SmartOltConnector(models.Model):
                                    ipv6_address=None, ipv6_gateway=None, ipv6_prefix_delegation_mode=None,
                                    ipv6_prefix_address=None):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({
             'ipv4_address': ipv4_address,
             'subnet_mask': subnet_mask,
@@ -1387,7 +1392,7 @@ class SmartOltConnector(models.Model):
         files = []
         # url = "https://{{subdomain}}.smartolt.com/api/onu/set_onu_wan_mode_static_ip/{{onu_external_id}}"
         try:
-            url = self.url + f'/api/onu/set_onu_wan_mode_static_ip/{onu_external_id}'
+            url = self.get_smartolt_url() + f'/api/onu/set_onu_wan_mode_static_ip/{onu_external_id}'
             data_received = requests.request(method='POST', url=url, headers=headers, data=payload, files=files)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -1405,7 +1410,7 @@ class SmartOltConnector(models.Model):
                                ipv6_address=None, ipv6_gateway=None, ipv6_prefix_delegation_mode=None,
                                ipv6_prefix_address=None):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({
             'username': username,
             'password': password,
@@ -1420,7 +1425,7 @@ class SmartOltConnector(models.Model):
         files = []
         # url = "https://{{subdomain}}.smartolt.com/api/onu/set_onu_wan_mode_pppoe/{{onu_external_id}}"
         try:
-            url = self.url + f'/api/onu/set_onu_wan_mode_pppoe/{onu_external_id}'
+            url = self.get_smartolt_url() + f'/api/onu/set_onu_wan_mode_pppoe/{onu_external_id}'
             data_received = requests.request(method='POST', url=url, headers=headers, data=payload, files=files)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -1435,14 +1440,14 @@ class SmartOltConnector(models.Model):
 
     def set_onu_wan_configuration_method(self, onu_external_id, configuration_method):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({
             'configuration_method': configuration_method
         })
         files = []
         # url = "https://{{subdomain}}.smartolt.com/api/onu/set_onu_wan_configuration_method/{{onu_external_id}}"
         try:
-            url = self.url + f'/api/onu/set_onu_wan_configuration_method/{onu_external_id}'
+            url = self.get_smartolt_url() + f'/api/onu/set_onu_wan_configuration_method/{onu_external_id}'
             data_received = requests.request(method='POST', url=url, headers=headers, data=payload, files=files)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -1458,7 +1463,7 @@ class SmartOltConnector(models.Model):
     def set_onu_wan_ip_version(self, onu_external_id, configuration_method, ip_protocol, ipv6_address_mode,
                                ipv6_address, ipv6_gateway, ipv6_prefix_delegation_mode, ipv6_prefix_address):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({
             'configuration_method': configuration_method,
             'ip_protocol': ip_protocol,
@@ -1471,7 +1476,7 @@ class SmartOltConnector(models.Model):
         files = []
         # url = "https://{{subdomain}}.smartolt.com/api/onu/set_onu_wan_ip_version/{{onu_external_id}}"
         try:
-            url = self.url + f'/api/onu/set_onu_wan_ip_version/{onu_external_id}'
+            url = self.get_smartolt_url() + f'/api/onu/set_onu_wan_ip_version/{onu_external_id}'
             data_received = requests.request(method='POST', url=url, headers=headers, data=payload, files=files)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -1486,7 +1491,7 @@ class SmartOltConnector(models.Model):
 
     def update_max_mac_learn(self, onu_external_id, enable_max_mac_learn, max_mac_learn):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({
             'enable_max_mac_learn': enable_max_mac_learn,
             'max_mac_learn': max_mac_learn
@@ -1494,7 +1499,7 @@ class SmartOltConnector(models.Model):
         files = []
         # url = "https://{{subdomain}}.smartolt.com/api/onu/update_max_mac_learn/{{onu_external_id}}"
         try:
-            url = self.url + f'/api/onu/update_max_mac_learn/{onu_external_id}'
+            url = self.get_smartolt_url() + f'/api/onu/update_max_mac_learn/{onu_external_id}'
             data_received = requests.request(method='POST', url=url, headers=headers, data=payload, files=files)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -1509,12 +1514,12 @@ class SmartOltConnector(models.Model):
 
     def enable_ip_dhcp_snooping(self, onu_external_id):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({})
         files = []
         # url = "https://{{subdomain}}.smartolt.com/api/onu/enable_ip_dhcp_snooping/{{onu_external_id}}"
         try:
-            url = self.url + f'/api/onu/enable_ip_dhcp_snooping/{onu_external_id}'
+            url = self.get_smartolt_url() + f'/api/onu/enable_ip_dhcp_snooping/{onu_external_id}'
             data_received = requests.request(method='POST', url=url, headers=headers, data=payload, files=files)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -1529,12 +1534,12 @@ class SmartOltConnector(models.Model):
 
     def disable_ip_dhcp_snooping(self, onu_external_id):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({})
         files = []
         # url = "https://{{subdomain}}.smartolt.com/api/onu/disable_ip_dhcp_snooping/{{onu_external_id}}"
         try:
-            url = self.url + f'/api/onu/disable_ip_dhcp_snooping/{onu_external_id}'
+            url = self.get_smartolt_url() + f'/api/onu/disable_ip_dhcp_snooping/{onu_external_id}'
             data_received = requests.request(method='POST', url=url, headers=headers, data=payload, files=files)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -1549,12 +1554,12 @@ class SmartOltConnector(models.Model):
 
     def enable_dhcp_option82(self, onu_external_id):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({})
         files = []
         # url = "https://{{subdomain}}.smartolt.com/api/onu/enable_dhcp_option82/{{onu_external_id}}"
         try:
-            url = self.url + f'/api/onu/enable_dhcp_option82/{onu_external_id}'
+            url = self.get_smartolt_url() + f'/api/onu/enable_dhcp_option82/{onu_external_id}'
             data_received = requests.request(method='POST', url=url, headers=headers, data=payload, files=files)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -1569,12 +1574,12 @@ class SmartOltConnector(models.Model):
 
     def disable_dhcp_option82(self, onu_external_id):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({})
         files = []
         # url = "https://{{subdomain}}.smartolt.com/api/onu/disable_dhcp_option82/{{onu_external_id}}"
         try:
-            url = self.url + f'/api/onu/disable_dhcp_option82/{onu_external_id}'
+            url = self.get_smartolt_url() + f'/api/onu/disable_dhcp_option82/{onu_external_id}'
             data_received = requests.request(method='POST', url=url, headers=headers, data=payload, files=files)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -1589,12 +1594,12 @@ class SmartOltConnector(models.Model):
 
     def enable_ip_source_guard(self, onu_external_id):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({})
         files = []
         # url = "https://{{subdomain}}.smartolt.com/api/onu/enable_ip_source_guard/{{onu_external_id}}"
         try:
-            url = self.url + f'/api/onu/enable_ip_source_guard/{onu_external_id}'
+            url = self.get_smartolt_url() + f'/api/onu/enable_ip_source_guard/{onu_external_id}'
             data_received = requests.request(method='POST', url=url, headers=headers, data=payload, files=files)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -1609,12 +1614,12 @@ class SmartOltConnector(models.Model):
 
     def disable_ip_source_guard(self, onu_external_id):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({})
         files = []
         # url = "https://{{subdomain}}.smartolt.com/api/onu/disable_ip_source_guard/{{onu_external_id}}"
         try:
-            url = self.url + f'/api/onu/disable_ip_source_guard/{onu_external_id}'
+            url = self.get_smartolt_url() + f'/api/onu/disable_ip_source_guard/{onu_external_id}'
             data_received = requests.request(method='POST', url=url, headers=headers, data=payload, files=files)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -1629,14 +1634,14 @@ class SmartOltConnector(models.Model):
 
     def enable_allow_remote_access_to_wan_ip(self, onu_external_id, allow_access_from):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({
             'allow_access_from': allow_access_from
         })
         files = []
         # url = "https://{{subdomain}}.smartolt.com/api/onu/enable_allow_remote_access_to_wan_ip/{{onu_external_id}}"
         try:
-            url = self.url + f'/api/onu/enable_allow_remote_access_to_wan_ip/{onu_external_id}'
+            url = self.get_smartolt_url() + f'/api/onu/enable_allow_remote_access_to_wan_ip/{onu_external_id}'
             data_received = requests.request(method='POST', url=url, headers=headers, data=payload, files=files)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -1651,12 +1656,12 @@ class SmartOltConnector(models.Model):
 
     def disable_allow_remote_access_to_wan_ip(self, onu_external_id):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({})
         files = []
         # url = "https://{{subdomain}}.smartolt.com/api/onu/disable_allow_remote_access_to_wan_ip/{{onu_external_id}}"
         try:
-            url = self.url + f'/api/onu/disable_allow_remote_access_to_wan_ip/{onu_external_id}'
+            url = self.get_smartolt_url() + f'/api/onu/disable_allow_remote_access_to_wan_ip/{onu_external_id}'
             data_received = requests.request(method='POST', url=url, headers=headers, data=payload, files=files)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -1671,7 +1676,7 @@ class SmartOltConnector(models.Model):
 
     def update_onu_speed_profiles(self, onu_external_id, upload_speed_profile_name, download_speed_profile_name):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({
             'upload_speed_profile_name': upload_speed_profile_name,
             'download_speed_profile_name': download_speed_profile_name
@@ -1679,7 +1684,7 @@ class SmartOltConnector(models.Model):
         files = []
         # url = "https://{{subdomain}}.smartolt.com/api/onu/update_onu_speed_profiles/{{onu_external_id}}"
         try:
-            url = self.url + f'/api/onu/update_onu_speed_profiles/{onu_external_id}'
+            url = self.get_smartolt_url() + f'/api/onu/update_onu_speed_profiles/{onu_external_id}'
             data_received = requests.request(method='POST', url=url, headers=headers, data=payload, files=files)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -1694,7 +1699,7 @@ class SmartOltConnector(models.Model):
 
     def bulk_update_speed_profiles(self, onus_external_ids, upload_speed_profile_name, download_speed_profile_name):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({
             'onus_external_ids': onus_external_ids,
             'upload_speed_profile_name': upload_speed_profile_name,
@@ -1703,7 +1708,7 @@ class SmartOltConnector(models.Model):
         files = []
         # url = "https://{{subdomain}}.smartolt.com/api/onu/bulk_update_speed_profiles"
         try:
-            url = self.url + f'/api/onu/bulk_update_speed_profiles'
+            url = self.get_smartolt_url() + f'/api/onu/bulk_update_speed_profiles'
             data_received = requests.request(method='POST', url=url, headers=headers, data=payload, files=files)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -1720,7 +1725,7 @@ class SmartOltConnector(models.Model):
                             use_other_all_tls_vlan=None,
                             vlan=None, upload_speed_profile_name=None, download_speed_profile_name=None):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({
             'service_port': service_port,
             'cvlan': cvlan,
@@ -1733,7 +1738,7 @@ class SmartOltConnector(models.Model):
         files = []
         # url = "https://{{subdomain}}.smartolt.com/api/onu/update_service_port/{{onu_external_id}}"
         try:
-            url = self.url + f'/api/onu/update_service_port/{onu_external_id}'
+            url = self.get_smartolt_url() + f'/api/onu/update_service_port/{onu_external_id}'
             data_received = requests.request(method='POST', url=url, headers=headers, data=payload, files=files)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -1748,7 +1753,7 @@ class SmartOltConnector(models.Model):
 
     def set_ethernet_port_lan(self, onu_external_id, ethernet_port, dhcp):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({
             'ethernet_port': ethernet_port,
             'dhcp': dhcp
@@ -1756,7 +1761,7 @@ class SmartOltConnector(models.Model):
         files = []
         # url = "https://{{subdomain}}.smartolt.com/api/onu/set_ethernet_port_lan/{{onu_external_id}}"
         try:
-            url = self.url + f'/api/onu/update_service_port/{onu_external_id}'
+            url = self.get_smartolt_url() + f'/api/onu/update_service_port/{onu_external_id}'
             data_received = requests.request(method='POST', url=url, headers=headers, data=payload, files=files)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -1771,7 +1776,7 @@ class SmartOltConnector(models.Model):
 
     def set_ethernet_port_iptv(self, onu_external_id, ethernet_port, dhcp):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({
             'ethernet_port': ethernet_port,
             'dhcp': dhcp
@@ -1779,7 +1784,7 @@ class SmartOltConnector(models.Model):
         files = []
         # url = "https://{{subdomain}}.smartolt.com/api/onu/set_ethernet_port_iptv/{{onu_external_id}}"
         try:
-            url = self.url + f'/api/onu/set_ethernet_port_iptv/{onu_external_id}'
+            url = self.get_smartolt_url() + f'/api/onu/set_ethernet_port_iptv/{onu_external_id}'
             data_received = requests.request(method='POST', url=url, headers=headers, data=payload, files=files)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -1794,7 +1799,7 @@ class SmartOltConnector(models.Model):
 
     def set_ethernet_port_access(self, onu_external_id, ethernet_port, vlan, dhcp):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({
             'ethernet_port': ethernet_port,
             'vlan': vlan,
@@ -1803,7 +1808,7 @@ class SmartOltConnector(models.Model):
         files = []
         # url = "https://{{subdomain}}.smartolt.com/api/onu/set_ethernet_port_access/{{onu_external_id}}"
         try:
-            url = self.url + f'/api/onu/set_ethernet_port_access/{onu_external_id}'
+            url = self.get_smartolt_url() + f'/api/onu/set_ethernet_port_access/{onu_external_id}'
             data_received = requests.request(method='POST', url=url, headers=headers, data=payload, files=files)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -1818,7 +1823,7 @@ class SmartOltConnector(models.Model):
 
     def set_ethernet_port_hybrid(self, onu_external_id, ethernet_port, vlan, allowed_vlans, dhcp):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({
             'ethernet_port': ethernet_port,
             'vlan': vlan,
@@ -1828,7 +1833,7 @@ class SmartOltConnector(models.Model):
         files = []
         # url = "https://{{subdomain}}.smartolt.com/api/onu/set_ethernet_port_hybrid/{{onu_external_id}}"
         try:
-            url = self.url + f'/api/onu/set_ethernet_port_hybrid/{onu_external_id}'
+            url = self.get_smartolt_url() + f'/api/onu/set_ethernet_port_hybrid/{onu_external_id}'
             data_received = requests.request(method='POST', url=url, headers=headers, data=payload, files=files)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -1843,7 +1848,7 @@ class SmartOltConnector(models.Model):
 
     def set_ethernet_port_trunk(self, onu_external_id, ethernet_port, allowed_vlans, dhcp):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({
             'ethernet_port': ethernet_port,
             'allowed_vlans': allowed_vlans,
@@ -1852,7 +1857,7 @@ class SmartOltConnector(models.Model):
         files = []
         # url = "https://{{subdomain}}.smartolt.com/api/onu/set_ethernet_port_trunk/{{onu_external_id}}"
         try:
-            url = self.url + f'/api/onu/set_ethernet_port_trunk/{onu_external_id}'
+            url = self.get_smartolt_url() + f'/api/onu/set_ethernet_port_trunk/{onu_external_id}'
             data_received = requests.request(method='POST', url=url, headers=headers, data=payload, files=files)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -1867,7 +1872,7 @@ class SmartOltConnector(models.Model):
 
     def set_ethernet_port_transparent(self, onu_external_id, ethernet_port, dhcp):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({
             'ethernet_port': ethernet_port,
             'dhcp': dhcp
@@ -1875,7 +1880,7 @@ class SmartOltConnector(models.Model):
         files = []
         # url = "https://{{subdomain}}.smartolt.com/api/onu/set_ethernet_port_transparent/{{onu_external_id}}"
         try:
-            url = self.url + f'/api/onu/set_ethernet_port_transparent/{onu_external_id}'
+            url = self.get_smartolt_url() + f'/api/onu/set_ethernet_port_transparent/{onu_external_id}'
             data_received = requests.request(method='POST', url=url, headers=headers, data=payload, files=files)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -1890,14 +1895,14 @@ class SmartOltConnector(models.Model):
 
     def shutdown_ethernet_port(self, onu_external_id, ethernet_port):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({
             'ethernet_port': ethernet_port
         })
         files = []
         # url = "https://{{subdomain}}.smartolt.com/api/onu/shutdown_ethernet_port/{{onu_external_id}}"
         try:
-            url = self.url + f'/api/onu/shutdown_ethernet_port/{onu_external_id}'
+            url = self.get_smartolt_url() + f'/api/onu/shutdown_ethernet_port/{onu_external_id}'
             data_received = requests.request(method='POST', url=url, headers=headers, data=payload, files=files)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -1912,7 +1917,7 @@ class SmartOltConnector(models.Model):
 
     def set_wifi_port_lan(self, onu_external_id, wifi_port, dhcp, ssid, password, authentication_mode):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({
             'wifi_port': wifi_port,
             'dhcp': dhcp,
@@ -1923,7 +1928,7 @@ class SmartOltConnector(models.Model):
         files = []
         # url = "https://{{subdomain}}.smartolt.com/api/onu/set_wifi_port_lan/{{onu_external_id}}"
         try:
-            url = self.url + f'/api/onu/set_wifi_port_lan/{onu_external_id}'
+            url = self.get_smartolt_url() + f'/api/onu/set_wifi_port_lan/{onu_external_id}'
             data_received = requests.request(method='POST', url=url, headers=headers, data=payload, files=files)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -1938,7 +1943,7 @@ class SmartOltConnector(models.Model):
 
     def set_wifi_port_iptv(self, onu_external_id, wifi_port, dhcp, ssid, password, authentication_mode):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({
             'wifi_port': wifi_port,
             'dhcp': dhcp,
@@ -1949,7 +1954,7 @@ class SmartOltConnector(models.Model):
         files = []
         # url = "https://{{subdomain}}.smartolt.com/api/onu/set_wifi_port_iptv/{{onu_external_id}}"
         try:
-            url = self.url + f'/api/onu/set_wifi_port_iptv/{onu_external_id}'
+            url = self.get_smartolt_url() + f'/api/onu/set_wifi_port_iptv/{onu_external_id}'
             data_received = requests.request(method='POST', url=url, headers=headers, data=payload, files=files)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -1964,7 +1969,7 @@ class SmartOltConnector(models.Model):
 
     def set_wifi_port_access(self, onu_external_id, wifi_port, vlan, dhcp, ssid, password, authentication_mode):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({
             'wifi_port': wifi_port,
             'vlan': vlan,
@@ -1976,7 +1981,7 @@ class SmartOltConnector(models.Model):
         files = []
         # url = "https://{{subdomain}}.smartolt.com/api/onu/set_wifi_port_access/{{onu_external_id}}"
         try:
-            url = self.url + f'/api/onu/set_wifi_port_access/{onu_external_id}'
+            url = self.get_smartolt_url() + f'/api/onu/set_wifi_port_access/{onu_external_id}'
             data_received = requests.request(method='POST', url=url, headers=headers, data=payload, files=files)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -1992,7 +1997,7 @@ class SmartOltConnector(models.Model):
     def set_wifi_port_hybrid(self, onu_external_id, wifi_port, vlan, allowed_vlans, dhcp, ssid, password,
                              authentication_mode):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({
             'wifi_port': wifi_port,
             'vlan': vlan,
@@ -2005,7 +2010,7 @@ class SmartOltConnector(models.Model):
         files = []
         # url = "https://{{subdomain}}.smartolt.com/api/onu/set_wifi_port_hybrid/{{onu_external_id}}"
         try:
-            url = self.url + f'/api/onu/set_wifi_port_hybrid/{onu_external_id}'
+            url = self.get_smartolt_url() + f'/api/onu/set_wifi_port_hybrid/{onu_external_id}'
             data_received = requests.request(method='POST', url=url, headers=headers, data=payload, files=files)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -2020,7 +2025,7 @@ class SmartOltConnector(models.Model):
 
     def set_wifi_port_trunk(self, onu_external_id, wifi_port, allowed_vlans, dhcp, ssid, password, authentication_mode):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({
             'wifi_port': wifi_port,
             'allowed_vlans': allowed_vlans,
@@ -2032,7 +2037,7 @@ class SmartOltConnector(models.Model):
         files = []
         # url = "https://{{subdomain}}.smartolt.com/api/onu/set_wifi_port_trunk/{{onu_external_id}}"
         try:
-            url = self.url + f'/api/onu/set_wifi_port_trunk/{onu_external_id}'
+            url = self.get_smartolt_url() + f'/api/onu/set_wifi_port_trunk/{onu_external_id}'
             data_received = requests.request(method='POST', url=url, headers=headers, data=payload, files=files)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -2047,7 +2052,7 @@ class SmartOltConnector(models.Model):
 
     def set_wifi_port_transparent(self, onu_external_id, wifi_port, dhcp, ssid, password, authentication_mode):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({
             'wifi_port': wifi_port,
             'dhcp': dhcp,
@@ -2058,7 +2063,7 @@ class SmartOltConnector(models.Model):
         files = []
         # url = "https://{{subdomain}}.smartolt.com/api/onu/set_wifi_port_transparent/{{onu_external_id}}"
         try:
-            url = self.url + f'/api/onu/set_wifi_port_transparent/{onu_external_id}'
+            url = self.get_smartolt_url() + f'/api/onu/set_wifi_port_transparent/{onu_external_id}'
             data_received = requests.request(method='POST', url=url, headers=headers, data=payload, files=files)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -2073,14 +2078,14 @@ class SmartOltConnector(models.Model):
 
     def shutdown_wifi_port(self, onu_external_id, wifi_port):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({
             'wifi_port': wifi_port
         })
         files = []
         # url = "https://{{subdomain}}.smartolt.com/api/onu/shutdown_wifi_port/{{onu_external_id}}"
         try:
-            url = self.url + f'/api/onu/shutdown_wifi_port/{onu_external_id}'
+            url = self.get_smartolt_url() + f'/api/onu/shutdown_wifi_port/{onu_external_id}'
             data_received = requests.request(method='POST', url=url, headers=headers, data=payload, files=files)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -2096,7 +2101,7 @@ class SmartOltConnector(models.Model):
     def enable_iptv(self, onu_external_id, vlan, cvlan, svlan, tag_transform_mode, upload_speed_profile_name,
                     download_speed_profile_name, allowed_macs, filtered_macs):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({
             'vlan': vlan,
             'cvlan': cvlan,
@@ -2110,7 +2115,7 @@ class SmartOltConnector(models.Model):
         files = []
         # url = "https://{{subdomain}}.smartolt.com/api/onu/enable_iptv/{{onu_external_id}}"
         try:
-            url = self.url + f'/api/onu/enable_iptv/{onu_external_id}'
+            url = self.get_smartolt_url() + f'/api/onu/enable_iptv/{onu_external_id}'
             data_received = requests.request(method='POST', url=url, headers=headers, data=payload, files=files)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -2125,12 +2130,12 @@ class SmartOltConnector(models.Model):
 
     def disable_iptv(self, onu_external_id):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({})
         files = []
         # url = "https://{{subdomain}}.smartolt.com/api/onu/disable_iptv/{{onu_external_id}}"
         try:
-            url = self.url + f'/api/onu/disable_iptv/{onu_external_id}'
+            url = self.get_smartolt_url() + f'/api/onu/disable_iptv/{onu_external_id}'
             data_received = requests.request(method='POST', url=url, headers=headers, data=payload, files=files)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -2145,12 +2150,12 @@ class SmartOltConnector(models.Model):
 
     def enable_catv(self, onu_external_id):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({})
         files = []
         # url = "https://{{subdomain}}.smartolt.com/api/onu/enable_catv/{{onu_external_id}}"
         try:
-            url = self.url + f'/api/onu/enable_catv/{onu_external_id}'
+            url = self.get_smartolt_url() + f'/api/onu/enable_catv/{onu_external_id}'
             data_received = requests.request(method='POST', url=url, headers=headers, data=payload, files=files)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -2165,14 +2170,14 @@ class SmartOltConnector(models.Model):
 
     def bulk_enable_catv(self, onu_external_ids):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({
             'onu_external_ids': onu_external_ids
         })
         files = []
         # url = "https://{{subdomain}}.smartolt.com/api/onu/bulk_enable_catv"
         try:
-            url = self.url + f'/api/onu/bulk_enable_catv'
+            url = self.get_smartolt_url() + f'/api/onu/bulk_enable_catv'
             data_received = requests.request(method='POST', url=url, headers=headers, data=payload, files=files)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -2187,12 +2192,12 @@ class SmartOltConnector(models.Model):
 
     def disable_catv(self, onu_external_id):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({})
         files = []
         # url = "https://{{subdomain}}.smartolt.com/api/onu/disable_catv/{{onu_external_id}}"
         try:
-            url = self.url + f'/api/onu/disable_catv/{onu_external_id}'
+            url = self.get_smartolt_url() + f'/api/onu/disable_catv/{onu_external_id}'
             data_received = requests.request(method='POST', url=url, headers=headers, data=payload, files=files)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -2207,14 +2212,14 @@ class SmartOltConnector(models.Model):
 
     def bulk_disable_catv(self, onu_external_ids):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({
             'onu_external_ids': onu_external_ids
         })
         files = []
         # url = "https://{{subdomain}}.smartolt.com/api/onu/bulk_disable_catv"
         try:
-            url = self.url + f'/api/onu/bulk_disable_catv'
+            url = self.get_smartolt_url() + f'/api/onu/bulk_disable_catv'
             data_received = requests.request(method='POST', url=url, headers=headers, data=payload, files=files)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -2229,12 +2234,12 @@ class SmartOltConnector(models.Model):
 
     def reboot(self, onu_external_id):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({})
         files = []
         # url = "https://{{subdomain}}.smartolt.com/api/onu/reboot/{{onu_external_id}}"
         try:
-            url = self.url + f'/api/onu/reboot/{onu_external_id}'
+            url = self.get_smartolt_url() + f'/api/onu/reboot/{onu_external_id}'
             data_received = requests.request(method='POST', url=url, headers=headers, data=payload, files=files)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -2249,12 +2254,12 @@ class SmartOltConnector(models.Model):
 
     def resync_config(self, onu_external_id):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({})
         files = []
         # url = "https://{{subdomain}}.smartolt.com/api/onu/resync_config/{{onu_external_id}}"
         try:
-            url = self.url + f'/api/onu/resync_config/{onu_external_id}'
+            url = self.get_smartolt_url() + f'/api/onu/resync_config/{onu_external_id}'
             data_received = requests.request(method='POST', url=url, headers=headers, data=payload, files=files)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -2269,12 +2274,12 @@ class SmartOltConnector(models.Model):
 
     def restore_factory_defaults(self, onu_external_id):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({})
         files = []
         # url = "https://{{subdomain}}.smartolt.com/api/onu/restore_factory_defaults/{{onu_external_id}}"
         try:
-            url = self.url + f'/api/onu/restore_factory_defaults/{onu_external_id}'
+            url = self.get_smartolt_url() + f'/api/onu/restore_factory_defaults/{onu_external_id}'
             data_received = requests.request(method='POST', url=url, headers=headers, data=payload, files=files)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -2289,12 +2294,12 @@ class SmartOltConnector(models.Model):
 
     def disable(self, onu_external_id):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({})
         files = []
         # url = "https://{{subdomain}}.smartolt.com/api/onu/disable/{{onu_external_id}}"
         try:
-            url = self.url + f'/api/onu/disable/{onu_external_id}'
+            url = self.get_smartolt_url() + f'/api/onu/disable/{onu_external_id}'
             data_received = requests.request(method='POST', url=url, headers=headers, data=payload, files=files)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -2309,14 +2314,14 @@ class SmartOltConnector(models.Model):
 
     def bulk_disable(self, onu_external_ids):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({
             'onu_external_ids': onu_external_ids
         })
         files = []
         # url = "https://{{subdomain}}.smartolt.com/api/onu/bulk_disable"
         try:
-            url = self.url + f'/api/onu/bulk_disable'
+            url = self.get_smartolt_url() + f'/api/onu/bulk_disable'
             data_received = requests.request(method='POST', url=url, headers=headers, data=payload, files=files)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -2331,12 +2336,12 @@ class SmartOltConnector(models.Model):
 
     def enable(self, onu_external_id):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({})
         files = []
         # url = "https://{{subdomain}}.smartolt.com/api/onu/enable/{{onu_external_id}}"
         try:
-            url = self.url + f'/api/onu/enable/{onu_external_id}'
+            url = self.get_smartolt_url() + f'/api/onu/enable/{onu_external_id}'
             data_received = requests.request(method='POST', url=url, headers=headers, data=payload, files=files)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -2351,14 +2356,14 @@ class SmartOltConnector(models.Model):
 
     def bulk_enable(self, onu_external_ids):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({
             'onu_external_ids': onu_external_ids
         })
         files = []
         # url = "https://{{subdomain}}.smartolt.com/api/onu/bulk_enable"
         try:
-            url = self.url + f'/api/onu/bulk_enable'
+            url = self.get_smartolt_url() + f'/api/onu/bulk_enable'
             data_received = requests.request(method='POST', url=url, headers=headers, data=payload, files=files)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:
@@ -2373,12 +2378,12 @@ class SmartOltConnector(models.Model):
 
     def delete(self, onu_external_id):
         result = set_result()
-        headers = {'X-Token': self.api_key, 'Content-Type': 'application/json'}
+        headers = self.get_headers()
         payload = json.dumps({})
         files = []
         # url = "https://{{subdomain}}.smartolt.com/api/onu/delete/{{onu_external_id}}"
         try:
-            url = self.url + f'/api/onu/delete/{onu_external_id}'
+            url = self.get_smartolt_url() + f'/api/onu/delete/{onu_external_id}'
             data_received = requests.request(method='POST', url=url, headers=headers, data=payload, files=files)
             result = self.handle_response(result, data_received)
         except exceptions.HTTPError as e:

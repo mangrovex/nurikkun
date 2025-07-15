@@ -1,4 +1,4 @@
 # -*- coding: utf-8 -*-
 
-from . import smartolt_connector
+from . import res_company
 
