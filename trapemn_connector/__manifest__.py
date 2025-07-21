@@ -13,8 +13,7 @@
     'depends': ['base', 'mail'],
     'data': [
         'security/ir.model.access.csv',
-        'views/trapemn_connector_views.xml',
-        'views/menu.xml',
+        'views/res_company_views.xml'
     ],
     'demo': [],
     'assets': {},

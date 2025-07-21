@@ -1,3 +1,4 @@
 # -*- coding: utf-8 -*-
 
-from . import trapemn_connector
+from . import res_company
+from . import connection
