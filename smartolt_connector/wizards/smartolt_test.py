@@ -288,6 +288,36 @@ class SmartoltTestWizard(models.TransientModel):
             self.message = f"Ocurrió un error: {str(e)}"
         return self._return_wizard()
 
+    def action_enable_catv(self):
+        """Habilita ONU con base a su External ID."""
+        self.ensure_one()
+        conn = self._get_api_client()
+        self.message = ''
+        try:
+            json_data = conn.enable_catv(self.external_id)
+            if json_data.get('status') and json_data.get('response_code') == 'success':
+                self.message = json.dumps(json_data['data']['response'], indent=2, ensure_ascii=False)
+            else:
+                self.message = json.dumps(json_data, indent=2, ensure_ascii=False)
+        except Exception as e:
+            self.message = f"Ocurrió un error: {str(e)}"
+        return self._return_wizard()
+
+    def action_disable_catv(self):
+        """Habilita ONU con base a su External ID."""
+        self.ensure_one()
+        conn = self._get_api_client()
+        self.message = ''
+        try:
+            json_data = conn.disable_catv(self.external_id)
+            if json_data.get('status') and json_data.get('response_code') == 'success':
+                self.message = json.dumps(json_data['data']['response'], indent=2, ensure_ascii=False)
+            else:
+                self.message = json.dumps(json_data, indent=2, ensure_ascii=False)
+        except Exception as e:
+            self.message = f"Ocurrió un error: {str(e)}"
+        return self._return_wizard()
+
     def action_authorize_onu(self):
         self.ensure_one()
         conn = self._get_api_client()

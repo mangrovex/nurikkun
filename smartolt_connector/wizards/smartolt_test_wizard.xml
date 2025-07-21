@@ -43,6 +43,8 @@
                              <button name="action_authorize_onu" type="object" string="ONU Authorize"/>
                             <button name="action_enable_onu" type="object" string="ONU Enable"/>
                             <button name="action_disable_onu" type="object" string="ONU Disable"/>
+                            <button name="action_enable_catv" type="object" string="CATV Enable"/>
+                            <button name="action_disable_catv" type="object" string="CATV Disable"/>
                             <button string="Cancelar" class="btn-secondary" special="cancel"/>
                         </footer>
                     </sheet>
