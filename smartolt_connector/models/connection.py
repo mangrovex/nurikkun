@@ -181,7 +181,7 @@ class ConnectionSmartoltApi:
             payload={}
         )
 
-    def unconfigured_onus_for_olt(self, olt_id):
+    def unconfigured_onus_for_olt(self, olt_id, sn=None):
         return self._make_smartolt_request(
             endpoint=f'/api/onu/unconfigured_onus_for_olt/{olt_id}',
             method='GET',
@@ -197,7 +197,7 @@ class ConnectionSmartoltApi:
             params=params
         )
 
-    def order_assing(self, params=None):
+    def get_onus_administrative_statuses(self, params=None):
         # url = "https://{{subdomain}}.smartolt.com/api/onu/get_onus_administrative_statuses?olt_id=1&board=2&port=3&zone=City Centre"
         return self._make_smartolt_request(
             endpoint='/api/onu/get_onus_administrative_statuses',
@@ -236,7 +236,7 @@ class ConnectionSmartoltApi:
     def get_all_onus_gps_coordinates(self):
         # url = "https://{{subdomain}}.smartolt.com/api/onu/get_all_onus_gps_coordinates"
         return self._make_smartolt_request(
-            endpoint='/api/onu/get_all_onus_gps_coordinates'
+            endpoint=f'/api/onu/get_all_onus_gps_coordinates?olt_id=2&board=4&port=7&zone=SAN&odb=siquirres prueba'
         )
 
     def get_onu_status(self, onu_external_id):

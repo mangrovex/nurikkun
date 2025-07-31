@@ -45,6 +45,7 @@
                             <button name="action_disable_onu" type="object" string="ONU Disable"/>
                             <button name="action_enable_catv" type="object" string="CATV Enable"/>
                             <button name="action_disable_catv" type="object" string="CATV Disable"/>
+                            <button name="action_all_onus_gps" type="object" string="ONUs GPS"/>
                             <button string="Cancelar" class="btn-secondary" special="cancel"/>
                         </footer>
                     </sheet>

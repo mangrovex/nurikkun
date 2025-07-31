@@ -331,3 +331,17 @@ class SmartoltTestWizard(models.TransientModel):
         except Exception as e:
             self.message = f"Ocurrió un error: {str(e)}"
         return self._return_wizard()
+
+    def action_all_onus_gps(self):
+        self.ensure_one()
+        conn = self._get_api_client()
+        self.message = ''
+        try:
+            json_data = conn.get_all_onus_gps_coordinates()
+            if json_data.get('status') and json_data.get('response_code') == 'success':
+                self.message = json.dumps(json_data['data']['onus'], indent=2, ensure_ascii=False)
+            else:
+                self.message = json.dumps(json_data, indent=2, ensure_ascii=False)
+        except Exception as e:
+            self.message = f"Ocurrió un error: {str(e)}"
+        return self._return_wizard()

@@ -2,7 +2,7 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
 from odoo import fields, models
-
+from odoo.addons.smartolt_connector.models.connection import ConnectionSmartoltApi
 
 class CableCaribePlan(models.Model):
     _name = "cc.isp.plan"
@@ -31,8 +31,9 @@ class CableCaribePlan(models.Model):
         required=False)
 
     def action_get_profiles(self):
-        json_data = self.env.company.get_speed_profiles()
-        data = json_data['data']
+        conn =  ConnectionSmartoltApi(self.env.company.smartolt_url, self.env.company.smartolt_api_key)
+        json_data = conn.get_speed_profiles()
+        data = json_data['data']['response']
         for plan in data:
             plan_id = self.env['cc.isp.plan'].search([('smartolt_id', '=', plan['id'])])
             plan['smartolt_id'] = plan['id']

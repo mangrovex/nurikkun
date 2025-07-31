@@ -14,10 +14,8 @@
     'data': [
         'security/ir.model.access.csv',
         'data/cc_isp_quintil_data.xml',
-        'data/cc_isp_taxes_data.xml',
         'views/cc_isp_quintil_views.xml',
         'views/cc_isp_plan_views.xml',
-        'views/cc_isp_taxes_views.xml',
         'views/sale_order_views.xml',
         'views/cc_isp_menu.xml',
     ],
