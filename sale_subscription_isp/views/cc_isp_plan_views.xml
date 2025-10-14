@@ -39,7 +39,7 @@
         <field name="arch" type="xml">
             <tree default_order="smartolt_id">
                 <header>
-                    <button type="object" name="action_get_profiles" string="Obtener planes" class="btn-primary ms-1"
+                    <button type="object" name="action_get_profiles" icon="fa-refresh" help="Obtener planes" class="btn-primary ms-1"
                             display="always"/>
                 </header>
                 <field name="smartolt_id"/>
