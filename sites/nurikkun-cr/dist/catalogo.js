@@ -19,6 +19,7 @@ const groups = [...document.querySelectorAll(".family")].map((section) => ({
         card.dataset.topic,
         card.querySelector("h4").textContent,
         card.querySelector("p").textContent,
+        card.querySelector("dl").textContent,
       ].join(" "),
     ),
   })),

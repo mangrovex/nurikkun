@@ -4,12 +4,18 @@ on:
   push:
     branches: ["20.0"]
     paths:
-      - "sites/nurikkun-cr/dist/**"
+      - "addons/*/__manifest__.py"
+      - "third_party/l10n_cr/*/__manifest__.py"
+      - "third_party/oca/*/__manifest__.py"
+      - "sites/nurikkun-cr/**"
       - ".github/workflows/nurikkun-pages.yml"
   pull_request:
     branches: ["20.0"]
     paths:
-      - "sites/nurikkun-cr/dist/**"
+      - "addons/*/__manifest__.py"
+      - "third_party/l10n_cr/*/__manifest__.py"
+      - "third_party/oca/*/__manifest__.py"
+      - "sites/nurikkun-cr/**"
       - ".github/workflows/nurikkun-pages.yml"
   workflow_dispatch:
 
@@ -28,6 +34,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Probar y generar el catálogo desde los manifiestos
+        working-directory: sites/nurikkun-cr
+        run: |
+          python3 -m unittest -v test_generate
+          python3 generate.py
       - name: Comprobar los archivos públicos
         working-directory: sites/nurikkun-cr/dist
         run: |
