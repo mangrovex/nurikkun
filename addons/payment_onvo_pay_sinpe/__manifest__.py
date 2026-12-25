@@ -7,7 +7,7 @@
     "category": "Accounting/Payment Providers",
     "license": "LGPL-3",
     "depends": ["payment_onvo_pay_card"],
-    "data": ["payment_method_data.xml"],
+    "data": ["data/payment_method_data.xml"],
     "images": ["static/description/banner.png", "static/description/icon.png"],
     "installable": True,
     "application": False,

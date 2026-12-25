@@ -18,6 +18,6 @@ msgstr ""
 
 #. module: payment_onvo_pay_sinpe
 #. odoo-python
-#: code:addons/payment_onvo_pay_sinpe/payment_provider.py:0
+#: code:addons/payment_onvo_pay_sinpe/models/payment_provider.py:0
 msgid "SINPE Móvil requires an active method and CRC."
 msgstr "Para usar SINPE Móvil debes activar el método y cobrar en colones."
