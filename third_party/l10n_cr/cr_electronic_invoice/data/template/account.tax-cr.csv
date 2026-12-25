@@ -1,0 +1,50 @@
+id,country_id,tax_code,name,amount,type_tax_use,tax_group_id,description,sequence,iva_tax_desc,iva_tax_code,non_tax_deductible
+fe_cr_iva_tax_0,base.cr,01,IVA 0%,0,sale,fe_cr_tax_group_IVA0,IVA 0%,10,Tarifa 0%,01,
+fe_cr_iva_tax_00,base.cr,01,IVA 0%,0,purchase,fe_cr_tax_group_IVA0,IVA 0%,10,Tarifa 0%,01,
+fe_cr_iva_tax_00_ND,base.cr,01,IVA 0% (No deducible),0,purchase,fe_cr_tax_group_IVA_ND,IVA 0% (No deducible),10,Tarifa 0% (No deducible),01,True
+fe_cr_iva_tax_01,base.cr,01,IVA,13,sale,fe_cr_tax_group_IVA13,IVA General 13%,10,Tarifa General 13%,08,
+fe_cr_iva_tax_02,base.cr,01,IVA,13,purchase,fe_cr_tax_group_IVA13,IVA General 13%,10,Tarifa General 13%,08,
+fe_cr_iva_tax_02_ND,base.cr,01,IVA 13% (No deducible),13,purchase,fe_cr_tax_group_IVA_ND,IVA General 13% (No deducible),10,Tarifa General 13% (No deducible),08,True
+fe_cr_iva_tax_03,base.cr,01,IVA 1% (Tarifa Reducida),1,sale,fe_cr_tax_group_IVA1,IVA 1% (Tarifa Reducida),10,Tarifa reducida 1%,02,
+fe_cr_iva_tax_04,base.cr,01,IVA 1% (Tarifa Reducida),1,purchase,fe_cr_tax_group_IVA1,IVA 1% (Tarifa Reducida),10,Tarifa reducida 1%,02,
+fe_cr_iva_tax_04_ND,base.cr,01,IVA 1% (No deducible),1,purchase,fe_cr_tax_group_IVA_ND,IVA 1% (No deducible),10,Tarifa reducida 1% (No deducible),02,True
+fe_cr_iva_tax_05,base.cr,01,IVA 2% (Tarifa Reducida),2,sale,fe_cr_tax_group_IVA2,IVA 2% (Tarifa Reducida),10,Tarifa reducida 2%,03,
+fe_cr_iva_tax_06,base.cr,01,IVA 2% (Tarifa Reducida),2,purchase,fe_cr_tax_group_IVA2,IVA 2% (Tarifa Reducida),10,Tarifa reducida 2%,03,
+fe_cr_iva_tax_06_ND,base.cr,01,IVA 2% (No deducible),2,purchase,fe_cr_tax_group_IVA_ND,IVA 2% (No deducible),10,Tarifa reducida 2% (No deducible),03,True
+fe_cr_iva_tax_07,base.cr,01,IVA 4% (Tarifa Reducida),4,sale,fe_cr_tax_group_IVA4,IVA 4% (Tarifa Reducida),10,Tarifa reducida 4%,04,
+fe_cr_iva_tax_08,base.cr,01,IVA 4% (Tarifa Reducida),4,purchase,fe_cr_tax_group_IVA4,IVA 4% (Tarifa Reducida),10,Tarifa reducida 4%,04,
+fe_cr_iva_tax_08_ND,base.cr,01,IVA 4% (No deducible),4,purchase,fe_cr_tax_group_IVA_ND,IVA 4% (No deducible),10,Tarifa reducida 4% (No deducible),04,True
+fe_cr_iva_tax_09,base.cr,01,IVA 0% (Transitorio),0,sale,fe_cr_tax_group_IVA0,IVA 0% (Transitorio),10,Transitorio 0%,05,
+fe_cr_iva_tax_10,base.cr,01,IVA 0% (Transitorio),0,purchase,fe_cr_tax_group_IVA0,IVA 0% (Transitorio),10,Transitorio 0%,05,
+fe_cr_iva_tax_10_ND,base.cr,01,IVA 0% (Trans No deducible),0,purchase,fe_cr_tax_group_IVA_ND,IVA 0% (Trans No deducible),10,Transitorio 0% (Trans No deducible),05,True
+fe_cr_iva_tax_11,base.cr,01,IVA 4% (Transitorio),4,sale,fe_cr_tax_group_IVA4,IVA 4% (Transitorio),10,Transitorio 4%,06,
+fe_cr_iva_tax_12,base.cr,01,IVA 4% (Transitorio),4,purchase,fe_cr_tax_group_IVA4,IVA 4% (Transitorio),10,Transitorio 4%,06,
+fe_cr_iva_tax_12_ND,base.cr,01,IVA 4% (Trans No deducible),4,purchase,fe_cr_tax_group_IVA_ND,IVA 4% (Trans No deducible),10,Transitorio 4% (Trans No deducible),06,True
+fe_cr_iva_tax_13,base.cr,01,IVA 8% (Transitorio),8,sale,fe_cr_tax_group_IVA8,IVA 8% (Transitorio),10,Transitorio 8%,07,
+fe_cr_iva_tax_14,base.cr,01,IVA 8% (Transitorio),8,purchase,fe_cr_tax_group_IVA8,IVA 8% (Transitorio),10,Transitorio 8%,07,
+fe_cr_iva_tax_14_ND,base.cr,01,IVA 8% (Trans No deducible),8,purchase,fe_cr_tax_group_IVA_ND,IVA 8% (Trans No deducible),10,Transitorio 8% (Trans No deducible),07,True
+fe_cr_iva_tax_15,base.cr,02,Impuesto Selectivo de Consumo,0,sale,fe_cr_tax_group_SC,Impuesto Selectivo de Consumo,5,N/A,N/A,
+fe_cr_iva_tax_16,base.cr,02,Impuesto Selectivo de Consumo,0,purchase,fe_cr_tax_group_SC,Impuesto Selectivo de Consumo,5,N/A,N/A,
+fe_cr_iva_tax_16_ND,base.cr,02,Impuesto Selectivo de Consumo (No deducible),0,purchase,fe_cr_tax_group_IVA_ND,Impuesto Selectivo de Consumo (No deducible),5,N/A,N/A,True
+fe_cr_iva_tax_17,base.cr,03,Impuesto Único a los Combustibles,0,sale,fe_cr_tax_group_IUC,Impuesto Único a los Combustibles,10,N/A,N/A,
+fe_cr_iva_tax_18,base.cr,03,Impuesto Único a los Combustibles,0,purchase,fe_cr_tax_group_IUC,Impuesto Único a los Combustibles,10,N/A,N/A,
+fe_cr_iva_tax_19,base.cr,04,Impuesto específico de Bebidas Alcohólicas,0,sale,fe_cr_tax_group_IEBA,Impuesto específico de Bebidas Alcohólicas,10,N/A,N/A,
+fe_cr_iva_tax_20,base.cr,04,Impuesto específico de Bebidas Alcohólicas,0,purchase,fe_cr_tax_group_IEBA,Impuesto específico de Bebidas Alcohólicas,10,N/A,N/A,
+fe_cr_iva_tax_21,base.cr,05,Impuesto Específico sobre las bebidas envasadas sin contenido alcohólico y jabones de tocador,0,sale,fe_cr_tax_group_IEBE,Impuesto Específico sobre las bebidas envasadas sin contenido alcohólico y jabones de tocador,10,N/A,N/A,
+fe_cr_iva_tax_22,base.cr,05,Impuesto Específico sobre las bebidas envasadas sin contenido alcohólico y jabones de tocador,0,purchase,fe_cr_tax_group_IEBE,Impuesto Específico sobre las bebidas envasadas sin contenido alcohólico y jabones de tocador,10,N/A,N/A,
+fe_cr_iva_tax_23,base.cr,06,Impuesto a los Productos de Tabaco,0,sale,fe_cr_tax_group_IPT,Impuesto a los Productos de Tabaco,10,N/A,N/A,
+fe_cr_iva_tax_24,base.cr,06,Impuesto a los Productos de Tabaco,0,purchase,fe_cr_tax_group_IPT,Impuesto a los Productos de Tabaco,10,N/A,N/A,
+fe_cr_iva_tax_25,base.cr,07,IVA (cálculo especial),0,sale,fe_cr_tax_group_IVA13,IVA (cálculo especial),10,N/A,N/A,
+fe_cr_iva_tax_26,base.cr,07,IVA (cálculo especial),0,purchase,fe_cr_tax_group_IVA13,IVA (cálculo especial),10,N/A,N/A,
+fe_cr_iva_tax_26_ND,base.cr,07,IVA (cálculo especial - No deducible),0,purchase,fe_cr_tax_group_IVA_ND,IVA (cálculo especial - No deducible),10,N/A,N/A,True
+fe_cr_iva_tax_27,base.cr,08,IVA Régimen de Bienes Usados (Factor),0,sale,fe_cr_tax_group_IRBU,IVA Régimen de Bienes Usados (Factor),10,N/A,N/A,
+fe_cr_iva_tax_28,base.cr,08,IVA Régimen de Bienes Usados (Factor),0,purchase,fe_cr_tax_group_IRBU,IVA Régimen de Bienes Usados (Factor),10,N/A,N/A,
+fe_cr_iva_tax_28_ND,base.cr,08,IVA Régimen de Bienes Usados (Factor - No deducible),0,purchase,fe_cr_tax_group_IVA_ND,IVA Régimen de Bienes Usados (Factor - No deducible),10,N/A,N/A,True
+fe_cr_iva_tax_29,base.cr,12,Impuesto Específico al Cemento,0,sale,fe_cr_tax_group_cemento,Impuesto Específico al Cemento,10,N/A,N/A,
+fe_cr_iva_tax_30,base.cr,12,Impuesto Específico al Cemento,0,purchase,fe_cr_tax_group_cemento,Impuesto Específico al Cemento,10,N/A,N/A,
+fe_cr_iva_tax_31,base.cr,99,Otros,0,sale,fe_cr_tax_group_otros,Otros,10,N/A,N/A,
+fe_cr_iva_tax_32,base.cr,99,Otros,0,purchase,fe_cr_tax_group_otros,Otros,10,N/A,N/A,
+fe_cr_iva_tax_32_ND,base.cr,99,Otros (No deducible),0,purchase,fe_cr_tax_group_IVA_ND,Otros (No deducible),10,N/A,N/A,True
+fe_cr_service_tax_sale,base.cr,service,Impuesto de Servicio,10,sale,fe_cr_tax_group_Servicio,Impuesto de servicio utilizado por los restaurantes,10,Impuesto Servicio 10%,06,
+fe_cr_exempt_tax_sale,base.cr,00,Exento,0,sale,fe_cr_tax_group_Exento,Exento,10,N/A,N/A,
+fe_cr_exempt_tax_purchase,base.cr,00,Exento,0,purchase,fe_cr_tax_group_Exento,Exento,10,N/A,N/A,

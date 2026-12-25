@@ -1,0 +1,18 @@
+id,name,sequence,country_id
+fe_cr_tax_group_IVA0,IVA 0%,0,base.cr
+fe_cr_tax_group_IVA1,IVA 1%,0,base.cr
+fe_cr_tax_group_IVA2,IVA 2%,0,base.cr
+fe_cr_tax_group_IVA4,IVA 4%,0,base.cr
+fe_cr_tax_group_IVA8,IVA 8%,0,base.cr
+fe_cr_tax_group_IVA13,IVA 13%,0,base.cr
+fe_cr_tax_group_IVA_ND,IVA No deducible,0,base.cr
+fe_cr_tax_group_SC,SC,0,base.cr
+fe_cr_tax_group_IUC,IUC,0,base.cr
+fe_cr_tax_group_IEBA,IEBA,0,base.cr
+fe_cr_tax_group_IEBE,IEBE,0,base.cr
+fe_cr_tax_group_IPT,IPT,0,base.cr
+fe_cr_tax_group_IRBU,IRBU,0,base.cr
+fe_cr_tax_group_Servicio,10% Servicio,0,base.cr
+fe_cr_tax_group_Exento,Exento,0,base.cr
+fe_cr_tax_group_cemento,Impuesto Específico al Cemento,,base.cr
+fe_cr_tax_group_otros,Otros,,base.cr

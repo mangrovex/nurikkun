@@ -1,0 +1,100 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+    <record id="uom.product_uom_cm" model="uom.uom">
+        <field name="code">cm</field>
+    </record>
+    <record id="uom.product_uom_day" model="uom.uom">
+        <field name="code">d</field>
+    </record>
+    <record id="uom.product_uom_gram" model="uom.uom">
+        <field name="code">g</field>
+    </record>
+    <record id="uom.product_uom_gal" model="uom.uom">
+        <field name="code">Gal</field>
+    </record>
+    <record id="uom.product_uom_hour" model="uom.uom">
+        <field name="code">h</field>
+    </record>
+    <record id="uom.product_uom_kgm" model="uom.uom">
+        <field name="code">kg</field>
+    </record>
+    <record id="uom.product_uom_km" model="uom.uom">
+        <field name="code">km</field>
+    </record>
+    <record id="uom.product_uom_litre" model="uom.uom">
+        <field name="code">L</field>
+    </record>
+    <record id="uom.product_uom_inch" model="uom.uom">
+        <field name="code">ln</field>
+    </record>
+    <record id="uom.product_uom_meter" model="uom.uom">
+        <field name="code">m</field>
+    </record>
+    <record id="uom.product_uom_oz" model="uom.uom">
+        <field name="code">Oz</field>
+    </record>
+    <record id="uom.product_uom_ton" model="uom.uom">
+        <field name="code">t</field>
+    </record>
+    <record id="uom.product_uom_unit" model="uom.uom">
+        <field name="code">Unid</field>
+    </record>
+    <record id="product_uom_mcubico" model="uom.uom">
+        <field name="name">Metro Cubico</field>
+        <field name="code">m3</field>
+    </record>
+    <record id="product_uom_sp" model="uom.uom">
+        <field name="name">Servicios Profesionales</field>
+        <field name="code">Sp</field>
+    </record>
+    <record id="product_uom_spe" model="uom.uom">
+        <field name="name">Servicios Personales</field>
+        <field name="code">Spe</field>
+    </record>
+    <record id="product_uom_st" model="uom.uom">
+        <field name="name">Servicios Técnicos</field>
+        <field name="code">St</field>
+    </record>
+    <record id="product_uom_os" model="uom.uom">
+        <field name="name">Otro Tipo de Servicio</field>
+        <field name="code">Os</field>
+    </record>
+    <record id="product_uom_i" model="uom.uom">
+        <field name="name">Intereses</field>
+        <field name="code">I</field>
+    </record>
+    <record id="product_uom_com" model="uom.uom">
+        <field name="name">Comisiones</field>
+        <field name="code">Cm</field>
+    </record>
+    <record id="product_uom_alc" model="uom.uom">
+        <field name="name">Alquiler de Uso Comercial</field>
+        <field name="code">Alc</field>
+    </record>
+    <record id="product_uom_al" model="uom.uom">
+        <field name="name">Alquiler de Uso Habitacional</field>
+        <field name="code">Al</field>
+    </record>
+    <record id="uom.product_uom_qt" model="uom.uom">
+        <field name="code">cuarto(s) de galón</field>
+    </record>
+    <record id="uom.product_uom_dozen" model="uom.uom">
+        <field name="code">Docena(s)</field>
+    </record>
+    <record id="uom.product_uom_floz" model="uom.uom">
+        <field name="code">fl oz</field>
+    </record>
+    <record id="uom.product_uom_lb" model="uom.uom">
+        <field name="code">libra(s)</field>
+    </record>
+    <record id="uom.product_uom_mile" model="uom.uom">
+        <field name="code">milla(s)</field>
+    </record>
+    <record id="uom.product_uom_foot" model="uom.uom">
+        <field name="code">pie(s)</field>
+    </record>
+    <record id="product_uom_mcuadrado" model="uom.uom">
+        <field name="name">Metro Cuadrado</field>
+        <field name="code">m2</field>
+    </record>
+</odoo>
