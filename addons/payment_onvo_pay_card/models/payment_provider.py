@@ -2,7 +2,7 @@
 from odoo import api, fields, models
 from odoo.exceptions import ValidationError
 
-from odoo.addons.payment_onvo_pay_api.client import Client, SUPPORTED_CURRENCIES
+from odoo.addons.payment_onvo_pay_api.services.client import Client, SUPPORTED_CURRENCIES
 
 
 def _context_mail_templates(env):

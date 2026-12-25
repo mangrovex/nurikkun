@@ -4,7 +4,7 @@ from unittest.mock import patch
 
 from odoo.exceptions import ValidationError
 from odoo.tests import HttpCase, TransactionCase, tagged
-from odoo.addons.payment_onvo_pay_api.client import Client
+from odoo.addons.payment_onvo_pay_api.services.client import Client
 
 
 class TestCheckout(TransactionCase):

@@ -46,7 +46,7 @@ class TestSinpe(TransactionCase):
         )
         self.assertTrue(method.active)
 
-    @patch("odoo.addons.payment_onvo_pay_api.client.requests.request")
+    @patch("odoo.addons.payment_onvo_pay_api.services.client.requests.request")
     def test_sinpe_checkout_and_confirmation(self, send):
         provider = self.env.ref("payment_onvo_pay_card.payment_acquirer_onvopaycard")
         provider.write(

@@ -1,7 +1,7 @@
 from datetime import timedelta
 
 from odoo import api, fields, models
-from odoo.addons.payment_onvo_pay_api.client import SUPPORTED_CURRENCIES
+from odoo.addons.payment_onvo_pay_api.services.client import SUPPORTED_CURRENCIES
 
 
 class OnvopayAccountMove(models.Model):

@@ -3,7 +3,7 @@ import json
 from odoo import http
 from odoo.exceptions import ValidationError
 from odoo.http import request
-from odoo.addons.payment_onvo_pay_api.client import valid_signature
+from odoo.addons.payment_onvo_pay_api.services.client import valid_signature
 
 
 class OnvopayCardController(http.Controller):

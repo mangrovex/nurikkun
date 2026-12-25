@@ -5,7 +5,7 @@ from unittest.mock import patch
 from odoo.exceptions import ValidationError
 from odoo.tests.common import TransactionCase
 
-from ..client import Client, minor_units, valid_signature
+from ..services.client import Client, minor_units, valid_signature
 
 
 class TestApi(TransactionCase):
@@ -26,7 +26,7 @@ class TestApi(TransactionCase):
         with self.assertRaises(ValidationError):
             Client("onvo_test_secret_key_example", True)
 
-    @patch("odoo.addons.payment_onvo_pay_api.client.requests.request")
+    @patch("odoo.addons.payment_onvo_pay_api.services.client.requests.request")
     def test_checkout(self, send):
         client = Client("onvo_test_secret_key_example", False)
         send.return_value.status_code = 201
@@ -47,7 +47,7 @@ class TestApi(TransactionCase):
         with self.assertRaises(ValidationError):
             client.checkout(*args)
 
-    @patch("odoo.addons.payment_onvo_pay_api.client.requests.request")
+    @patch("odoo.addons.payment_onvo_pay_api.services.client.requests.request")
     def test_invalid_method_never_leaves_odoo(self, send):
         client = Client("onvo_test_secret_key_dummy", False)
         for currency, methods in [

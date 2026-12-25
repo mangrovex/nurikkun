@@ -24,43 +24,43 @@ msgstr ""
 
 #. module: payment_onvo_pay_api
 #. odoo-python
-#: code:addons/payment_onvo_pay_api/client.py:0
+#: code:addons/payment_onvo_pay_api/services/client.py:0
 msgid "Invalid ONVO checkout URL."
 msgstr ""
 
 #. module: payment_onvo_pay_api
 #. odoo-python
-#: code:addons/payment_onvo_pay_api/client.py:0
+#: code:addons/payment_onvo_pay_api/services/client.py:0
 msgid "Invalid ONVO identifier."
 msgstr ""
 
 #. module: payment_onvo_pay_api
 #. odoo-python
-#: code:addons/payment_onvo_pay_api/client.py:0
+#: code:addons/payment_onvo_pay_api/services/client.py:0
 msgid "Invalid ONVO payment method."
 msgstr ""
 
 #. module: payment_onvo_pay_api
 #. odoo-python
-#: code:addons/payment_onvo_pay_api/client.py:0
+#: code:addons/payment_onvo_pay_api/services/client.py:0
 msgid "ONVO did not return a valid response. Check the payment status."
 msgstr ""
 
 #. module: payment_onvo_pay_api
 #. odoo-python
-#: code:addons/payment_onvo_pay_api/client.py:0
+#: code:addons/payment_onvo_pay_api/services/client.py:0
 msgid "ONVO payment details do not match this transaction."
 msgstr ""
 
 #. module: payment_onvo_pay_api
 #. odoo-python
-#: code:addons/payment_onvo_pay_api/client.py:0
+#: code:addons/payment_onvo_pay_api/services/client.py:0
 msgid "ONVO requires a positive amount in CRC or USD."
 msgstr ""
 
 #. module: payment_onvo_pay_api
 #. odoo-python
-#: code:addons/payment_onvo_pay_api/client.py:0
+#: code:addons/payment_onvo_pay_api/services/client.py:0
 msgid "ONVO requires an HTTPS site URL."
 msgstr ""
 
@@ -71,24 +71,24 @@ msgstr ""
 
 #. module: payment_onvo_pay_api
 #. odoo-python
-#: code:addons/payment_onvo_pay_api/client.py:0
+#: code:addons/payment_onvo_pay_api/services/client.py:0
 msgid "The ONVO secret key does not match the payment mode."
 msgstr ""
 
 #. module: payment_onvo_pay_api
 #. odoo-python
-#: code:addons/payment_onvo_pay_api/client.py:0
+#: code:addons/payment_onvo_pay_api/services/client.py:0
 msgid "The amount is below the ONVO minimum."
 msgstr ""
 
 #. module: payment_onvo_pay_api
 #. odoo-python
-#: code:addons/payment_onvo_pay_api/client.py:0
+#: code:addons/payment_onvo_pay_api/services/client.py:0
 msgid "Unexpected ONVO checkout session."
 msgstr ""
 
 #. module: payment_onvo_pay_api
 #. odoo-python
-#: code:addons/payment_onvo_pay_api/client.py:0
+#: code:addons/payment_onvo_pay_api/services/client.py:0
 msgid "Unexpected ONVO intent."
 msgstr ""
