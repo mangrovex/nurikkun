@@ -1,0 +1,65 @@
+name: Publicar Nurikkun en GitHub Pages
+
+on:
+  push:
+    branches: ["20.0"]
+    paths:
+      - "sites/nurikkun-cr/dist/**"
+      - ".github/workflows/nurikkun-pages.yml"
+  pull_request:
+    branches: ["20.0"]
+    paths:
+      - "sites/nurikkun-cr/dist/**"
+      - ".github/workflows/nurikkun-pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nurikkun-pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  site:
+    name: Validar y empaquetar el sitio
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Comprobar los archivos públicos
+        working-directory: sites/nurikkun-cr/dist
+        run: |
+          test -s index.html
+          test -s estilo.css
+          test -s catalogo.js
+          test -s selva.svg
+          test -s fonts/OFL.txt
+          for weight in Regular SemiBold Bold ExtraBold; do
+            test -s "fonts/Mangrovex-$weight.woff2"
+          done
+          if find . -type l -print -quit | grep -q .; then
+            echo "::error::El sitio contiene enlaces simbólicos"
+            exit 1
+          fi
+          node --check catalogo.js
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: sites/nurikkun-cr/dist
+
+  deploy:
+    name: Publicar en GitHub Pages
+    needs: site
+    if: github.ref == 'refs/heads/20.0' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publicar el sitio
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
