@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="pos_order_receipt_cr" inherit_id="point_of_sale.pos_order_receipt">
+        <xpath expr="//t[@t-call='point_of_sale.pos_order_receipt_header']" position="after">
+            <div t-if="order.get('number_electronic')" class="text-center">
+                <strong>Documento fiscal </strong><span t-out="order['tipo_documento']"/>
+                <div>Consecutivo <span t-out="order['sequence']"/></div>
+                <div style="overflow-wrap:anywhere">Clave <span t-out="order['number_electronic']"/></div>
+            </div>
+        </xpath>
+    </template>
+</odoo>
