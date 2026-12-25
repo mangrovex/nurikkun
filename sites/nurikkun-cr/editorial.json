@@ -1,0 +1,166 @@
+{
+  "sale_subscription_isp_plan": {
+    "title": "Planes de internet",
+    "topic": "Suscripciones",
+    "intro": "Calcula el precio de cada plan según la modalidad, el quintil y los servicios contratados.",
+    "note": "Define los productos simple y dúo y el periodo de facturación. El cálculo actualiza la línea del plan y conserva los demás productos.",
+    "icon": "M3 7l9-5 9 5-9 5zM3 12l9 5 9-5M3 17l9 5 9-5",
+    "previous": "sale_subscription_isp"
+  },
+  "project_isp_equipment": {
+    "title": "Equipos e instalaciones",
+    "topic": "Suscripciones",
+    "intro": "Vincula los equipos del cliente con su suscripción, las tareas de instalación y las entregas.",
+    "note": "Selecciona el proyecto de instalaciones y el almacén de la compañía. Al pagar la factura de la suscripción se crea una tarea para el técnico.",
+    "icon": "M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10M8 5l9 5",
+    "previous": "industry_fsm_equipment"
+  },
+  "connector_smartolt": {
+    "title": "Redes con SmartOLT",
+    "topic": "Redes",
+    "intro": "Consulta perfiles de velocidad y gestiona terminales de fibra óptica (ONU).",
+    "note": "Configura el servidor HTTPS y la clave de SmartOLT para cada compañía. El asistente permite consultar una ONU por número de serie.",
+    "icon": "M2 8q10-10 20 0M5 12q7-7 14 0M8 16q4-4 8 0M12 20h.1",
+    "previous": "smartolt_connector"
+  },
+  "connector_trapemn": {
+    "title": "Clientes de Trapemn",
+    "topic": "Redes",
+    "intro": "Conecta Odoo con Trapemn para dar de alta clientes y gestionar sus dispositivos.",
+    "note": "Configura la URL HTTPS y el token de cada compañía. El conector ofrece operaciones para habilitar o suspender clientes y vincular direcciones MAC.",
+    "icon": "M9 13a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-3 3M15 11a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l3-3",
+    "previous": "trapemn_connector"
+  },
+  "l10n_cr_gti_collection": {
+    "title": "Cobros con GTI",
+    "topic": "Cobros",
+    "intro": "Consulta facturas pendientes en colones y registra cobros y reversiones desde GTI.",
+    "note": "Configura el diario GTI y los permisos contables del usuario de integración. Verifica el criterio de aceptación fiscal antes de habilitar los cobros.",
+    "icon": "M4 3h16v18l-4-2-4 2-4-2-4 2z M8 8h8M8 13h5",
+    "previous": "mw_gti_api"
+  },
+  "sms_sngcr_gateway": {
+    "title": "SMS con SNGCR",
+    "topic": "Mensajería",
+    "intro": "Envía mensajes de texto desde Odoo a través de una cuenta de SNGCR.",
+    "note": "Selecciona SNGCR como proveedor de SMS en la cuenta IAP y registra la clave y el dispositivo de envío. Cada destinatario recibe su propio estado de entrega.",
+    "icon": "M4 3h16q2 0 2 2v10q0 2-2 2h-9l-7 5v-5q-2 0-2-2V5q0-2 2-2M7 8h10M7 12h6",
+    "previous": "sms_sngcr"
+  },
+  "payment_onvo_pay_card": {
+    "title": "Tarjetas con ONVO",
+    "topic": "Cobros",
+    "intro": "Cobra facturas en colones o dólares desde la página de pago de ONVO.",
+    "note": "ONVO recibe los datos de la tarjeta. Odoo comprueba el importe, la moneda y el estado del pago antes de confirmarlo.",
+    "icon": "M2 5h20v14H2zM2 10h20M6 15h4",
+    "previous": "payment_onvopaycard",
+    "credit": "Fork de FacturaOdooCR.com"
+  },
+  "payment_onvo_pay_sinpe": {
+    "title": "SINPE Móvil",
+    "topic": "Cobros",
+    "intro": "Ofrece SINPE Móvil para pagar facturas en colones a través de ONVO.",
+    "note": "Activa este método en el proveedor de pago de Odoo una vez que ONVO lo habilite para tu comercio.",
+    "icon": "M6 2h12v20H6zM10 18h4M9 10l2 2 4-4"
+  },
+  "payment_onvo_pay_api": {
+    "title": "Conexión con ONVO",
+    "topic": "Cobros",
+    "intro": "Conecta Odoo con la API de ONVO y verifica la firma de las notificaciones de pago.",
+    "note": "Es la base técnica de los módulos de tarjetas y SINPE Móvil. Distingue las claves de prueba de las de producción.",
+    "icon": "M12 2l9 4v6q0 6-9 10-9-4-9-10V6zM8 12l3 3 5-6"
+  },
+  "erabu_iap": {
+    "title": "Proveedores de servicios IAP",
+    "topic": "Mensajería",
+    "intro": "Elige el proveedor de la cuenta que Odoo utiliza para enviar mensajes.",
+    "note": "El módulo de SMS con SNGCR amplía este selector y permite conservar el envío estándar de Odoo.",
+    "icon": "M3 6h18M3 12h18M3 18h18M8 4v4M16 10v4M9 16v4",
+    "previous": "iap_alternative_provider",
+    "credit": "Fork de Akretion y OCA"
+  },
+  "cr_electronic_invoice": {
+    "title": "Facturación electrónica",
+    "topic": "Facturación",
+    "intro": "Genera comprobantes electrónicos y consulta su estado ante Hacienda.",
+    "note": "Configura la compañía, los diarios y los consecutivos. Prueba la firma y el envío en el ambiente de pruebas de Hacienda antes de pasar a producción.",
+    "icon": "M5 3h14v18l-3-2-4 2-4-2-3 2zM9 8h6M9 12h6"
+  },
+  "cr_electronic_invoice_pos": {
+    "title": "Punto de venta",
+    "topic": "Facturación",
+    "intro": "Emite tiquetes y facturas electrónicas desde el punto de venta de Odoo.",
+    "note": "El servidor asigna el consecutivo fiscal al contabilizar. Revisa el cliente predeterminado y los medios de pago de cada punto de venta.",
+    "icon": "M3 4h18v12H3zM12 16v4M7 20h10M8 9l3 3 5-5"
+  },
+  "cr_import_vendor_bills": {
+    "title": "Facturas de proveedores",
+    "topic": "Facturación",
+    "intro": "Crea borradores a partir de comprobantes XML recibidos por correo.",
+    "note": "Usa un buzón IMAP dedicado por compañía. Comprueba el proveedor y los impuestos antes de contabilizar.",
+    "icon": "M2 5h20v14H2zM2 5l10 8L22 5"
+  },
+  "cabys": {
+    "title": "Catálogo CABYS",
+    "topic": "Productos",
+    "intro": "Asigna a los productos y servicios los códigos tributarios que se usan en las facturas.",
+    "note": "Importa el catálogo desde una hoja de cálculo y vincula cada servicio del ISP con el código correspondiente.",
+    "icon": "M3 3h9l9 9-9 9-9-9zM8 8h.1"
+  },
+  "l10n_cr_country_codes": {
+    "title": "Direcciones de Costa Rica",
+    "topic": "Contactos",
+    "intro": "Organiza las direcciones por provincia, cantón, distrito y barrio.",
+    "note": "La selección de la ubicación permite calcular el código postal en los contactos.",
+    "icon": "M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"
+  },
+  "l10n_cr_hacienda_info_query": {
+    "title": "Consulta de identificación",
+    "topic": "Contactos",
+    "intro": "Consulta los datos fiscales de un cliente o proveedor mediante su identificación.",
+    "note": "La consulta a Hacienda ayuda a completar la ficha del contacto antes de emitir comprobantes.",
+    "icon": "M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0M15 15l6 6M7 10l2 2 4-4"
+  },
+  "res_currency_cr_adapter": {
+    "title": "Tipos de cambio",
+    "topic": "Contabilidad",
+    "intro": "Consulta los tipos de cambio de compra y venta del BCCR o de Hacienda.",
+    "note": "El servicio queda desactivado hasta elegir una fuente. Para usar el BCCR, configura las credenciales de la empresa.",
+    "icon": "M3 8h18l-5-5M21 16H3l5 5"
+  },
+  "cr_electronic_invoice_install": {
+    "title": "Instalador de FE-CR",
+    "topic": "Configuración",
+    "intro": "Instala en conjunto los componentes de facturación electrónica de Costa Rica.",
+    "note": "Incluye siete módulos contando el instalador. Para emitir tiquetes en el punto de venta, añade cr_electronic_invoice_pos.",
+    "icon": "M12 3v12M7 10l5 5 5-5M3 15v6h18v-6"
+  },
+  "account_financial_report": {
+    "title": "Informes financieros",
+    "topic": "Contabilidad",
+    "intro": "Consulta el libro mayor, los diarios, el balance de comprobación y las partidas abiertas.",
+    "note": "También incluye informes de IVA y antigüedad de saldos. El balance usa la jerarquía de cuentas padre de Odoo 20.",
+    "icon": "M3 3v18h18M8 16v-5M13 16V5M18 16V8"
+  },
+  "date_range": {
+    "title": "Rangos de fechas",
+    "topic": "Filtros",
+    "intro": "Define periodos reutilizables para filtrar registros e informes.",
+    "note": "Crea intervalos manualmente o genera una serie de periodos según la frecuencia elegida.",
+    "icon": "M3 5h18v16H3zM3 10h18M8 3v4M16 3v4M8 15h3"
+  },
+  "report_xlsx": {
+    "title": "Informes en Excel",
+    "topic": "Exportación",
+    "intro": "Genera archivos XLSX desde las acciones de informe de Odoo.",
+    "note": "Proporciona la base de exportación que utilizan los informes financieros de OCA.",
+    "icon": "M4 3h16v18H4zM4 9h16M4 15h16M10 9v12"
+  },
+  "report_xlsx_helper": {
+    "title": "Herramientas para XLSX",
+    "topic": "Exportación",
+    "intro": "Reutiliza formatos, fórmulas y diseños de hojas de cálculo en informes personalizados.",
+    "note": "Amplía report_xlsx con utilidades para desarrolladores que preparan libros de Excel.",
+    "icon": "M8 6l-6 6 6 6M16 6l6 6-6 6M14 3l-4 18"
+  }
+}

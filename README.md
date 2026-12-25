@@ -45,7 +45,13 @@ ODOO_EDITION=community TEST_DB=scratch_nuri_ce bash scripts/test-odoo20.sh
 
 ## Publicación del sitio
 
-El [flujo de GitHub Pages](.github/workflows/nurikkun-pages.yml) valida y empaqueta `sites/nurikkun-cr/dist` en los PR contra `20.0`. Al integrar cambios en esa carpeta o en el propio flujo, GitHub Actions publica su contenido en [mangrovex.github.io/nurikkun](https://mangrovex.github.io/nurikkun/). Los cambios exclusivos de los módulos de Odoo no activan la publicación.
+El [flujo de GitHub Pages](.github/workflows/nurikkun-pages.yml) genera el catálogo en cada PR y publica en [mangrovex.github.io/nurikkun](https://mangrovex.github.io/nurikkun/) al integrar en `20.0` cambios en el sitio, el flujo o los archivos `__manifest__.py` de `addons`, `third_party/l10n_cr` y `third_party/oca`. Solo se publica el contenido de `sites/nurikkun-cr/dist`.
+
+Para actualizar la vista previa local, ejecuta `python3 sites/nurikkun-cr/generate.py` y abre `sites/nurikkun-cr/dist/index.html`. GitHub vuelve a generar ese archivo antes de publicar. Edita [la plantilla](sites/nurikkun-cr/index.template.html) para modificar la página. El generador usa la biblioteca estándar de Python y lee los manifiestos sin ejecutar su código.
+
+- Cada módulo instalable debe tener un nombre técnico único y versión `20.0.*`. La carpeta determina el grupo. Los módulos con `installable=False` se excluyen.
+- Las fichas nuevas toman el nombre, el resumen y la categoría del manifiesto. Puedes añadir textos en español, iconos, créditos y nombres históricos en [editorial.json](sites/nurikkun-cr/editorial.json). El orden de sus entradas fija el orden de las fichas destacadas. Las demás se ordenan alfabéticamente por nombre técnico.
+- La edición mínima se calcula a partir de las dependencias directas e indirectas. Si incorporas una dependencia externa exclusiva de Enterprise, añádela a `ENTERPRISE_DEPS` en [generate.py](sites/nurikkun-cr/generate.py).
 
 Para repetir un despliegue, abre [Publicar Nurikkun en GitHub Pages](https://github.com/mangrovex/nurikkun/actions/workflows/nurikkun-pages.yml), selecciona **Run workflow** y elige `20.0`. La fuente de Pages debe permanecer en **GitHub Actions**. Mantén los archivos WOFF2 de Mangrovex Typeface y su licencia en `dist/fonts/`.
 
