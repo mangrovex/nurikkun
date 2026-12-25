@@ -14,7 +14,7 @@ Añade esta carpeta a `addons_path` junto con Community y Enterprise. El [sitio 
 | `l10n_cr_gti_collection` | Consultas, cobros y reversiones en colones |
 | `erabu_iap` | Selección de proveedores alternativos IAP, de Akretion y OCA bajo AGPL-3 |
 | `payment_onvo_pay_api` | Cliente de la API de ONVO y firmas de webhooks |
-| `payment_onvo_pay_card` | Checkout de ONVO, de FacturaOdooCR.com bajo OPL-1 |
+| `payment_onvo_pay_card` | Checkout de ONVO bajo OPL-1 |
 | `payment_onvo_pay_sinpe` | SINPE Móvil en colones para ONVO |
 
 Para instalar los diez módulos juntos, usa Odoo 20 Enterprise. Los módulos `sale_subscription_isp_plan` y `project_isp_equipment` requieren Enterprise. Los otros ocho se pueden instalar por separado en Community. Al instalar `sms_sngcr_gateway`, Odoo instala también `erabu_iap`.
