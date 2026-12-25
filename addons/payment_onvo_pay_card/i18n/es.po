@@ -1,0 +1,85 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* payment_onvo_pay_card
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 19:49+0000\n"
+"PO-Revision-Date: 2026-12-25 19:49+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: es\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: payment_onvo_pay_card
+#. odoo-python
+#: code:addons/payment_onvo_pay_card/models/checkout.py:0
+msgid "Check the ONVO mode and webhook configuration."
+msgstr "Revisa el entorno y la configuración del webhook de ONVO."
+
+#. module: payment_onvo_pay_card
+#: model:ir.model.constraint,message:payment_onvo_pay_card.constraint_payment_transaction_onvo_session_unique
+msgid "Duplicate ONVO session."
+msgstr "La sesión de ONVO ya está asociada a otra transacción."
+
+#. module: payment_onvo_pay_card
+#. odoo-python
+#: code:addons/payment_onvo_pay_card/models/payment_provider.py:0
+msgid "Invalid ONVO payment method."
+msgstr "El método de pago de ONVO no es válido."
+
+#. module: payment_onvo_pay_card
+#. odoo-python
+#: code:addons/payment_onvo_pay_card/models/payment_transaction.py:0
+msgid "Live ONVO transactions are disabled."
+msgstr "Los cobros reales de ONVO están desactivados."
+
+#. module: payment_onvo_pay_card
+#. odoo-python
+#: code:addons/payment_onvo_pay_card/models/checkout.py:0
+msgid "ONVO payment details do not match this transaction."
+msgstr "Los datos del pago de ONVO no coinciden con la transacción."
+
+#. module: payment_onvo_pay_card
+#. odoo-python
+#: code:addons/payment_onvo_pay_card/models/checkout.py:0
+msgid "ONVO provider mode changed."
+msgstr "Cambió el entorno de pago de ONVO."
+
+#. module: payment_onvo_pay_card
+#: model:ir.model.fields,field_description:payment_onvo_pay_card.field_payment_transaction__onvo_checked_at
+msgid "Onvo Checked At"
+msgstr "Última consulta a ONVO"
+
+#. module: payment_onvo_pay_card
+#: model:ir.model.fields,field_description:payment_onvo_pay_card.field_payment_transaction__onvo_session_id
+msgid "Onvo Session"
+msgstr "Sesión de ONVO"
+
+#. module: payment_onvo_pay_card
+#: model:ir.model.fields,field_description:payment_onvo_pay_card.field_payment_provider__onvo_webhook_url
+msgid "Onvo Webhook Url"
+msgstr "URL del webhook de ONVO"
+
+#. module: payment_onvo_pay_card
+#. odoo-python
+#: code:addons/payment_onvo_pay_card/models/checkout.py:0
+msgid "This transaction already has a checkout."
+msgstr "Esta transacción ya tiene una sesión de pago."
+
+#. module: payment_onvo_pay_card
+#. odoo-python
+#: code:addons/payment_onvo_pay_card/models/checkout.py:0
+msgid "Unexpected ONVO checkout session."
+msgstr "La sesión de pago de ONVO no coincide con la esperada."
+
+#. module: payment_onvo_pay_card
+#. odoo-python
+#: code:addons/payment_onvo_pay_card/models/payment_transaction.py:0
+msgid "Unexpected ONVO intent."
+msgstr "La intención de pago de ONVO no coincide con la esperada."

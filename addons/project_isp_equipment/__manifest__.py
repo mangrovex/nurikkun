@@ -1,0 +1,23 @@
+{
+    "name": "Instalaciones · Equipos de internet",
+    "version": "20.0.1.1.0",
+    "summary": "Add the notion of client equipment for Field Service",
+    "category": "Services/Field Service",
+    "author": "mangrovex",
+    "website": "https://mangrovex.github.io/nurikkun",
+    "license": "LGPL-3",
+    "depends": ["planning_field_service", "contacts", "sale_stock", "sale_project", "sale_subscription_isp_plan"],
+    "data": [
+        "security/ir.access.csv",
+        "data/fsm_data.xml",
+        "wizards/fsm_add_material.xml",
+        "views/equipment_views.xml",
+        "views/res_partner_views.xml",
+        "views/project_task_views.xml",
+    ],
+    "images": ["static/description/banner.png", "static/description/icon.png"],
+    "installable": True,
+    "auto_install": False,
+    "maintainer": "Manexware",
+    "application": False,
+}

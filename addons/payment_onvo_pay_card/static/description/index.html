@@ -1,0 +1,43 @@
+<section class="container py-3">
+    <img class="img-fluid w-100 rounded" src="banner.png" alt="Nurikkun · Tarjetas con ONVO · Odoo 20 para ISP en Costa Rica"/>
+    <div class="d-flex align-items-center mt-4 mb-3">
+        <img class="me-3" src="icon.png" alt="" width="64" height="64"/>
+        <div>
+            <h2 class="mb-1">Tarjetas con ONVO</h2>
+            <span class="text-muted">Odoo 20 · Community y Enterprise · Cobros</span>
+        </div>
+    </div>
+    <p class="lead">Cobra facturas en colones o dólares desde la página de pago de ONVO.</p>
+    <div class="alert alert-info my-3">
+        <h3 class="h5">Fork para Odoo 20</h3>
+        <p class="mb-0">Fork de <code>payment_onvopaycard</code> de FacturaOdooCR.com. La adaptación de Nurikkun para Odoo 20 incorpora el checkout alojado en ONVO y separa el cliente de la API y SINPE Móvil. Se conserva la licencia OPL-1 del módulo original.</p>
+    </div>
+    <div class="row g-3 my-2">
+        <div class="col-md-7">
+            <div class="border rounded p-3 h-100">
+                <h3 class="h5">Funciones</h3>
+                <ul class="mb-0">
+                    <li class="mb-2">Redirige al cliente a ONVO para introducir los datos de su tarjeta.</li>
+                    <li class="mb-2">Comprueba el estado de la sesión, la moneda y el importe del pago.</li>
+                    <li class="mb-2">Consulta las operaciones pendientes y evita procesar dos veces la misma notificación.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="col-md-5">
+            <div class="border rounded p-3 h-100">
+                <h3 class="h5">Primeros pasos</h3>
+                <p class="mb-0">Usa un dominio HTTPS y claves de prueba. Registra la URL del webhook con el evento checkout_session.succeeded y guarda el secreto de firma en el proveedor.</p>
+            </div>
+        </div>
+    </div>
+    <div class="mt-4">
+        <h3 class="h5">Información técnica</h3>
+        <dl class="row">
+            <dt class="col-sm-3">Módulo</dt><dd class="col-sm-9"><code>payment_onvo_pay_card</code></dd>
+            <dt class="col-sm-3">Dependencias</dt><dd class="col-sm-9"><code>l10n_cr</code>, <code>payment_onvo_pay_api</code>, <code>account_payment</code>, <code>website_sale</code></dd>
+            <dt class="col-sm-3">Autoría</dt><dd class="col-sm-9">FacturaOdooCR.com</dd>
+            <dt class="col-sm-3">Licencia</dt><dd class="col-sm-9">OPL-1</dd>
+        </dl>
+    </div>
+    <p class="border-top pt-3"><a href="https://mangrovex.github.io/nurikkun">Nurikkun · Módulos para ISP en Costa Rica</a> · mangrovex</p>
+</section>

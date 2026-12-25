@@ -1,0 +1,19 @@
+<odoo noupdate="1">
+    <record id="onvopaycard_payment_received" model="mail.template">
+        <field name="name">ONVO · Recibo de pago</field>
+        <field name="model_id" ref="account.model_account_payment"/>
+        <field name="auto_delete" eval="True"/>
+        <field name="email_from">{{ object.company_id.email_formatted }}</field>
+        <field name="partner_to">{{ object.partner_id.id }}</field>
+        <field name="lang">{{ object.partner_id.lang }}</field>
+        <field name="subject">Recibo de pago {{ object.name }}</field>
+        <field name="body_html" type="html">
+            <div>
+                <p>Hola, <t t-out="object.partner_id.name"/>.</p>
+                <p>Recibimos tu pago <strong t-out="object.name"/>.</p>
+                <p>Importe recibido <t t-out="format_amount(object.amount, object.currency_id)"/>.</p>
+                <p><t t-out="object.company_id.name"/></p>
+            </div>
+        </field>
+    </record>
+</odoo>

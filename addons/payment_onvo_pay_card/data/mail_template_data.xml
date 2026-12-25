@@ -1,0 +1,36 @@
+<odoo noupdate="1">
+    <record id="onvopaycard_mail_template_auto_pay_retry" model="mail.template">
+        <field name="name">ONVO · Reintento de pago automático</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="auto_delete" eval="True"/>
+        <field name="email_from">{{ object.company_id.email_formatted }}</field>
+        <field name="partner_to">{{ object.partner_id.id }}</field>
+        <field name="lang">{{ object.partner_id.lang }}</field>
+        <field name="subject">Reintento de pago de la factura {{ object.name }}</field>
+        <field name="body_html" type="html">
+            <div>
+                <p>Hola, <t t-out="object.partner_id.name"/>.</p>
+                <p>No se pudo cobrar la factura <strong t-out="object.name"/>.</p>
+                <p>Se volverá a intentar en <t t-out="object.auto_pay_retry_hours"/> horas.</p>
+                <p><t t-out="object.company_id.name"/></p>
+            </div>
+        </field>
+    </record>
+    <record id="onvopaycard_mail_template_auto_pay_fail" model="mail.template">
+        <field name="name">ONVO · Pago automático fallido</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="auto_delete" eval="True"/>
+        <field name="email_from">{{ object.company_id.email_formatted }}</field>
+        <field name="partner_to">{{ object.partner_id.id }}</field>
+        <field name="lang">{{ object.partner_id.lang }}</field>
+        <field name="subject">Pago automático pendiente para la factura {{ object.name }}</field>
+        <field name="body_html" type="html">
+            <div>
+                <p>Hola, <t t-out="object.partner_id.name"/>.</p>
+                <p>No se pudo completar el cobro automático de la factura <strong t-out="object.name"/>.</p>
+                <p>Se agotaron los intentos. Por favor, revisa tu método de pago.</p>
+                <p><t t-out="object.company_id.name"/></p>
+            </div>
+        </field>
+    </record>
+</odoo>

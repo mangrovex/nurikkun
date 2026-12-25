@@ -1,0 +1,16 @@
+{
+    "name": "Costa Rica · Cobros GTI",
+    "version": "20.0.1.1.0",
+    "license": "LGPL-3",
+    "category": "Extra Tools",
+    "author": "mangrovex",
+    "website": "https://mangrovex.github.io/nurikkun",
+    "depends": ["account"],
+    "data": ["security/security.xml"],
+    "images": ["static/description/banner.png", "static/description/icon.png"],
+    "installable": True,
+    "maintainer": "Manexware",
+    "application": False,
+    "auto_install": False,
+    "summary": "Consulta y cobro de facturas mediante GTI",
+}

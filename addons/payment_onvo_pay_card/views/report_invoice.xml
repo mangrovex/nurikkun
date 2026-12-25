@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_invoice_document" inherit_id="account.report_invoice_document">
+        <xpath expr="//div[@name='comment']" position="before">
+            <div t-if="o.company_id.pay_icon" id="electronic_data" class="row mt-4 mb-4">
+                <a t-att-href="o.get_base_url() + o.get_portal_url()" target="_blank"><img t-att-src="image_data_uri(o.company_id.pay_icon)" style="width:150px;height:150px;"/></a>
+            </div>
+        </xpath>
+    </template>
+</odoo>

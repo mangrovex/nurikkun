@@ -11,9 +11,17 @@ modules=()
 tags=()
 for manifest in "$root"/addons/*/__manifest__.py; do
     path=${manifest%/*}
+    version=$("$python_bin" -c 'import ast, sys
+from pathlib import Path
+print(ast.literal_eval(Path(sys.argv[1]).read_text())["version"])' "$manifest")
+    if [[ $version != 20.0.* ]]; then
+        echo "Versión incompatible en $manifest ($version)" >&2
+        exit 1
+    fi
     modules+=("${path##*/}")
     tags+=("/${path##*/}")
 done
+(( ${#modules[@]} > 0 )) || exit 2
 IFS=,
 args=("$ODOO_ROOT/odoo-bin" -c "$ODOO_CONF" -d "$TEST_DB"
     "--addons-path=$ODOO_ENTERPRISE,$ODOO_ROOT/addons,$root/addons"

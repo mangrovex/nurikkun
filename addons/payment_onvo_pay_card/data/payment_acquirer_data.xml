@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="payment_acquirer_onvopaycard" model="payment.provider">
+            <field name="name">Onvo PAY - Tarjetas crédito y débito</field>
+            <field name="image_128" type="bytes" file="payment_onvo_pay_card/static/src/img/icon.png"/>
+            <field name="module_id" ref="base.module_payment_onvo_pay_card"/>
+            <field name="code">onvopaycard</field>
+            <field name="redirect_form_view_id" ref="payment.generic_redirect_form"/>
+
+            <field name="support_tokenization">False</field>
+            <field name="allow_tokenization">False</field>
+            <field name="auto_pay_retries">3</field>
+            <field name="auto_pay_retry_hours">24</field>
+            <field name="pending_msg">
+                <![CDATA[
+               <p>Transacción en proceso....</p>
+           ]]>
+            </field>
+            <field name="done_msg">
+                <![CDATA[
+                   <p>Su transacción de pago se ha completado con éxito. ¡Gracias!</p>
+               ]]>
+            </field>
+            <field name="cancel_msg">
+                <![CDATA[
+                   <p>El pago ha sido cancelado.</p>
+               ]]>
+            </field>
+        </record>
+        <record id="payment_method_onvopaycard" model="account.payment.method">
+            <field name="name">Onvopay Tarjetas</field>
+            <field name="code">onvopaycard</field>
+            <field name="payment_type">inbound</field>
+        </record>
+        <record id="payment_method_card" model="payment.method">
+            <field name="name">Card</field>
+            <field name="code">card</field>
+            <field name="provider_id" ref="payment_acquirer_onvopaycard"/>
+            <field name="image" type="bytes" file="payment/static/img/card.png"/>
+        </record>
+        <record id="payment_method_visa" model="payment.method">
+            <field name="name">Visa</field>
+            <field name="code">visa</field>
+            <field name="provider_id" ref="payment_acquirer_onvopaycard"/>
+            <field name="primary_payment_method_id" ref="payment_method_card"/>
+            <field name="image" type="bytes" file="payment/static/img/visa.png"/>
+        </record>
+        <record id="payment_method_mastercard" model="payment.method">
+            <field name="name">Mastercard</field>
+            <field name="code">mastercard</field>
+            <field name="provider_id" ref="payment_acquirer_onvopaycard"/>
+            <field name="primary_payment_method_id" ref="payment_method_card"/>
+            <field name="image" type="bytes" file="payment/static/img/mastercard.png"/>
+        </record>
+        <record id="payment_method_amex" model="payment.method">
+            <field name="name">American Express</field>
+            <field name="code">amex</field>
+            <field name="provider_id" ref="payment_acquirer_onvopaycard"/>
+            <field name="primary_payment_method_id" ref="payment_method_card"/>
+            <field name="image" type="bytes" file="payment/static/img/amex.png"/>
+        </record>
+    </data>
+</odoo>

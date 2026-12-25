@@ -1,0 +1,43 @@
+<section class="container py-3">
+    <img class="img-fluid w-100 rounded" src="banner.png" alt="Nurikkun · SMS con SNGCR · Odoo 20 para ISP en Costa Rica"/>
+    <div class="d-flex align-items-center mt-4 mb-3">
+        <img class="me-3" src="icon.png" alt="" width="64" height="64"/>
+        <div>
+            <h2 class="mb-1">SMS con SNGCR</h2>
+            <span class="text-muted">Odoo 20 · Community y Enterprise · Mensajería</span>
+        </div>
+    </div>
+    <p class="lead">Envía mensajes de texto desde Odoo a través de una cuenta de SNGCR.</p>
+    <div class="alert alert-info my-3">
+        <h3 class="h5">Fork para Odoo 20</h3>
+        <p class="mb-0">Fork adaptado a partir de <a href="https://github.com/OCA/connector-telephony/tree/14.0/sms_ovh_http">sms_ovh_http</a> de Akretion y OCA, con contribuciones de Sébastien BEAU. Manexware adaptó el envío a SNGCR. Nurikkun integra este proveedor con las cuentas IAP de Odoo 20.</p>
+    </div>
+    <div class="row g-3 my-2">
+        <div class="col-md-7">
+            <div class="border rounded p-3 h-100">
+                <h3 class="h5">Funciones</h3>
+                <ul class="mb-0">
+                    <li class="mb-2">Selecciona SNGCR como proveedor en la cuenta IAP de SMS.</li>
+                    <li class="mb-2">Envía los mensajes del lote a cada destinatario por separado.</li>
+                    <li class="mb-2">Registra el resultado de cada envío y el detalle de los errores del proveedor.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="col-md-5">
+            <div class="border rounded p-3 h-100">
+                <h3 class="h5">Primeros pasos</h3>
+                <p class="mb-0">Configura la clave de SNGCR y el dispositivo de envío en la cuenta de SMS. Envía un mensaje de prueba antes de procesar un lote.</p>
+            </div>
+        </div>
+    </div>
+    <div class="mt-4">
+        <h3 class="h5">Información técnica</h3>
+        <dl class="row">
+            <dt class="col-sm-3">Módulo</dt><dd class="col-sm-9"><code>sms_sngcr_gateway</code></dd>
+            <dt class="col-sm-3">Dependencias</dt><dd class="col-sm-9"><code>sms</code>, <code>erabu_iap</code></dd>
+            <dt class="col-sm-3">Autoría</dt><dd class="col-sm-9">mangrovex</dd>
+            <dt class="col-sm-3">Licencia</dt><dd class="col-sm-9">AGPL-3</dd>
+        </dl>
+    </div>
+    <p class="border-top pt-3"><a href="https://mangrovex.github.io/nurikkun">Nurikkun · Módulos para ISP en Costa Rica</a> · mangrovex</p>
+</section>
