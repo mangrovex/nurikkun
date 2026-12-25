@@ -31,8 +31,20 @@ msgstr "El identificador de ONVO no es válido."
 #. module: payment_onvo_pay_api
 #. odoo-python
 #: code:addons/payment_onvo_pay_api/client.py:0
+msgid "Invalid ONVO payment method."
+msgstr "El método de pago de ONVO no es válido."
+
+#. module: payment_onvo_pay_api
+#. odoo-python
+#: code:addons/payment_onvo_pay_api/client.py:0
 msgid "ONVO did not return a valid response. Check the payment status."
 msgstr "ONVO no devolvió una respuesta válida. Revisa el estado del pago."
+
+#. module: payment_onvo_pay_api
+#. odoo-python
+#: code:addons/payment_onvo_pay_api/client.py:0
+msgid "ONVO payment details do not match this transaction."
+msgstr "Los datos del pago de ONVO no coinciden con la transacción."
 
 #. module: payment_onvo_pay_api
 #. odoo-python
@@ -63,3 +75,9 @@ msgstr "El importe es inferior al mínimo permitido por ONVO."
 #: code:addons/payment_onvo_pay_api/client.py:0
 msgid "Unexpected ONVO checkout session."
 msgstr "La sesión de pago de ONVO no coincide con la esperada."
+
+#. module: payment_onvo_pay_api
+#. odoo-python
+#: code:addons/payment_onvo_pay_api/client.py:0
+msgid "Unexpected ONVO intent."
+msgstr "La intención de pago de ONVO no coincide con la esperada."

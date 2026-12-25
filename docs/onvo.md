@@ -8,14 +8,23 @@
 | `payment_onvo_pay_card` | Proveedor existente `onvopaycard`, checkout alojado, conciliación y soporte de tokens anteriores | Instalar para cobrar con tarjetas |
 | `payment_onvo_pay_sinpe` | Método independiente SINPE Móvil en el mismo proveedor | Opcional, solo CRC |
 
-El conector conserva la autoría de FacturaOdooCR.com y la licencia OPL-1. Los dos componentes nuevos son de mangrovex. Se comprobaron los nombres en el proyecto y en los árboles locales de Community y Enterprise. La búsqueda pública de nombres equivalentes no garantiza su disponibilidad en todos los repositorios de terceros.
+El conector de tarjetas es un fork de FacturaOdooCR.com mantenido por mangrovex bajo la licencia OPL-1. Los dos componentes nuevos son de mangrovex. Se comprobaron los nombres en el proyecto y en los árboles locales de Community y Enterprise. La búsqueda pública de nombres equivalentes no garantiza su disponibilidad en todos los repositorios de terceros.
 
 La [ficha de Odoo 20](https://apps.odoo.com/apps/modules/20.0/payment_onvo) sirvió de referencia para delegar la captura de datos a ONVO. Las siete fichas de Odoo 19 y la portada del proveedor solicitaron verificación de navegador. El contrato técnico procede de la [documentación de Checkout](https://docs.onvopay.com/checkout/one-time-links), el [esquema OpenAPI](https://docs.onvopay.com/openapi.yaml), los [eventos](https://docs.onvopay.com/webhooks/events) y la [verificación de firmas](https://docs.onvopay.com/webhooks/verify-signatures).
+
+## Dónde encontrar cada función
+
+El cliente API es una biblioteca técnica. Instalarlo solo requiere el módulo base de Odoo y la biblioteca Python `requests`. No crea un menú ni un proveedor de pago. Tarjetas añade el proveedor y utiliza el cliente para crear sesiones, comprobar intenciones y verificar notificaciones.
+
+En **Proveedores de pago → ONVO → Métodos de pago**, la extensión de SINPE añade una fila llamada **SINPE Móvil**. Se crea desactivada en cada proveedor de ONVO, incluso si ya existían copias antes de instalar la extensión. La actualización respeta las activaciones existentes. Para verla al pagar, activa la fila y usa una operación en CRC. En USD solo se ofrece tarjeta. Si el proveedor se archiva, revisa los métodos al reactivarlo.
+
+En **Configuración** se registran las claves. La pestaña **Cargos automáticos** solo corresponde a las tarjetas autorizadas previamente.
 
 ## Instalación y actualización
 
 1. Respalda la base y el filestore. Ensaya en una copia con tareas de cobro desactivadas. Si procede del antiguo nombre `payment_onvopaycard`, sigue primero [el renombrado](renombrado.md).
 2. Para una base nueva instala `payment_onvo_pay_card` o directamente `payment_onvo_pay_sinpe`. Para actualizar la versión 20.0.1.0.0 ejecuta `odoo-bin -c CONFIG -d BASE -i payment_onvo_pay_api -u payment_onvo_pay_card --stop-after-init`. La migración cambia el formulario de los proveedores existentes y conserva el identificador técnico. El antiguo formulario y la ruta que recibía datos de tarjeta se retiran. Adapta cualquier cliente externo que usara esa ruta.
+   Si ya están instalados los tres módulos, actualízalos juntos con `odoo-bin -c CONFIG -d BASE -u payment_onvo_pay_api,payment_onvo_pay_card,payment_onvo_pay_sinpe --stop-after-init`. Si no usas SINPE, omite el último nombre. Revisa las vistas personalizadas que aún usen los campos retirados `save_token` u `onvopaycard_public_key`.
 3. Configura el dominio HTTPS de cada sitio. En el proveedor ONVO usa el entorno de prueba y la clave secreta correspondiente. Copia la URL del webhook de cada proveedor. Registra en ONVO el evento firmado `checkout_session.succeeded` y guarda en Odoo el secreto de firma de ese entorno. Sin este secreto el checkout queda bloqueado. Sincroniza la hora del servidor y prueba la conexión desde ONVO.
 4. Para SINPE Móvil confirma la habilitación en el comercio, instala la extensión y activa el método **SINPE Móvil** en el proveedor. El método solicita `mobile_number` en CRC. Tarjetas usa `card` en USD y CRC. Verifica las monedas disponibles también en proveedores ya instalados.
 5. Antes de publicar, ensaya con claves de prueba una compra, un rechazo, el abandono, la expiración y la recepción de eventos repetidos. Verifica el asiento y la conciliación. Para producción cambia las dos claves y el modo conjuntamente. Revisa las sesiones pendientes antes de cambiar de entorno.

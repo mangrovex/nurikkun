@@ -2,14 +2,14 @@
 
 {
     "name": "ONVO PAY - Tarjetas (Costa Rica)",
-    "version": "20.0.2.0.0",
+    "version": "20.0.2.1.0",
     "summary": "Cobros con tarjetas Visa, Mastercard y American Express mediante ONVO",
     "license": "OPL-1",
     "author": "mangrovex",
     "maintainer": "mangrovex",
     "website": "https://mangrovex.github.io/nurikkun",
     "category": "Payment",
-    "depends": ["l10n_cr", "payment_onvo_pay_api", "account_payment", "website_sale"],
+    "depends": ["l10n_cr", "payment", "payment_onvo_pay_api", "account_payment", "website_sale"],
     "data": [
         "views/account_move_views.xml",
         "views/payment_acquirer_view.xml",

@@ -3,14 +3,12 @@
 from odoo import fields, models
 from odoo.exceptions import ValidationError
 
-from odoo.addons.payment_onvo_pay_api.client import identifier, minor_units
-
 
 class OnvopayCardPaymentTransaction(models.Model):
     _inherit = "payment.transaction"
 
-    onvopaycard_txnid = fields.Char("ID Transacción Tarjeta")
-    onvopaycard_txcurrency = fields.Char("Moneda Tarjeta")
+    onvopaycard_txnid = fields.Char("ID de pago ONVO", copy=False, readonly=True)
+    onvopaycard_txcurrency = fields.Char("Moneda ONVO", copy=False, readonly=True)
 
     def _send_payment_request(self):
         if self.provider_code != "onvopaycard":
@@ -21,32 +19,9 @@ class OnvopayCardPaymentTransaction(models.Model):
         self.ensure_one()
         if not self.is_live or not self.provider_id.is_live:
             raise ValidationError(self.env._("Live ONVO transactions are disabled."))
-        client = self.provider_id._onvo_client()
-        identifier(method)
-        intent = client.create_intent(
-            self.amount, self.currency_id.name, self.reference
+        result = self.provider_id._onvo_client().charge_token(
+            method, self.amount, self.currency_id.name, self.reference
         )
-        intent_id = identifier(intent.get("id"))
-        if (
-            intent.get("mode") != client.mode
-            or intent.get("status") != "requires_payment_method"
-            or intent.get("currency") != self.currency_id.name
-            or intent.get("amount") != minor_units(self.amount, self.currency_id.name)
-        ):
-            raise ValidationError(self.env._("Unexpected ONVO intent."))
-        # Do not retry a charge whose confirmation response was lost.
-        try:
-            result = client.confirm(intent_id, method)
-        except ValidationError:
-            result = {}
-        if (
-            result.get("id") != intent_id
-            or result.get("mode") != client.mode
-            or result.get("amount") != intent["amount"]
-            or result.get("currency") != intent["currency"]
-            or result.get("status") not in ("succeeded", "canceled", "failed")
-        ):
-            result = dict(intent, status="pending")
         self._record_onvo(result)
 
     def _record_onvo(self, intent):

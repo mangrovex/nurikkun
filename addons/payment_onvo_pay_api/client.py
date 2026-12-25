@@ -9,10 +9,11 @@ from urllib.parse import urlsplit
 
 import requests
 
-from odoo.tools.translate import LazyTranslate
 from odoo.exceptions import ValidationError
+from odoo.tools.translate import LazyTranslate
 
 _ = LazyTranslate(__name__)
+SUPPORTED_CURRENCIES = ("CRC", "USD")
 
 
 def valid_signature(body, header, secret):
@@ -35,7 +36,7 @@ def valid_signature(body, header, secret):
 
 
 def minor_units(amount, currency):
-    if currency not in ("CRC", "USD") or amount <= 0:
+    if currency not in SUPPORTED_CURRENCIES or amount <= 0:
         raise ValidationError(_("ONVO requires a positive amount in CRC or USD."))
     units = int(
         (Decimal(str(amount)) * 100).quantize(Decimal(1), rounding=ROUND_HALF_UP)
@@ -81,6 +82,10 @@ class Client:
         )
 
     def checkout(self, reference, amount, currency, methods, base_url):
+        if methods != ["card"] and not (
+            methods == ["mobile_number"] and currency == "CRC"
+        ):
+            raise ValidationError(_("Invalid ONVO payment method."))
         if not base_url.startswith("https://"):
             raise ValidationError(_("ONVO requires an HTTPS site URL."))
         result = self._request(
@@ -134,3 +139,54 @@ class Client:
             f"payment-intents/{identifier(intent_id)}/confirm",
             {"paymentMethodId": identifier(token)},
         )
+
+    def _matches_intent(self, intent, intent_id, amount, currency):
+        return (
+            intent.get("id") == intent_id
+            and intent.get("mode") == self.mode
+            and intent.get("currency") == currency
+            and type(intent.get("amount")) is int
+            and intent["amount"] == minor_units(amount, currency)
+        )
+
+    def payment_status(self, amount, currency, *, session_id=None, intent_id=None):
+        """Return a verified result or None while the hosted session is open."""
+        if session_id:
+            session = self.session(session_id)
+            if session.get("id") != session_id or session.get("mode") != self.mode:
+                raise ValidationError(_("Unexpected ONVO checkout session."))
+            state = session.get("status"), session.get("paymentStatus")
+            if state == ("expired", "unpaid"):
+                return {"status": "expired", "session": session_id}
+            if state != ("complete", "paid"):
+                return None
+            intent_id = identifier(session.get("paymentIntentId"))
+        intent = self.intent(identifier(intent_id))
+        if not self._matches_intent(intent, intent_id, amount, currency):
+            raise ValidationError(
+                _("ONVO payment details do not match this transaction.")
+            )
+        if session_id and intent.get("status") != "succeeded":
+            return None
+        return intent
+
+    def charge_token(self, token, amount, currency, reference):
+        """A lost confirmation must be reconciled before any new charge."""
+        identifier(token)
+        intent = self.create_intent(amount, currency, reference)
+        intent_id = identifier(intent.get("id"))
+        if intent.get(
+            "status"
+        ) != "requires_payment_method" or not self._matches_intent(
+            intent, intent_id, amount, currency
+        ):
+            raise ValidationError(_("Unexpected ONVO intent."))
+        try:
+            result = self.confirm(intent_id, token)
+        except ValidationError:
+            result = {}
+        if self._matches_intent(result, intent_id, amount, currency) and result.get(
+            "status"
+        ) in ("succeeded", "canceled", "failed"):
+            return result
+        return dict(intent, status="pending")

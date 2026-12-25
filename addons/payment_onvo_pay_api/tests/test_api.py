@@ -46,3 +46,33 @@ class TestApi(TransactionCase):
         send.return_value.status_code = 401
         with self.assertRaises(ValidationError):
             client.checkout(*args)
+
+    @patch("odoo.addons.payment_onvo_pay_api.client.requests.request")
+    def test_invalid_method_never_leaves_odoo(self, send):
+        client = Client("onvo_test_secret_key_dummy", False)
+        for currency, methods in [
+            ("USD", ["mobile_number"]),
+            ("CRC", []),
+            ("CRC", ["unknown"]),
+        ]:
+            with self.assertRaises(ValidationError):
+                client.checkout("TX", 1000, currency, methods, "https://example.org")
+        send.assert_not_called()
+
+    def test_open_session_does_not_confirm_payment(self):
+        client = Client("onvo_test_secret_key_dummy", False)
+        with (
+            patch.object(
+                client,
+                "session",
+                return_value={
+                    "id": "s1",
+                    "mode": "test",
+                    "status": "open",
+                    "paymentStatus": "unpaid",
+                },
+            ),
+            patch.object(client, "intent") as intent,
+        ):
+            self.assertIsNone(client.payment_status(1500, "CRC", session_id="s1"))
+            intent.assert_not_called()

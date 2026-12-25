@@ -1,26 +1,37 @@
-<?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <record id="payment_provider_form_onvopaycard" model="ir.ui.view">
         <field name="name">payment.provider.form.onvopaycard</field>
         <field name="model">payment.provider</field>
         <field name="inherit_id" ref="payment.payment_provider_form"/>
         <field name="arch" type="xml">
-            <group name="provider_credentials" position='inside'>
-                <group invisible="code != 'onvopaycard'">
-                    <field name="onvopaycard_secret_key" password="True"/>
+            <group name="provider_credentials" position="inside">
+                <group invisible="code != 'onvopaycard'" groups="base.group_system" colspan="2">
+                    <field name="onvopaycard_secret_key" password="True" required="code == 'onvopaycard' and is_live"/>
                     <field name="onvo_webhook_url" string="URL del webhook" widget="CopyClipboardChar"/>
-                    <field name="onvopaycard_webhook_secret" password="True"/>
-                    <div colspan="2" class="text-muted">En ONVO, registre la URL con el evento checkout_session.succeeded y la firma v1. Use claves del mismo entorno.</div>
-                    <field name="onvopaycard_enviar_mensaje_reintento"/>
-                    <field name="pay_retry_mail_template_id"
-                           invisible="onvopaycard_enviar_mensaje_reintento == False"/>
-                    <field name="onvopaycard_enviar_mensaje_fallido"/>
-                    <field name="pay_fail_mail_template_id"
-                           invisible="onvopaycard_enviar_mensaje_fallido == False"/>
-                    <field name="auto_pay_retries"/>
-                    <field name="auto_pay_retry_hours"/>
-                </group>             
+                    <field name="onvopaycard_webhook_secret" password="True" required="code == 'onvopaycard' and is_live"/>
+                    <div colspan="2" class="text-muted">
+                        Registre esta URL en ONVO para el evento checkout_session.succeeded con firma v1.
+                        Use claves del mismo entorno y un sitio HTTPS.
+                    </div>
+                </group>
             </group>
+            <page name="configuration" position="after">
+                <page name="onvo_autopay" string="Cargos automáticos" invisible="code != 'onvopaycard'">
+                    <p>Solo para tarjetas guardadas con autorización previa. El checkout de ONVO no crea tokens nuevos.</p>
+                    <group>
+                        <group string="Intentos">
+                            <field name="auto_pay_retries"/>
+                            <field name="auto_pay_retry_hours"/>
+                        </group>
+                        <group string="Avisos">
+                            <field name="onvopaycard_enviar_mensaje_reintento"/>
+                            <field name="pay_retry_mail_template_id" invisible="not onvopaycard_enviar_mensaje_reintento"/>
+                            <field name="onvopaycard_enviar_mensaje_fallido"/>
+                            <field name="pay_fail_mail_template_id" invisible="not onvopaycard_enviar_mensaje_fallido"/>
+                        </group>
+                    </group>
+                </page>
+            </page>
         </field>
     </record>
 </odoo>

@@ -3,7 +3,6 @@ import logging
 from odoo import api, fields, models
 from odoo.exceptions import ValidationError
 from odoo.addons.payment import utils as payment_utils
-from odoo.addons.payment_onvo_pay_api.client import identifier, minor_units
 
 _logger = logging.getLogger(__name__)
 
@@ -61,39 +60,14 @@ class PaymentTransaction(models.Model):
             return
         if not self.provider_id.active or self.is_live != self.provider_id.is_live:
             raise ValidationError(self.env._("ONVO provider mode changed."))
-        client = self.provider_id._onvo_client()
-        session_id = self.onvo_session_id
-        if session_id:
-            session = client.session(session_id)
-            if session.get("id") != session_id or session.get("mode") != client.mode:
-                raise ValidationError(self.env._("Unexpected ONVO checkout session."))
-            if (
-                session.get("status") == "expired"
-                and session.get("paymentStatus") == "unpaid"
-            ):
-                self._record({"status": "expired", "session": session_id})
-                return
-            if (
-                session.get("status") != "complete"
-                or session.get("paymentStatus") != "paid"
-            ):
-                return
-            intent_id = identifier(session.get("paymentIntentId"))
-        else:
-            intent_id = identifier(self.onvopaycard_txnid)
-        intent = client.intent(intent_id)
-        if (
-            intent.get("id") != intent_id
-            or intent.get("mode") != client.mode
-            or intent.get("currency") != self.currency_id.name
-            or intent.get("amount") != minor_units(self.amount, self.currency_id.name)
-        ):
-            raise ValidationError(
-                self.env._("ONVO payment details do not match this transaction.")
-            )
-        if session_id and intent.get("status") != "succeeded":
-            return
-        self._record_onvo(intent)
+        result = self.provider_id._onvo_client().payment_status(
+            self.amount,
+            self.currency_id.name,
+            session_id=self.onvo_session_id,
+            intent_id=self.onvopaycard_txnid,
+        )
+        if result:
+            self._record_onvo(result)
 
     @api.model
     def _onvopaycard_process(self):

@@ -1,6 +1,7 @@
 from datetime import timedelta
 
 from odoo import api, fields, models
+from odoo.addons.payment_onvo_pay_api.client import SUPPORTED_CURRENCIES
 
 
 class OnvopayAccountMove(models.Model):
@@ -28,7 +29,7 @@ class OnvopayAccountMove(models.Model):
                 invoice.state != "posted"
                 or invoice.move_type != "out_invoice"
                 or invoice.amount_residual <= 0
-                or invoice.currency_id.name not in ("CRC", "USD")
+                or invoice.currency_id.name not in SUPPORTED_CURRENCIES
                 or not invoice.invoice_date_due
                 or invoice.invoice_date_due > fields.Date.context_today(invoice)
             ):
@@ -43,6 +44,9 @@ class OnvopayAccountMove(models.Model):
             token = invoice.partner_id.payment_token_ids.filtered(
                 lambda t: (
                     t.autopay
+                    and t.active
+                    and t.payment_method_id.active
+                    and t.payment_method_id.code == "card"
                     and t.provider_id.code == "onvopaycard"
                     and t.provider_id.company_id == invoice.company_id
                     and t.provider_id.active
@@ -86,6 +90,7 @@ class OnvopayAccountMove(models.Model):
             [
                 ("move_type", "=", "out_invoice"),
                 ("state", "=", "posted"),
+                ("invoice_date_due", "<=", fields.Date.context_today(self)),
                 ("payment_state", "in", ["not_paid", "partial"]),
                 ("partner_id.payment_token_ids.autopay", "=", True),
             ]
