@@ -1,5 +1,4 @@
 # -*- coding: utf-8 -*-
-# Desarrollado por FacturaOdooCR.com
 from odoo import api, fields, models
 from odoo.exceptions import ValidationError
 from odoo.addons.payment_onvo_pay_api.client import Client

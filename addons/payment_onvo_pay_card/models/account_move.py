@@ -1,4 +1,3 @@
-# Desarrollado por FacturaOdooCR.com
 from datetime import timedelta
 
 from odoo import api, fields, models

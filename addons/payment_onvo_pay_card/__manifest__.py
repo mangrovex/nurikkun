@@ -1,12 +1,11 @@
 # -*- coding: utf-8 -*-
-# Desarrollado por FacturaOdooCR.com
 
 {
     "name": "ONVO PAY - Tarjetas (Costa Rica)",
     "version": "20.0.2.0.0",
     "summary": "Cobros con tarjetas Visa, Mastercard y American Express mediante ONVO",
     "license": "OPL-1",
-    "author": "FacturaOdooCR.com",
+    "author": "mangrovex",
     "maintainer": "mangrovex",
     "website": "https://mangrovex.github.io/nurikkun",
     "category": "Payment",

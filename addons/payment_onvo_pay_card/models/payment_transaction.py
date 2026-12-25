@@ -1,5 +1,4 @@
 # -*- coding: utf-8 -*-
-# Desarrollado por FacturaOdooCR.com
 
 from odoo import fields, models
 from odoo.exceptions import ValidationError
