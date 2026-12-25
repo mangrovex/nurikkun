@@ -43,6 +43,10 @@ class TestGtiPayment(AccountTestInvoicingCommon):
             f"l10n_cr_gti_collection.accept_posted_{self.env.company.id}", True
         )
         with patch.object(api, "auth", return_value=self.env):
+            if "state_tributacion" in invoice._fields:
+                invoice.state_tributacion = "rechazado"
+                self.assertEqual(api.pagar({}, params, self.env), 3)
+                invoice.state_tributacion = "aceptado"
             self.assertEqual(api.pagar({}, params, self.env), 0)
             self.assertEqual(invoice.amount_residual, 0)
             self.assertEqual(api.reversar({}, params, self.env), 0)
