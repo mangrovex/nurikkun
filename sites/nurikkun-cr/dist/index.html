@@ -1,22 +1,1037 @@
-<!DOCTYPE html>
-<html lang="es-CR"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Nurikkun · Odoo 20 para ISP en Costa Rica</title><link href="https://mangrovex.github.io/nurikkun/" rel="canonical"/><meta content="Diez módulos de Odoo 20 para proveedores de servicios de internet (ISP) con localización de Costa Rica. Planes, instalaciones, redes, cobros y SMS." name="description"/><link href="selva.svg" rel="icon"/><link href="estilo.css" rel="stylesheet"/>
-</head><body>
-<header><nav><a class="marca" href="#inicio"><i></i>Nurikkun</a><a href="#modulos">Módulos</a><a href="#proyecto">El proyecto</a><a class="github" href="https://github.com/mangrovex">GitHub</a></nav></header>
-<main id="inicio">
-<section class="portada"><div><div class="pais"><i></i> Localización de Costa Rica</div><h1>Odoo 20<br/><em>para ISP</em></h1><p>Diez módulos para proveedores de servicios de internet (ISP) en Costa Rica. Gestiona planes, instalaciones y redes, cobra facturas y envía avisos a tus clientes.</p><a class="boton" href="#modulos">Explorar módulos</a></div><img alt="Ilustración de un tucán frente a un volcán y un lago de Costa Rica" height="560" src="selva.svg" width="680"/></section>
-
-<section id="modulos"><div class="fila"><h2>Módulos</h2><div aria-label="Filtrar módulos" role="group"><button aria-pressed="true">Todos</button><button aria-pressed="false">Cobros</button><button aria-pressed="false">Redes</button><button aria-pressed="false">Suscripciones</button><button aria-pressed="false">Mensajería</button></div></div><div aria-live="polite" class="grid">
-<details data-group="Suscripciones"><summary><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 7l9-5 9 5-9 5zM3 12l9 5 9-5M3 17l9 5 9-5"></path></svg><span>Suscripciones</span><h3>Planes de internet</h3><p>Calcula el precio de cada plan según la modalidad, el quintil y los servicios contratados.</p><b>Detalles técnicos</b></summary><div>Define los productos simple y dúo y el periodo de facturación. El cálculo actualiza la línea del plan y conserva los demás productos. Requiere Odoo Enterprise.<dl><dt>Nombre técnico</dt><dd><code>sale_subscription_isp_plan</code></dd><dt>Nombre anterior</dt><dd><code>sale_subscription_isp</code></dd><dt>Autor</dt><dd>mangrovex</dd><dt>Dependencias</dt><dd>sale, sale_subscription, connector_smartolt</dd><dt>Licencia</dt><dd>AGPL-3</dd></dl></div></details>
-<details data-group="Suscripciones"><summary><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10M8 5l9 5"></path></svg><span>Suscripciones</span><h3>Equipos e instalaciones</h3><p>Vincula los equipos del cliente con su suscripción, las tareas de instalación y las entregas.</p><b>Detalles técnicos</b></summary><div>Selecciona el proyecto de instalaciones y el almacén de la compañía. Al pagar la factura de la suscripción se crea una tarea para el técnico. Requiere Odoo Enterprise.<dl><dt>Nombre técnico</dt><dd><code>project_isp_equipment</code></dd><dt>Nombre anterior</dt><dd><code>industry_fsm_equipment</code></dd><dt>Autor</dt><dd>mangrovex</dd><dt>Dependencias</dt><dd>planning_field_service, contacts, sale_stock, sale_project, sale_subscription_isp_plan</dd><dt>Licencia</dt><dd>LGPL-3</dd></dl></div></details>
-<details data-group="Redes"><summary><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="M2 8q10-10 20 0M5 12q7-7 14 0M8 16q4-4 8 0M12 20h.1"></path></svg><span>Redes</span><h3>Redes con SmartOLT</h3><p>Consulta perfiles de velocidad y gestiona terminales de fibra óptica (ONU).</p><b>Detalles técnicos</b></summary><div>Configura el servidor HTTPS y la clave de SmartOLT para cada compañía. El asistente permite consultar una ONU por número de serie.<dl><dt>Nombre técnico</dt><dd><code>connector_smartolt</code></dd><dt>Nombre anterior</dt><dd><code>smartolt_connector</code></dd><dt>Autor</dt><dd>mangrovex</dd><dt>Dependencias</dt><dd>base, mail</dd><dt>Licencia</dt><dd>LGPL-3</dd></dl></div></details>
-<details data-group="Redes"><summary><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="M9 13a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-3 3M15 11a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l3-3"></path></svg><span>Redes</span><h3>Clientes de Trapemn</h3><p>Conecta Odoo con Trapemn para dar de alta clientes y gestionar sus dispositivos.</p><b>Detalles técnicos</b></summary><div>Configura la URL HTTPS y el token de cada compañía. El conector ofrece operaciones para habilitar o suspender clientes y vincular direcciones MAC.<dl><dt>Nombre técnico</dt><dd><code>connector_trapemn</code></dd><dt>Nombre anterior</dt><dd><code>trapemn_connector</code></dd><dt>Autor</dt><dd>mangrovex</dd><dt>Dependencias</dt><dd>base, mail</dd><dt>Licencia</dt><dd>LGPL-3</dd></dl></div></details>
-<details data-group="Cobros"><summary><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 3h16v18l-4-2-4 2-4-2-4 2z M8 8h8M8 13h5"></path></svg><span>Cobros</span><h3>Cobros con GTI</h3><p>Consulta facturas pendientes en colones y registra cobros y reversiones desde GTI.</p><b>Detalles técnicos</b></summary><div>Configura el diario GTI y los permisos contables del usuario de integración. Verifica el criterio de aceptación fiscal antes de habilitar los cobros.<dl><dt>Nombre técnico</dt><dd><code>l10n_cr_gti_collection</code></dd><dt>Nombre anterior</dt><dd><code>mw_gti_api</code></dd><dt>Autor</dt><dd>mangrovex</dd><dt>Dependencias</dt><dd>account</dd><dt>Licencia</dt><dd>LGPL-3</dd></dl></div></details>
-<details data-group="Mensajería"><summary><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 3h16q2 0 2 2v10q0 2-2 2h-9l-7 5v-5q-2 0-2-2V5q0-2 2-2M7 8h10M7 12h6"></path></svg><span>Mensajería</span><h3>SMS con SNGCR</h3><p>Envía mensajes de texto desde Odoo a través de una cuenta de SNGCR.</p><b>Detalles técnicos</b></summary><div>Selecciona SNGCR como proveedor de SMS en la cuenta IAP y registra la clave y el dispositivo de envío. Cada destinatario recibe su propio estado de entrega.<dl><dt>Nombre técnico</dt><dd><code>sms_sngcr_gateway</code></dd><dt>Nombre anterior</dt><dd><code>sms_sngcr</code></dd><dt>Autor</dt><dd>mangrovex</dd><dt>Dependencias</dt><dd>sms, erabu_iap</dd><dt>Licencia</dt><dd>AGPL-3</dd></dl></div></details>
-<details data-group="Cobros"><summary><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="M2 5h20v14H2zM2 10h20M6 15h4"></path></svg><span>Cobros</span><h3>Tarjetas con ONVO</h3><p>Cobra facturas en colones o dólares desde la página de pago de ONVO.</p><b>Detalles técnicos</b></summary><div>ONVO recibe los datos de la tarjeta. Odoo comprueba el importe, la moneda y el estado del pago antes de confirmarlo.<dl><dt>Nombre técnico</dt><dd><code>payment_onvo_pay_card</code></dd><dt>Autor</dt><dd>mangrovex (fork de FacturaOdooCR.com)</dd><dt>Dependencias</dt><dd>l10n_cr, payment, payment_onvo_pay_api, account_payment, website_sale</dd><dt>Licencia</dt><dd>OPL-1</dd></dl></div></details>
-<details data-group="Cobros"><summary><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="M6 2h12v20H6zM10 18h4M9 10l2 2 4-4"></path></svg><span>Cobros</span><h3>SINPE Móvil</h3><p>Ofrece SINPE Móvil para pagar facturas en colones a través de ONVO.</p><b>Detalles técnicos</b></summary><div>Activa este método en el proveedor de pago de Odoo una vez que ONVO lo habilite para tu comercio.<dl><dt>Nombre técnico</dt><dd><code>payment_onvo_pay_sinpe</code></dd><dt>Autor</dt><dd>mangrovex</dd><dt>Dependencias</dt><dd>payment_onvo_pay_card</dd><dt>Licencia</dt><dd>LGPL-3</dd></dl></div></details>
-<details data-group="Cobros"><summary><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 2l9 4v6q0 6-9 10-9-4-9-10V6zM8 12l3 3 5-6"></path></svg><span>Cobros</span><h3>Conexión con ONVO</h3><p>Conecta Odoo con la API de ONVO y verifica la firma de las notificaciones de pago.</p><b>Detalles técnicos</b></summary><div>Es la base técnica de los módulos de tarjetas y SINPE Móvil. Distingue las claves de prueba de las de producción.<dl><dt>Nombre técnico</dt><dd><code>payment_onvo_pay_api</code></dd><dt>Autor</dt><dd>mangrovex</dd><dt>Dependencias</dt><dd>base, requests (Python)</dd><dt>Licencia</dt><dd>LGPL-3</dd></dl></div></details>
-<details data-group="Mensajería"><summary><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18M8 4v4M16 10v4M9 16v4"></path></svg><span>Mensajería</span><h3>Proveedores de servicios IAP</h3><p>Elige el proveedor de la cuenta que Odoo utiliza para enviar mensajes.</p><b>Detalles técnicos</b></summary><div>El módulo de SMS con SNGCR amplía este selector y permite conservar el envío estándar de Odoo.<dl><dt>Nombre técnico</dt><dd><code>erabu_iap</code></dd><dt>Autor</dt><dd>Akretion, Odoo Community Association (OCA)</dd><dt>Dependencias</dt><dd>iap</dd><dt>Licencia</dt><dd>AGPL-3</dd></dl></div></details></div></section>
-
-<section id="proyecto"><h2>El proyecto</h2><div><p>Nurikkun reúne las contribuciones de <a href="https://github.com/mangrovex">mangrovex</a> y módulos de terceros para empresas ISP. Complementan la localización de Costa Rica en Odoo 20.</p><p>Ocho módulos funcionan en Community. Para gestionar planes de internet y equipos de instalación se necesita Enterprise.</p><p>Si ya usas una versión anterior, consulta el nombre técnico anterior de cada módulo antes de actualizar. Migra las referencias en una copia de la base y verifica las integraciones antes de operar con datos reales.</p><p>Para proponer una mejora, indica el módulo, tu versión de Odoo y un ejemplo sin datos de clientes.</p><a class="boton" href="https://github.com/mangrovex">Ver perfil de mangrovex</a></div></section></main><footer><strong>Nurikkun</strong><span>Odoo 20 · ISP · Costa Rica</span></footer>
-
-<script>const filters=document.querySelectorAll('button');for(const b of filters)b.onclick=()=>{for(const a of filters)a.setAttribute('aria-pressed',a===b);for(const m of document.querySelectorAll('details'))m.hidden=b!==filters[0]&&m.dataset.group!==b.textContent}</script></body></html>
+<!doctype html>
+<html lang="es-CR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nurikkun · 22 módulos de Odoo 20 para ISP en Costa Rica</title>
+    <link href="https://mangrovex.github.io/nurikkun/" rel="canonical" />
+    <meta
+      name="description"
+      content="Explora los 22 módulos de Odoo 20 para ISP de Nurikkun. Incluye 10 módulos propios, 8 de localización de Costa Rica y 4 de OCA."
+    />
+    <link href="selva.svg" rel="icon" />
+    <link href="estilo.css" rel="stylesheet" />
+    <script src="catalogo.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a class="marca" href="#inicio"><i></i>Nurikkun</a><a href="#modulos">Módulos</a
+        ><a href="#proyecto">El proyecto</a
+        ><a class="github" href="https://github.com/mangrovex/nurikkun">GitHub</a>
+      </nav>
+    </header>
+    <main id="inicio">
+      <section class="portada">
+        <div>
+          <div class="pais"><i></i> Localización de Costa Rica</div>
+          <h1>Odoo 20<br /><em>para ISP</em></h1>
+          <p>
+            22 módulos para proveedores de internet en Costa Rica. Gestiona planes y redes, emite facturas
+            electrónicas y consulta los informes de tu empresa.
+          </p>
+          <a class="boton" href="#modulos">Explorar módulos ↓</a>
+        </div>
+        <img
+          alt="Ilustración de un tucán frente a un volcán y un lago de Costa Rica"
+          height="560"
+          src="selva.svg"
+          width="680"
+        />
+      </section>
+      <section id="modulos">
+        <h2>Catálogo de módulos</h2>
+        <div id="controls" hidden>
+          <div class="fila">
+            <div role="group" aria-label="Filtrar por origen">
+              <button data-origin="all" aria-pressed="true">Todos <span>22</span></button
+              ><button data-origin="isp" aria-pressed="false">Propios <span>10</span></button
+              ><button data-origin="cr" aria-pressed="false">Costa Rica <span>8</span></button
+              ><button data-origin="oca" aria-pressed="false">OCA <span>4</span></button>
+            </div>
+            <div class="tools">
+              <input
+                type="search"
+                id="search"
+                placeholder="Buscar módulo"
+                aria-label="Buscar por nombre, función o nombre técnico"
+              />
+              <select aria-label="Filtrar por función" id="topic">
+                <option value="">Todas las funciones</option>
+                <option>Cobros</option>
+                <option>Configuración</option>
+                <option>Contabilidad</option>
+                <option>Contactos</option>
+                <option>Exportación</option>
+                <option>Facturación</option>
+                <option>Filtros</option>
+                <option>Mensajería</option>
+                <option>Productos</option>
+                <option>Redes</option>
+                <option>Suscripciones</option>
+              </select>
+            </div>
+          </div>
+          <p role="status" class="sr"></p>
+          <div id="empty" hidden>
+            Sin resultados para estos filtros. <button id="reset">Limpiar filtros</button>
+          </div>
+        </div>
+        <section class="family" id="isp">
+          <h3>Módulos propios <small>10</small></h3>
+          <p>Operación del ISP, integraciones y adaptaciones mantenidas por mangrovex.</p>
+          <div class="grid">
+            <details id="sale_subscription_isp_plan" data-topic="Suscripciones">
+              <summary>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                  stroke-width="1.8"
+                >
+                  <path d="M3 7l9-5 9 5-9 5zM3 12l9 5 9-5M3 17l9 5 9-5" /></svg
+                ><span>Suscripciones</span>
+                <h4>Planes de internet</h4>
+                <p>
+                  Calcula el precio de cada plan según la modalidad, el quintil y los servicios contratados.
+                </p>
+                <b>Detalles técnicos</b>
+              </summary>
+              <div>
+                Define los productos simple y dúo y el periodo de facturación. El cálculo actualiza la línea
+                del plan y conserva los demás productos. Requiere Odoo Enterprise.
+                <dl>
+                  <dt>Nombre técnico</dt>
+                  <dd>sale_subscription_isp_plan</dd>
+                  <dt>Nombre anterior</dt>
+                  <dd>sale_subscription_isp</dd>
+                  <dt>Versión</dt>
+                  <dd>20.0.1.1.0</dd>
+                  <dt>Edición mínima</dt>
+                  <dd>Enterprise</dd>
+                  <dt>Autoría</dt>
+                  <dd>mangrovex</dd>
+                  <dt>Dependencias</dt>
+                  <dd>sale, sale_subscription, connector_smartolt</dd>
+                  <dt>Licencia</dt>
+                  <dd>AGPL-3</dd>
+                </dl>
+                <a href="https://github.com/mangrovex/nurikkun/tree/20.0/addons/sale_subscription_isp_plan"
+                  >Ver código en GitHub ↗</a
+                >
+              </div>
+            </details>
+            <details id="project_isp_equipment" data-topic="Suscripciones">
+              <summary>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                  stroke-width="1.8"
+                >
+                  <path d="M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10M8 5l9 5" /></svg
+                ><span>Suscripciones</span>
+                <h4>Equipos e instalaciones</h4>
+                <p>
+                  Vincula los equipos del cliente con su suscripción, las tareas de instalación y las
+                  entregas.
+                </p>
+                <b>Detalles técnicos</b>
+              </summary>
+              <div>
+                Selecciona el proyecto de instalaciones y el almacén de la compañía. Al pagar la factura de la
+                suscripción se crea una tarea para el técnico. Requiere Odoo Enterprise.
+                <dl>
+                  <dt>Nombre técnico</dt>
+                  <dd>project_isp_equipment</dd>
+                  <dt>Nombre anterior</dt>
+                  <dd>industry_fsm_equipment</dd>
+                  <dt>Versión</dt>
+                  <dd>20.0.1.1.0</dd>
+                  <dt>Edición mínima</dt>
+                  <dd>Enterprise</dd>
+                  <dt>Autoría</dt>
+                  <dd>mangrovex</dd>
+                  <dt>Dependencias</dt>
+                  <dd>
+                    planning_field_service, contacts, sale_stock, sale_project, sale_subscription_isp_plan
+                  </dd>
+                  <dt>Licencia</dt>
+                  <dd>LGPL-3</dd>
+                </dl>
+                <a href="https://github.com/mangrovex/nurikkun/tree/20.0/addons/project_isp_equipment"
+                  >Ver código en GitHub ↗</a
+                >
+              </div>
+            </details>
+            <details id="connector_smartolt" data-topic="Redes">
+              <summary>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                  stroke-width="1.8"
+                >
+                  <path d="M2 8q10-10 20 0M5 12q7-7 14 0M8 16q4-4 8 0M12 20h.1" /></svg
+                ><span>Redes</span>
+                <h4>Redes con SmartOLT</h4>
+                <p>Consulta perfiles de velocidad y gestiona terminales de fibra óptica (ONU).</p>
+                <b>Detalles técnicos</b>
+              </summary>
+              <div>
+                Configura el servidor HTTPS y la clave de SmartOLT para cada compañía. El asistente permite
+                consultar una ONU por número de serie.
+                <dl>
+                  <dt>Nombre técnico</dt>
+                  <dd>connector_smartolt</dd>
+                  <dt>Nombre anterior</dt>
+                  <dd>smartolt_connector</dd>
+                  <dt>Versión</dt>
+                  <dd>20.0.1.1.0</dd>
+                  <dt>Edición mínima</dt>
+                  <dd>Community</dd>
+                  <dt>Autoría</dt>
+                  <dd>mangrovex</dd>
+                  <dt>Dependencias</dt>
+                  <dd>base, mail</dd>
+                  <dt>Licencia</dt>
+                  <dd>LGPL-3</dd>
+                </dl>
+                <a href="https://github.com/mangrovex/nurikkun/tree/20.0/addons/connector_smartolt"
+                  >Ver código en GitHub ↗</a
+                >
+              </div>
+            </details>
+            <details id="connector_trapemn" data-topic="Redes">
+              <summary>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                  stroke-width="1.8"
+                >
+                  <path
+                    d="M9 13a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-3 3M15 11a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l3-3"
+                  /></svg
+                ><span>Redes</span>
+                <h4>Clientes de Trapemn</h4>
+                <p>Conecta Odoo con Trapemn para dar de alta clientes y gestionar sus dispositivos.</p>
+                <b>Detalles técnicos</b>
+              </summary>
+              <div>
+                Configura la URL HTTPS y el token de cada compañía. El conector ofrece operaciones para
+                habilitar o suspender clientes y vincular direcciones MAC.
+                <dl>
+                  <dt>Nombre técnico</dt>
+                  <dd>connector_trapemn</dd>
+                  <dt>Nombre anterior</dt>
+                  <dd>trapemn_connector</dd>
+                  <dt>Versión</dt>
+                  <dd>20.0.1.1.0</dd>
+                  <dt>Edición mínima</dt>
+                  <dd>Community</dd>
+                  <dt>Autoría</dt>
+                  <dd>mangrovex</dd>
+                  <dt>Dependencias</dt>
+                  <dd>base, mail</dd>
+                  <dt>Licencia</dt>
+                  <dd>LGPL-3</dd>
+                </dl>
+                <a href="https://github.com/mangrovex/nurikkun/tree/20.0/addons/connector_trapemn"
+                  >Ver código en GitHub ↗</a
+                >
+              </div>
+            </details>
+            <details id="l10n_cr_gti_collection" data-topic="Cobros">
+              <summary>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                  stroke-width="1.8"
+                >
+                  <path d="M4 3h16v18l-4-2-4 2-4-2-4 2z M8 8h8M8 13h5" /></svg
+                ><span>Cobros</span>
+                <h4>Cobros con GTI</h4>
+                <p>Consulta facturas pendientes en colones y registra cobros y reversiones desde GTI.</p>
+                <b>Detalles técnicos</b>
+              </summary>
+              <div>
+                Configura el diario GTI y los permisos contables del usuario de integración. Verifica el
+                criterio de aceptación fiscal antes de habilitar los cobros.
+                <dl>
+                  <dt>Nombre técnico</dt>
+                  <dd>l10n_cr_gti_collection</dd>
+                  <dt>Nombre anterior</dt>
+                  <dd>mw_gti_api</dd>
+                  <dt>Versión</dt>
+                  <dd>20.0.1.1.0</dd>
+                  <dt>Edición mínima</dt>
+                  <dd>Community</dd>
+                  <dt>Autoría</dt>
+                  <dd>mangrovex</dd>
+                  <dt>Dependencias</dt>
+                  <dd>account</dd>
+                  <dt>Licencia</dt>
+                  <dd>LGPL-3</dd>
+                </dl>
+                <a href="https://github.com/mangrovex/nurikkun/tree/20.0/addons/l10n_cr_gti_collection"
+                  >Ver código en GitHub ↗</a
+                >
+              </div>
+            </details>
+            <details id="sms_sngcr_gateway" data-topic="Mensajería">
+              <summary>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                  stroke-width="1.8"
+                >
+                  <path d="M4 3h16q2 0 2 2v10q0 2-2 2h-9l-7 5v-5q-2 0-2-2V5q0-2 2-2M7 8h10M7 12h6" /></svg
+                ><span>Mensajería</span>
+                <h4>SMS con SNGCR</h4>
+                <p>Envía mensajes de texto desde Odoo a través de una cuenta de SNGCR.</p>
+                <b>Detalles técnicos</b>
+              </summary>
+              <div>
+                Selecciona SNGCR como proveedor de SMS en la cuenta IAP y registra la clave y el dispositivo
+                de envío. Cada destinatario recibe su propio estado de entrega.
+                <dl>
+                  <dt>Nombre técnico</dt>
+                  <dd>sms_sngcr_gateway</dd>
+                  <dt>Nombre anterior</dt>
+                  <dd>sms_sngcr</dd>
+                  <dt>Versión</dt>
+                  <dd>20.0.1.2.0</dd>
+                  <dt>Edición mínima</dt>
+                  <dd>Community</dd>
+                  <dt>Autoría</dt>
+                  <dd>mangrovex</dd>
+                  <dt>Dependencias</dt>
+                  <dd>sms, erabu_iap</dd>
+                  <dt>Licencia</dt>
+                  <dd>AGPL-3</dd>
+                </dl>
+                <a href="https://github.com/mangrovex/nurikkun/tree/20.0/addons/sms_sngcr_gateway"
+                  >Ver código en GitHub ↗</a
+                >
+              </div>
+            </details>
+            <details id="payment_onvo_pay_card" data-topic="Cobros">
+              <summary>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                  stroke-width="1.8"
+                >
+                  <path d="M2 5h20v14H2zM2 10h20M6 15h4" /></svg
+                ><span>Cobros</span>
+                <h4>Tarjetas con ONVO</h4>
+                <p>Cobra facturas en colones o dólares desde la página de pago de ONVO.</p>
+                <b>Detalles técnicos</b>
+              </summary>
+              <div>
+                ONVO recibe los datos de la tarjeta. Odoo comprueba el importe, la moneda y el estado del pago
+                antes de confirmarlo.
+                <dl>
+                  <dt>Nombre técnico</dt>
+                  <dd>payment_onvo_pay_card</dd>
+                  <dt>Nombre anterior</dt>
+                  <dd>payment_onvopaycard</dd>
+                  <dt>Versión</dt>
+                  <dd>20.0.2.2.0</dd>
+                  <dt>Edición mínima</dt>
+                  <dd>Community</dd>
+                  <dt>Autoría</dt>
+                  <dd>mangrovex</dd>
+                  <dt>Procedencia</dt>
+                  <dd>Fork de FacturaOdooCR.com</dd>
+                  <dt>Dependencias</dt>
+                  <dd>l10n_cr, payment, payment_onvo_pay_api, account_payment, website_sale</dd>
+                  <dt>Licencia</dt>
+                  <dd>OPL-1</dd>
+                </dl>
+                <a href="https://github.com/mangrovex/nurikkun/tree/20.0/addons/payment_onvo_pay_card"
+                  >Ver código en GitHub ↗</a
+                >
+              </div>
+            </details>
+            <details id="payment_onvo_pay_sinpe" data-topic="Cobros">
+              <summary>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                  stroke-width="1.8"
+                >
+                  <path d="M6 2h12v20H6zM10 18h4M9 10l2 2 4-4" /></svg
+                ><span>Cobros</span>
+                <h4>SINPE Móvil</h4>
+                <p>Ofrece SINPE Móvil para pagar facturas en colones a través de ONVO.</p>
+                <b>Detalles técnicos</b>
+              </summary>
+              <div>
+                Activa este método en el proveedor de pago de Odoo una vez que ONVO lo habilite para tu
+                comercio.
+                <dl>
+                  <dt>Nombre técnico</dt>
+                  <dd>payment_onvo_pay_sinpe</dd>
+                  <dt>Versión</dt>
+                  <dd>20.0.1.2.0</dd>
+                  <dt>Edición mínima</dt>
+                  <dd>Community</dd>
+                  <dt>Autoría</dt>
+                  <dd>mangrovex</dd>
+                  <dt>Dependencias</dt>
+                  <dd>payment_onvo_pay_card</dd>
+                  <dt>Licencia</dt>
+                  <dd>LGPL-3</dd>
+                </dl>
+                <a href="https://github.com/mangrovex/nurikkun/tree/20.0/addons/payment_onvo_pay_sinpe"
+                  >Ver código en GitHub ↗</a
+                >
+              </div>
+            </details>
+            <details id="payment_onvo_pay_api" data-topic="Cobros">
+              <summary>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                  stroke-width="1.8"
+                >
+                  <path d="M12 2l9 4v6q0 6-9 10-9-4-9-10V6zM8 12l3 3 5-6" /></svg
+                ><span>Cobros</span>
+                <h4>Conexión con ONVO</h4>
+                <p>Conecta Odoo con la API de ONVO y verifica la firma de las notificaciones de pago.</p>
+                <b>Detalles técnicos</b>
+              </summary>
+              <div>
+                Es la base técnica de los módulos de tarjetas y SINPE Móvil. Distingue las claves de prueba de
+                las de producción.
+                <dl>
+                  <dt>Nombre técnico</dt>
+                  <dd>payment_onvo_pay_api</dd>
+                  <dt>Versión</dt>
+                  <dd>20.0.1.2.0</dd>
+                  <dt>Edición mínima</dt>
+                  <dd>Community</dd>
+                  <dt>Autoría</dt>
+                  <dd>mangrovex</dd>
+                  <dt>Dependencias</dt>
+                  <dd>base</dd>
+                  <dt>Python</dt>
+                  <dd>requests</dd>
+                  <dt>Licencia</dt>
+                  <dd>LGPL-3</dd>
+                </dl>
+                <a href="https://github.com/mangrovex/nurikkun/tree/20.0/addons/payment_onvo_pay_api"
+                  >Ver código en GitHub ↗</a
+                >
+              </div>
+            </details>
+            <details id="erabu_iap" data-topic="Mensajería">
+              <summary>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                  stroke-width="1.8"
+                >
+                  <path d="M3 6h18M3 12h18M3 18h18M8 4v4M16 10v4M9 16v4" /></svg
+                ><span>Mensajería</span>
+                <h4>Proveedores de servicios IAP</h4>
+                <p>Elige el proveedor de la cuenta que Odoo utiliza para enviar mensajes.</p>
+                <b>Detalles técnicos</b>
+              </summary>
+              <div>
+                El módulo de SMS con SNGCR amplía este selector y permite conservar el envío estándar de Odoo.
+                <dl>
+                  <dt>Nombre técnico</dt>
+                  <dd>erabu_iap</dd>
+                  <dt>Nombre anterior</dt>
+                  <dd>iap_alternative_provider</dd>
+                  <dt>Versión</dt>
+                  <dd>20.0.1.0.0</dd>
+                  <dt>Edición mínima</dt>
+                  <dd>Community</dd>
+                  <dt>Autoría</dt>
+                  <dd>Akretion, Odoo Community Association (OCA)</dd>
+                  <dt>Procedencia</dt>
+                  <dd>Fork de Akretion y OCA</dd>
+                  <dt>Dependencias</dt>
+                  <dd>iap</dd>
+                  <dt>Licencia</dt>
+                  <dd>AGPL-3</dd>
+                </dl>
+                <a href="https://github.com/mangrovex/nurikkun/tree/20.0/addons/erabu_iap"
+                  >Ver código en GitHub ↗</a
+                >
+              </div>
+            </details>
+          </div>
+        </section>
+        <section class="family" id="cr">
+          <h3>Localización de Costa Rica <small>8</small></h3>
+          <p>Facturación electrónica, datos fiscales y tipos de cambio para Costa Rica.</p>
+          <div class="grid">
+            <details id="cr_electronic_invoice" data-topic="Facturación">
+              <summary>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                  stroke-width="1.8"
+                >
+                  <path d="M5 3h14v18l-3-2-4 2-4-2-3 2zM9 8h6M9 12h6" /></svg
+                ><span>Facturación</span>
+                <h4>Facturación electrónica</h4>
+                <p>Genera comprobantes electrónicos y consulta su estado ante Hacienda.</p>
+                <b>Detalles técnicos</b>
+              </summary>
+              <div>
+                Configura la compañía, los diarios y los consecutivos. Prueba la firma y el envío en el
+                ambiente de pruebas de Hacienda antes de pasar a producción.
+                <dl>
+                  <dt>Nombre técnico</dt>
+                  <dd>cr_electronic_invoice</dd>
+                  <dt>Versión</dt>
+                  <dd>20.0.1.0.0</dd>
+                  <dt>Edición mínima</dt>
+                  <dd>Community</dd>
+                  <dt>Autoría</dt>
+                  <dd>Singulary</dd>
+                  <dt>Dependencias</dt>
+                  <dd>
+                    base, product, uom, sale_management, sales_team, sale_stock, account, l10n_cr, cabys,
+                    l10n_cr_country_codes, l10n_cr_hacienda_info_query, res_currency_cr_adapter
+                  </dd>
+                  <dt>Python</dt>
+                  <dd>cryptography, xmlsig, pyOpenSSL, phonenumbers, jsonschema</dd>
+                  <dt>Licencia</dt>
+                  <dd>AGPL-3</dd>
+                </dl>
+                <a
+                  href="https://github.com/mangrovex/nurikkun/tree/20.0/third_party/l10n_cr/cr_electronic_invoice"
+                  >Ver código en GitHub ↗</a
+                >
+              </div>
+            </details>
+            <details id="cr_electronic_invoice_pos" data-topic="Facturación">
+              <summary>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                  stroke-width="1.8"
+                >
+                  <path d="M3 4h18v12H3zM12 16v4M7 20h10M8 9l3 3 5-5" /></svg
+                ><span>Facturación</span>
+                <h4>Punto de venta</h4>
+                <p>Emite tiquetes y facturas electrónicas desde el punto de venta de Odoo.</p>
+                <b>Detalles técnicos</b>
+              </summary>
+              <div>
+                El servidor asigna el consecutivo fiscal al contabilizar. Revisa el cliente predeterminado y
+                los medios de pago de cada punto de venta.
+                <dl>
+                  <dt>Nombre técnico</dt>
+                  <dd>cr_electronic_invoice_pos</dd>
+                  <dt>Versión</dt>
+                  <dd>20.0.1.0.0</dd>
+                  <dt>Edición mínima</dt>
+                  <dd>Community</dd>
+                  <dt>Autoría</dt>
+                  <dd>Singulary</dd>
+                  <dt>Dependencias</dt>
+                  <dd>cr_electronic_invoice, point_of_sale, l10n_cr_hacienda_info_query</dd>
+                  <dt>Licencia</dt>
+                  <dd>AGPL-3</dd>
+                </dl>
+                <a
+                  href="https://github.com/mangrovex/nurikkun/tree/20.0/third_party/l10n_cr/cr_electronic_invoice_pos"
+                  >Ver código en GitHub ↗</a
+                >
+              </div>
+            </details>
+            <details id="cr_import_vendor_bills" data-topic="Facturación">
+              <summary>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                  stroke-width="1.8"
+                >
+                  <path d="M2 5h20v14H2zM2 5l10 8L22 5" /></svg
+                ><span>Facturación</span>
+                <h4>Facturas de proveedores</h4>
+                <p>Crea borradores a partir de comprobantes XML recibidos por correo.</p>
+                <b>Detalles técnicos</b>
+              </summary>
+              <div>
+                Usa un buzón IMAP dedicado por compañía. Comprueba el proveedor y los impuestos antes de
+                contabilizar.
+                <dl>
+                  <dt>Nombre técnico</dt>
+                  <dd>cr_import_vendor_bills</dd>
+                  <dt>Versión</dt>
+                  <dd>20.0.1.0.1</dd>
+                  <dt>Edición mínima</dt>
+                  <dd>Community</dd>
+                  <dt>Autoría</dt>
+                  <dd>Singulary</dd>
+                  <dt>Dependencias</dt>
+                  <dd>cr_electronic_invoice, mail</dd>
+                  <dt>Licencia</dt>
+                  <dd>AGPL-3</dd>
+                </dl>
+                <a
+                  href="https://github.com/mangrovex/nurikkun/tree/20.0/third_party/l10n_cr/cr_import_vendor_bills"
+                  >Ver código en GitHub ↗</a
+                >
+              </div>
+            </details>
+            <details id="cabys" data-topic="Productos">
+              <summary>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                  stroke-width="1.8"
+                >
+                  <path d="M3 3h9l9 9-9 9-9-9zM8 8h.1" /></svg
+                ><span>Productos</span>
+                <h4>Catálogo CABYS</h4>
+                <p>Asigna a los productos y servicios los códigos tributarios que se usan en las facturas.</p>
+                <b>Detalles técnicos</b>
+              </summary>
+              <div>
+                Importa el catálogo desde una hoja de cálculo y vincula cada servicio del ISP con el código
+                correspondiente.
+                <dl>
+                  <dt>Nombre técnico</dt>
+                  <dd>cabys</dd>
+                  <dt>Versión</dt>
+                  <dd>20.0.1.0.0</dd>
+                  <dt>Edición mínima</dt>
+                  <dd>Community</dd>
+                  <dt>Autoría</dt>
+                  <dd>info@fakturacion.com</dd>
+                  <dt>Dependencias</dt>
+                  <dd>base, account, product</dd>
+                  <dt>Python</dt>
+                  <dd>pandas, openpyxl</dd>
+                  <dt>Licencia</dt>
+                  <dd>OPL-1</dd>
+                </dl>
+                <a href="https://github.com/mangrovex/nurikkun/tree/20.0/third_party/l10n_cr/cabys"
+                  >Ver código en GitHub ↗</a
+                >
+              </div>
+            </details>
+            <details id="l10n_cr_country_codes" data-topic="Contactos">
+              <summary>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                  stroke-width="1.8"
+                >
+                  <path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0" /></svg
+                ><span>Contactos</span>
+                <h4>Direcciones de Costa Rica</h4>
+                <p>Organiza las direcciones por provincia, cantón, distrito y barrio.</p>
+                <b>Detalles técnicos</b>
+              </summary>
+              <div>
+                La selección de la ubicación permite calcular el código postal en los contactos.
+                <dl>
+                  <dt>Nombre técnico</dt>
+                  <dd>l10n_cr_country_codes</dd>
+                  <dt>Versión</dt>
+                  <dd>20.0.1.0.0</dd>
+                  <dt>Edición mínima</dt>
+                  <dd>Community</dd>
+                  <dt>Autoría</dt>
+                  <dd>Singulary</dd>
+                  <dt>Dependencias</dt>
+                  <dd>base, contacts</dd>
+                  <dt>Licencia</dt>
+                  <dd>AGPL-3</dd>
+                </dl>
+                <a
+                  href="https://github.com/mangrovex/nurikkun/tree/20.0/third_party/l10n_cr/l10n_cr_country_codes"
+                  >Ver código en GitHub ↗</a
+                >
+              </div>
+            </details>
+            <details id="l10n_cr_hacienda_info_query" data-topic="Contactos">
+              <summary>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                  stroke-width="1.8"
+                >
+                  <path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0M15 15l6 6M7 10l2 2 4-4" /></svg
+                ><span>Contactos</span>
+                <h4>Consulta de identificación</h4>
+                <p>Consulta los datos fiscales de un cliente o proveedor mediante su identificación.</p>
+                <b>Detalles técnicos</b>
+              </summary>
+              <div>
+                La consulta a Hacienda ayuda a completar la ficha del contacto antes de emitir comprobantes.
+                <dl>
+                  <dt>Nombre técnico</dt>
+                  <dd>l10n_cr_hacienda_info_query</dd>
+                  <dt>Versión</dt>
+                  <dd>20.0.1.0.0</dd>
+                  <dt>Edición mínima</dt>
+                  <dd>Community</dd>
+                  <dt>Autoría</dt>
+                  <dd>Singulary</dd>
+                  <dt>Dependencias</dt>
+                  <dd>base, contacts, base_setup, l10n_cr_country_codes</dd>
+                  <dt>Licencia</dt>
+                  <dd>AGPL-3</dd>
+                </dl>
+                <a
+                  href="https://github.com/mangrovex/nurikkun/tree/20.0/third_party/l10n_cr/l10n_cr_hacienda_info_query"
+                  >Ver código en GitHub ↗</a
+                >
+              </div>
+            </details>
+            <details id="res_currency_cr_adapter" data-topic="Contabilidad">
+              <summary>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                  stroke-width="1.8"
+                >
+                  <path d="M3 8h18l-5-5M21 16H3l5 5" /></svg
+                ><span>Contabilidad</span>
+                <h4>Tipos de cambio</h4>
+                <p>Consulta los tipos de cambio de compra y venta del BCCR o de Hacienda.</p>
+                <b>Detalles técnicos</b>
+              </summary>
+              <div>
+                El servicio queda desactivado hasta elegir una fuente. Para usar el BCCR, configura las
+                credenciales de la empresa.
+                <dl>
+                  <dt>Nombre técnico</dt>
+                  <dd>res_currency_cr_adapter</dd>
+                  <dt>Versión</dt>
+                  <dd>20.0.1.0.1</dd>
+                  <dt>Edición mínima</dt>
+                  <dd>Community</dd>
+                  <dt>Autoría</dt>
+                  <dd>Singulary</dd>
+                  <dt>Dependencias</dt>
+                  <dd>base, account</dd>
+                  <dt>Python</dt>
+                  <dd>zeep</dd>
+                  <dt>Licencia</dt>
+                  <dd>AGPL-3</dd>
+                </dl>
+                <a
+                  href="https://github.com/mangrovex/nurikkun/tree/20.0/third_party/l10n_cr/res_currency_cr_adapter"
+                  >Ver código en GitHub ↗</a
+                >
+              </div>
+            </details>
+            <details id="cr_electronic_invoice_install" data-topic="Configuración">
+              <summary>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                  stroke-width="1.8"
+                >
+                  <path d="M12 3v12M7 10l5 5 5-5M3 15v6h18v-6" /></svg
+                ><span>Configuración</span>
+                <h4>Instalador de FE-CR</h4>
+                <p>Instala en conjunto los componentes de facturación electrónica de Costa Rica.</p>
+                <b>Detalles técnicos</b>
+              </summary>
+              <div>
+                Incluye siete módulos contando el instalador. Para emitir tiquetes en el punto de venta, añade
+                cr_electronic_invoice_pos.
+                <dl>
+                  <dt>Nombre técnico</dt>
+                  <dd>cr_electronic_invoice_install</dd>
+                  <dt>Versión</dt>
+                  <dd>20.0.1.0.0</dd>
+                  <dt>Edición mínima</dt>
+                  <dd>Community</dd>
+                  <dt>Autoría</dt>
+                  <dd>Singulary</dd>
+                  <dt>Dependencias</dt>
+                  <dd>cr_electronic_invoice, cabys, cr_import_vendor_bills</dd>
+                  <dt>Python</dt>
+                  <dd>cryptography, xmlsig, pyOpenSSL, phonenumbers, jsonschema</dd>
+                  <dt>Licencia</dt>
+                  <dd>AGPL-3</dd>
+                </dl>
+                <a
+                  href="https://github.com/mangrovex/nurikkun/tree/20.0/third_party/l10n_cr/cr_electronic_invoice_install"
+                  >Ver código en GitHub ↗</a
+                >
+              </div>
+            </details>
+          </div>
+        </section>
+        <section class="family" id="oca">
+          <h3>Odoo Community Association <small>4</small></h3>
+          <p>Informes contables, filtros por periodo y exportación de hojas de cálculo.</p>
+          <div class="grid">
+            <details id="account_financial_report" data-topic="Contabilidad">
+              <summary>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                  stroke-width="1.8"
+                >
+                  <path d="M3 3v18h18M8 16v-5M13 16V5M18 16V8" /></svg
+                ><span>Contabilidad</span>
+                <h4>Informes financieros</h4>
+                <p>
+                  Consulta el libro mayor, los diarios, el balance de comprobación y las partidas abiertas.
+                </p>
+                <b>Detalles técnicos</b>
+              </summary>
+              <div>
+                También incluye informes de IVA y antigüedad de saldos. El balance usa la jerarquía de cuentas
+                padre de Odoo 20.
+                <dl>
+                  <dt>Nombre técnico</dt>
+                  <dd>account_financial_report</dd>
+                  <dt>Versión</dt>
+                  <dd>20.0.1.0.0</dd>
+                  <dt>Edición mínima</dt>
+                  <dd>Community</dd>
+                  <dt>Autoría</dt>
+                  <dd>Camptocamp, initOS GmbH, redCOR AG, ForgeFlow, Odoo Community Association (OCA)</dd>
+                  <dt>Dependencias</dt>
+                  <dd>account, date_range, report_xlsx</dd>
+                  <dt>Licencia</dt>
+                  <dd>AGPL-3</dd>
+                </dl>
+                <a
+                  href="https://github.com/mangrovex/nurikkun/tree/20.0/third_party/oca/account_financial_report"
+                  >Ver código en GitHub ↗</a
+                >
+              </div>
+            </details>
+            <details id="date_range" data-topic="Filtros">
+              <summary>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                  stroke-width="1.8"
+                >
+                  <path d="M3 5h18v16H3zM3 10h18M8 3v4M16 3v4M8 15h3" /></svg
+                ><span>Filtros</span>
+                <h4>Rangos de fechas</h4>
+                <p>Define periodos reutilizables para filtrar registros e informes.</p>
+                <b>Detalles técnicos</b>
+              </summary>
+              <div>
+                Crea intervalos manualmente o genera una serie de periodos según la frecuencia elegida.
+                <dl>
+                  <dt>Nombre técnico</dt>
+                  <dd>date_range</dd>
+                  <dt>Versión</dt>
+                  <dd>20.0.1.0.1</dd>
+                  <dt>Edición mínima</dt>
+                  <dd>Community</dd>
+                  <dt>Autoría</dt>
+                  <dd>ACSONE SA/NV, Odoo Community Association (OCA)</dd>
+                  <dt>Dependencias</dt>
+                  <dd>web</dd>
+                  <dt>Licencia</dt>
+                  <dd>LGPL-3</dd>
+                </dl>
+                <a href="https://github.com/mangrovex/nurikkun/tree/20.0/third_party/oca/date_range"
+                  >Ver código en GitHub ↗</a
+                >
+              </div>
+            </details>
+            <details id="report_xlsx" data-topic="Exportación">
+              <summary>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                  stroke-width="1.8"
+                >
+                  <path d="M4 3h16v18H4zM4 9h16M4 15h16M10 9v12" /></svg
+                ><span>Exportación</span>
+                <h4>Informes en Excel</h4>
+                <p>Genera archivos XLSX desde las acciones de informe de Odoo.</p>
+                <b>Detalles técnicos</b>
+              </summary>
+              <div>
+                Proporciona la base de exportación que utilizan los informes financieros de OCA.
+                <dl>
+                  <dt>Nombre técnico</dt>
+                  <dd>report_xlsx</dd>
+                  <dt>Versión</dt>
+                  <dd>20.0.1.0.1</dd>
+                  <dt>Edición mínima</dt>
+                  <dd>Community</dd>
+                  <dt>Autoría</dt>
+                  <dd>ACSONE SA/NV, Creu Blanca, Odoo Community Association (OCA)</dd>
+                  <dt>Dependencias</dt>
+                  <dd>base, web</dd>
+                  <dt>Python</dt>
+                  <dd>xlsxwriter</dd>
+                  <dt>Licencia</dt>
+                  <dd>AGPL-3</dd>
+                </dl>
+                <a href="https://github.com/mangrovex/nurikkun/tree/20.0/third_party/oca/report_xlsx"
+                  >Ver código en GitHub ↗</a
+                >
+              </div>
+            </details>
+            <details id="report_xlsx_helper" data-topic="Exportación">
+              <summary>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                  stroke-width="1.8"
+                >
+                  <path d="M8 6l-6 6 6 6M16 6l6 6-6 6M14 3l-4 18" /></svg
+                ><span>Exportación</span>
+                <h4>Herramientas para XLSX</h4>
+                <p>Reutiliza formatos, fórmulas y diseños de hojas de cálculo en informes personalizados.</p>
+                <b>Detalles técnicos</b>
+              </summary>
+              <div>
+                Amplía report_xlsx con utilidades para desarrolladores que preparan libros de Excel.
+                <dl>
+                  <dt>Nombre técnico</dt>
+                  <dd>report_xlsx_helper</dd>
+                  <dt>Versión</dt>
+                  <dd>20.0.1.0.0</dd>
+                  <dt>Edición mínima</dt>
+                  <dd>Community</dd>
+                  <dt>Autoría</dt>
+                  <dd>Noviat, Odoo Community Association (OCA)</dd>
+                  <dt>Dependencias</dt>
+                  <dd>report_xlsx</dd>
+                  <dt>Licencia</dt>
+                  <dd>AGPL-3</dd>
+                </dl>
+                <a href="https://github.com/mangrovex/nurikkun/tree/20.0/third_party/oca/report_xlsx_helper"
+                  >Ver código en GitHub ↗</a
+                >
+              </div>
+            </details>
+          </div>
+        </section>
+      </section>
+      <section id="proyecto">
+        <h2>El proyecto</h2>
+        <div>
+          <p>
+            Nurikkun reúne las contribuciones de <a href="https://github.com/mangrovex">mangrovex</a> y de la
+            comunidad para proveedores de internet en Costa Rica.
+          </p>
+          <p>
+            20 módulos funcionan en Odoo Community. Para usar los 22 necesitas Enterprise, que aporta las
+            suscripciones y el servicio de campo para gestionar planes y equipos.
+          </p>
+          <p>
+            En cada ficha encontrarás el nombre técnico, las dependencias y la licencia. Si ya usas una
+            versión anterior, revisa la
+            <a href="https://github.com/mangrovex/nurikkun/blob/20.0/docs/migracion-20.md"
+              >guía de migración</a
+            >
+            antes de actualizar.
+          </p>
+          <a class="boton" href="https://github.com/mangrovex/nurikkun/blob/20.0/README.md#instalación-nueva"
+            >Guía de instalación ↗</a
+          >
+        </div>
+      </section>
+    </main>
+    <footer>
+      <a href="https://github.com/mangrovex" class="firma"
+        ><span aria-hidden="true">&#xE000;</span> mangrovex</a
+      ><span>Nurikkun · Odoo 20 · Costa Rica</span
+      ><a href="https://mangrovex.github.io/mangrovex-typeface/">Mangrovex Typeface</a>
+    </footer>
+  </body>
+</html>
