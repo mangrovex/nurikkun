@@ -1,3 +1,0 @@
-/opt/odoo/.local/share/Odoo/filestore/streetfiber
-
-sudo chown adminsng:adminsng /opt/odoo/.local/share/Odoo/filestore/streetfiber
