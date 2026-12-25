@@ -2,7 +2,7 @@
 # Part of Odoo. See LICENSE file for full copyright and licensing details.
 {
     'name': 'Importador de Facturas de Proveedores',
-    'version': '20.0.1.0.0',
+    'version': '20.0.1.0.1',
     'category': 'Vendor Bills',
     'author': 'Singulary',
     'license': 'AGPL-3',

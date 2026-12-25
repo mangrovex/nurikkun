@@ -1,6 +1,6 @@
 {
     'name': 'Costa Rica Currency Adapter',
-    'version': '20.0.1.0.0',
+    'version': '20.0.1.0.1',
     'author': 'Singulary',
     'license': 'AGPL-3',
     'category': 'Accounting/Accounting',
