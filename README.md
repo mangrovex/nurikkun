@@ -43,6 +43,12 @@ TEST_DB=scratch_nuri_ee bash scripts/test-odoo20.sh
 ODOO_EDITION=community TEST_DB=scratch_nuri_ce bash scripts/test-odoo20.sh
 ```
 
+## Publicación del sitio
+
+El [flujo de GitHub Pages](.github/workflows/nurikkun-pages.yml) valida y empaqueta `sites/nurikkun-cr/dist` en los PR contra `20.0`. Al integrar cambios en esa carpeta o en el propio flujo, GitHub Actions publica su contenido en [mangrovex.github.io/nurikkun](https://mangrovex.github.io/nurikkun/). Los cambios exclusivos de los módulos de Odoo no activan la publicación.
+
+Para repetir un despliegue, abre [Publicar Nurikkun en GitHub Pages](https://github.com/mangrovex/nurikkun/actions/workflows/nurikkun-pages.yml), selecciona **Run workflow** y elige `20.0`. La fuente de Pages debe permanecer en **GitHub Actions**. Mantén los archivos WOFF2 de Mangrovex Typeface y su licencia en `dist/fonts/`.
+
 ## Licencias y créditos
 
 El repositorio conserva la [licencia AGPL-3](LICENSE). Consulta la licencia de cada módulo en su `__manifest__.py`. El proyecto incluye módulos LGPL-3 y AGPL-3, así como el fork de tarjetas ONVO de FacturaOdooCR.com bajo OPL-1. El módulo `erabu_iap` deriva del trabajo de Akretion y OCA.
