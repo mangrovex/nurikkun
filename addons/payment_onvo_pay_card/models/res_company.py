@@ -5,7 +5,6 @@ from odoo import fields, models
 
 
 class OnvopaycardCompany(models.Model):
-    _name = "res.company"
     _inherit = "res.company"
 
     pay_icon = fields.Binary(

@@ -60,5 +60,14 @@
             <field name="primary_payment_method_id" ref="payment_method_card"/>
             <field name="image" type="bytes" file="payment/static/img/amex.png"/>
         </record>
+        <record id="payment_method_checkout" model="payment.method">
+            <field name="name">ONVO Checkout</field>
+            <field name="code">onvo_checkout</field>
+            <field name="provider_id" ref="payment_acquirer_onvopaycard"/>
+            <field name="image" type="bytes" file="payment/static/img/wallet.png"/>
+            <field name="supported_currency_ids" eval="[(6, 0, [ref('base.CRC'), ref('base.USD')])]"/>
+            <field name="active" eval="False"/>
+        </record>
     </data>
+    <function model="payment.provider" name="_onvo_ensure_hosted_method"/>
 </odoo>

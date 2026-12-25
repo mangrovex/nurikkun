@@ -1,0 +1,15 @@
+<odoo>
+    <record id="payment_provider_form_onvo_sinpe" model="ir.ui.view">
+        <field name="name">payment.provider.form.onvo.sinpe</field>
+        <field name="model">payment.provider</field>
+        <field name="inherit_id" ref="payment.payment_provider_form"/>
+        <field name="arch" type="xml">
+            <field name="primary_payment_method_ids" position="before">
+                <div class="alert alert-info" role="status" invisible="code != 'onvopaycard'">
+                    Active SINPE Móvil en la lista si su comercio lo tiene habilitado en ONVO.
+                    Solo aparecerá al cliente en pagos en colones (CRC).
+                </div>
+            </field>
+        </field>
+    </record>
+</odoo>

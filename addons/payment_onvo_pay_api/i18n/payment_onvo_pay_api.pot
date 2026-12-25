@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 19:49+0000\n"
-"PO-Revision-Date: 2026-12-25 19:49+0000\n"
+"POT-Creation-Date: 2026-12-25 20:13+0000\n"
+"PO-Revision-Date: 2026-12-25 20:13+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -16,32 +16,72 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: payment_onvo_pay_api
+#: model:ir.module.module,summary:base.module_payment_onvo_pay_api
+msgid ""
+"Cliente técnico para crear sesiones de ONVO, verificar pagos y validar "
+"firmas"
+msgstr ""
+
+#. module: payment_onvo_pay_api
+#: model:ir.model.fields,field_description:payment_onvo_pay_api.field_onvo_checkout_mixin__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: payment_onvo_pay_api
+#: model:ir.model.fields,field_description:payment_onvo_pay_api.field_onvo_checkout_mixin__id
+msgid "ID"
+msgstr ""
+
+#. module: payment_onvo_pay_api
 #. odoo-python
-#: code:addons/payment_onvo_pay_api/client.py:0
+#: code:addons/payment_onvo_pay_api/services/client.py:0
 msgid "Invalid ONVO checkout URL."
 msgstr ""
 
 #. module: payment_onvo_pay_api
 #. odoo-python
-#: code:addons/payment_onvo_pay_api/client.py:0
+#: code:addons/payment_onvo_pay_api/services/client.py:0
 msgid "Invalid ONVO identifier."
 msgstr ""
 
 #. module: payment_onvo_pay_api
 #. odoo-python
-#: code:addons/payment_onvo_pay_api/client.py:0
+#: code:addons/payment_onvo_pay_api/services/client.py:0
+msgid "Invalid ONVO payment method."
+msgstr ""
+
+#. module: payment_onvo_pay_api
+#. odoo-python
+#: code:addons/payment_onvo_pay_api/models/onvo_checkout_mixin.py:0
+msgid "Missing ONVO checkout reference."
+msgstr ""
+
+#. module: payment_onvo_pay_api
+#: model:ir.model,name:payment_onvo_pay_api.model_onvo_checkout_mixin
+msgid "ONVO Checkout Session"
+msgstr ""
+
+#. module: payment_onvo_pay_api
+#. odoo-python
+#: code:addons/payment_onvo_pay_api/services/client.py:0
 msgid "ONVO did not return a valid response. Check the payment status."
 msgstr ""
 
 #. module: payment_onvo_pay_api
 #. odoo-python
-#: code:addons/payment_onvo_pay_api/client.py:0
+#: code:addons/payment_onvo_pay_api/services/client.py:0
+msgid "ONVO payment details do not match this transaction."
+msgstr ""
+
+#. module: payment_onvo_pay_api
+#. odoo-python
+#: code:addons/payment_onvo_pay_api/services/client.py:0
 msgid "ONVO requires a positive amount in CRC or USD."
 msgstr ""
 
 #. module: payment_onvo_pay_api
 #. odoo-python
-#: code:addons/payment_onvo_pay_api/client.py:0
+#: code:addons/payment_onvo_pay_api/services/client.py:0
 msgid "ONVO requires an HTTPS site URL."
 msgstr ""
 
@@ -51,19 +91,42 @@ msgid "ONVO · Cliente API y Checkout"
 msgstr ""
 
 #. module: payment_onvo_pay_api
+#: model:ir.model.fields,field_description:payment_onvo_pay_api.field_onvo_checkout_mixin__onvo_session_id
+msgid "Onvo Session"
+msgstr ""
+
+#. module: payment_onvo_pay_api
 #. odoo-python
-#: code:addons/payment_onvo_pay_api/client.py:0
+#: code:addons/payment_onvo_pay_api/services/client.py:0
+msgid "Test checkouts cannot use live credentials."
+msgstr ""
+
+#. module: payment_onvo_pay_api
+#. odoo-python
+#: code:addons/payment_onvo_pay_api/services/client.py:0
 msgid "The ONVO secret key does not match the payment mode."
 msgstr ""
 
 #. module: payment_onvo_pay_api
 #. odoo-python
-#: code:addons/payment_onvo_pay_api/client.py:0
+#: code:addons/payment_onvo_pay_api/services/client.py:0
 msgid "The amount is below the ONVO minimum."
 msgstr ""
 
 #. module: payment_onvo_pay_api
 #. odoo-python
-#: code:addons/payment_onvo_pay_api/client.py:0
+#: code:addons/payment_onvo_pay_api/models/onvo_checkout_mixin.py:0
+msgid "This transaction already has a checkout."
+msgstr ""
+
+#. module: payment_onvo_pay_api
+#. odoo-python
+#: code:addons/payment_onvo_pay_api/services/client.py:0
 msgid "Unexpected ONVO checkout session."
+msgstr ""
+
+#. module: payment_onvo_pay_api
+#. odoo-python
+#: code:addons/payment_onvo_pay_api/services/client.py:0
+msgid "Unexpected ONVO intent."
 msgstr ""

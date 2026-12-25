@@ -6,4 +6,3 @@ from . import payment_transaction
 from . import payment_token
 from . import account_payment_method
 from . import account_move
-from . import checkout

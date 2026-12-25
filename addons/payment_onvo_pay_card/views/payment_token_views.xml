@@ -6,7 +6,8 @@
         <field name="inherit_id" ref="payment.payment_token_form"/>
         <field name="arch" type="xml">
             <field name="provider_ref" position="before">
-                <field name="autopay"/>
+                <field name="provider_code" invisible="1"/>
+                <field name="autopay" invisible="provider_code != 'onvopaycard'"/>
             </field>
         </field>
     </record>

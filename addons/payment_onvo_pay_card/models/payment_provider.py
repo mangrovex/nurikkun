@@ -1,8 +1,11 @@
 # -*- coding: utf-8 -*-
 from odoo import api, fields, models
 from odoo.exceptions import ValidationError
-from odoo.addons.payment_onvo_pay_api.client import Client
-from ..const import SUPPORTED_CURRENCIES
+
+from odoo.addons.payment_onvo_pay_api.services.client import (
+    Client,
+    SUPPORTED_CURRENCIES,
+)
 
 
 def _context_mail_templates(env):
@@ -19,10 +22,12 @@ class PaymentProvider(models.Model):
     onvopaycard_webhook_secret = fields.Char(
         "Secreto del webhook ONVO",
         groups="base.group_system",
+        required_if_provider="onvopaycard",
         copy=False,
     )
     onvo_webhook_url = fields.Char(compute="_compute_onvo_webhook_url")
 
+    @api.depends("company_id")
     def _compute_onvo_webhook_url(self):
         for provider in self:
             provider.onvo_webhook_url = (
@@ -35,7 +40,6 @@ class PaymentProvider(models.Model):
         required_if_provider="onvopaycard",
         groups="base.group_system",
     )
-    onvopaycard_public_key = fields.Char("Llave Pública", groups="base.group_user")
 
     onvopaycard_enviar_mensaje_reintento = fields.Boolean(
         "Enviar mensaje si falla el intento de cargo", groups="base.group_user"
@@ -45,67 +49,30 @@ class PaymentProvider(models.Model):
         groups="base.group_user",
     )
 
-    save_token = fields.Selection(
-        [
-            ("on", "Activo"),
-            ("off", "Inactivo"),
-        ],
-        string="Crear token para cargo automático",
-        default="off",
-        required=False,
-    )
-
     pay_retry_mail_template_id = fields.Many2one(
-        string="Plantilla de mensaje de reinitento de cargo automático",
-        comodel_name="mail.template",
-        default=lambda s: s._default_pay_retry_mail_template_id(),
-        domain="[('model', '=', 'account.move')]",
-        context=_context_mail_templates,
-        help="Si el cargo automático falla se enviará esta notificación y "
-        "se reintentará nuevamente generar el cargo al "
-        "cliente.",
-    )
-    pay_fail_mail_template_id = fields.Many2one(
-        string="Plantilla de mensaje de fallo en cargo automático",
-        comodel_name="mail.template",
-        default=lambda s: s._default_pay_fail_mail_template_id(),
-        domain="[('model', '=', 'account.move')]",
-        context=_context_mail_templates,
-        help="Si alcansa el número máximo de intentos de cargo y este automático falla, este mensaje será enviado "
-        "indicando al cliente que no se ha completado el cargo",
-    )
-
-    auto_pay_retries = fields.Integer(
-        default=3,
-        string="Cantidad de veces por defecto que se intentara realizar un cargo",
-        help="Cantidad de veces que se va a intentar realizar el cargo antes de darlo por rechazado.",
-    )
-    auto_pay_retry_hours = fields.Integer(
-        default=24,
-        string="Cantidad de horas que debe de esperar el sistema antes de intentar realizar el cargo",
-        help="Numero de horas que debe de esperar antes de reintentar generar el cargo.",
-    )
-
-    @api.model
-    def _default_payment_mail_template_id(self):
-        return self.env.ref(
-            "payment_onvo_pay_card.onvopaycard_payment_received",
-            raise_if_not_found=False,
-        )
-
-    @api.model
-    def _default_pay_retry_mail_template_id(self):
-        return self.env.ref(
+        "mail.template",
+        string="Aviso de reintento",
+        default=lambda self: self.env.ref(
             "payment_onvo_pay_card.onvopaycard_mail_template_auto_pay_retry",
             raise_if_not_found=False,
-        )
-
-    @api.model
-    def _default_pay_fail_mail_template_id(self):
-        return self.env.ref(
+        ),
+        domain="[('model', '=', 'account.move')]",
+        context=_context_mail_templates,
+    )
+    pay_fail_mail_template_id = fields.Many2one(
+        "mail.template",
+        string="Aviso de fallo definitivo",
+        default=lambda self: self.env.ref(
             "payment_onvo_pay_card.onvopaycard_mail_template_auto_pay_fail",
             raise_if_not_found=False,
-        )
+        ),
+        domain="[('model', '=', 'account.move')]",
+        context=_context_mail_templates,
+    )
+    auto_pay_retries = fields.Integer(
+        default=3, string="Máximo de intentos por factura"
+    )
+    auto_pay_retry_hours = fields.Integer(default=24, string="Horas entre intentos")
 
     @api.model
     def _context_mail_templates(self):
@@ -128,7 +95,13 @@ class PaymentProvider(models.Model):
         return Client(self.onvopaycard_secret_key, self.is_live)
 
     def _onvo_methods(self, currency, method):
-        if method.provider_id != self or method.code != "card":
+        if (
+            method.active
+            and method.provider_id == self
+            and method.code == "onvo_checkout"
+        ):
+            return None
+        if not method.active or method.provider_id != self or method.code != "card":
             raise ValidationError(self.env._("Invalid ONVO payment method."))
         return ["card"]
 
@@ -137,3 +110,18 @@ class PaymentProvider(models.Model):
         if self.code == "onvopaycard":
             return currencies.filtered(lambda c: c.name in SUPPORTED_CURRENCIES)
         return currencies
+
+    @api.model
+    def _onvo_ensure_hosted_method(self):
+        self._onvo_register_method("payment_onvo_pay_card.payment_method_checkout")
+
+    @api.model
+    def _onvo_register_method(self, xmlid):
+        """Backfill existing providers without overriding their activation settings."""
+        template = self.env.ref(xmlid)
+        providers = self.with_context(active_test=False).search(
+            [("code", "=", "onvopaycard")]
+        )
+        for provider in providers:
+            if template.code not in provider.payment_method_ids.mapped("code"):
+                template.copy({"provider_id": provider.id, "active": False})
