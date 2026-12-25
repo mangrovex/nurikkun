@@ -2,7 +2,7 @@
 
 ## Alcance
 
-El proyecto incluye [diez módulos](../addons/README.md) para Odoo 20. El único directorio del proyecto que se añade a `addons_path` es `addons/`. ONVO Tarjetas usa 20.0.2.0.0 y requiere el nuevo cliente de API. Sigue el [procedimiento de renombrado](renombrado.md) antes de iniciar Odoo. Se mantienen las licencias de cada módulo.
+Añade a `addons_path` las tres rutas del proyecto para probar juntos los [diez módulos ISP](../addons/README.md), los [ocho de FE-CR](../third_party/l10n_cr/README.md) y los [cuatro de OCA](../third_party/oca/README.md). ONVO Tarjetas requiere el cliente de API. Sigue el [procedimiento de renombrado](renombrado.md) antes de iniciar Odoo. Se mantienen las licencias de cada módulo.
 
 La validación usa Community `2974990a3`, Enterprise `8d523b9cb` y PostgreSQL 18. Las pruebas de actualización parten de una instalación de Odoo 20. Una base de Odoo 17 requiere el proceso de actualización de Odoo y una prueba sobre una copia, con respaldo de base y filestore. No se debe abrir una base 17 directamente con el servidor 20.
 
@@ -13,13 +13,13 @@ La validación usa Community `2974990a3`, Enterprise `8d523b9cb` y PostgreSQL 18
 - **GTI.** Revisa el diario GTI, sus cuentas de cobros pendientes, la moneda CRC y el grupo GTI del usuario de integración. El grupo no concede permisos contables por sí mismo. La consulta de deuda y el cobro exigen facturas publicadas con `state_tributacion = aceptado` cuando se instala esa extensión. Si falta, se bloquean por defecto. Solo si la compañía acepta usar el estado contable como criterio, el parámetro `l10n_cr_gti_collection.accept_posted_<id_de_compañía>` con valor `True` habilita esa alternativa. El periodo usa el mes de la factura si falta `mensualidad`. Se emplea el asistente nativo para cobrar y se limita la reversión al pago GTI identificado por factura, banco y agencia.
 - **ONVO.** Sigue la [guía de Checkout y SINPE](onvo.md). Configura las llaves y valida el proveedor antes de publicar. El cron de cargos automáticos se entrega inactivo. Comprueba las autorizaciones de los tokens antes de habilitarlo. La cola de Odoo procesa los resultados y verifica importe y moneda. Las pruebas locales no certifican el flujo web ni los servicios del proveedor.
 - **SNGCR.** Revisa el proveedor, la clave y el dispositivo de la cuenta IAP de SMS. El envío estándar sigue disponible. El módulo `erabu_iap` define el selector de proveedor. La actualización de SNGCR convierte la clave anterior `iap` en `odoo` y conserva `sms_sngcr`.
-- **Dependencias anteriores.** El proyecto no incluye los módulos históricos de contratos, facturación electrónica ni secuencia incremental. Antes de retirar sus instalaciones revisa los datos dependientes y conserva el respaldo. La secuencia de equipos se almacena en el mismo campo `sequence`.
+- **Dependencias anteriores.** El proyecto no incluye los módulos históricos de contratos ni secuencia incremental. Antes de retirar sus instalaciones revisa los datos dependientes y conserva el respaldo. La secuencia de equipos se almacena en el mismo campo `sequence`.
 
 ## Reproducir las pruebas
 
-Define `ODOO_ROOT`, `ODOO_ENTERPRISE`, `ODOO_CONF` y `TEST_DB=scratch_nuri_20`. La configuración debe apuntar a PostgreSQL de laboratorio, con un filestore aislado. El intérprete predeterminado es `$ODOO_ROOT/.venv/bin/python`. Puedes cambiarlo mediante `PYTHON`. Instala las dependencias de pruebas de Odoo, incluida `freezegun`.
+Sigue los pasos de [instalación](../README.md#instalación-nueva) y ejecuta [el lanzador](../README.md#pruebas) con una base nueva por edición. Usa PostgreSQL de laboratorio y un filestore aislado. El intérprete predeterminado es `$ODOO_ROOT/.venv/bin/python`. Puedes cambiarlo con `PYTHON` y elegir el puerto local con `TEST_PORT`.
 
-Ejecuta `scripts/test-odoo20.sh` desde el repositorio. Instala y actualiza con pruebas filtradas por módulo, sin datos de demostración. El script deja la base temporal disponible para inspección. Comprueba el resumen de ambos ciclos y que se ejecuten los casos de los diez módulos. Las llamadas a servicios externos se simulan.
+El lanzador instala sin datos de demostración, verifica los módulos, los actualiza y vuelve a verificarlos. En Community excluye `project_isp_equipment` y `sale_subscription_isp_plan`, que dependen de Enterprise. Revisa los dos resúmenes de pruebas y los avisos de pruebas omitidas. La base queda disponible para inspección.
 
 ## Validación anterior a la modularización de ONVO (25 de diciembre de 2026)
 

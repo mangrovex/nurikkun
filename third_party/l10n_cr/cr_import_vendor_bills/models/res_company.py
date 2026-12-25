@@ -19,7 +19,7 @@ class CompanyElectronic(models.Model):
         help='Select to upload vendor bills from incoming email')
     import_bill_mail_server_id = fields.Many2one('fetchmail.server', string='Mail Server',
                                                  help='Select the Incoming Mail Server')
-    import_bill_journal_id = fields.Many2one(string='Journal', comodel_name='account.journal',
+    import_bill_journal_id = fields.Many2one(string='Vendor Bill Import Journal', comodel_name='account.journal',
                                              domain="[('type', '=', 'purchase')]", default=_get_default_journal_id,
                                              help='Vendor Bills Journal')
     import_bill_product_id = fields.Many2one('product.product', string='Product',

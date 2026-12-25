@@ -23,7 +23,7 @@ class ResConfigSettings(models.TransientModel):
             bccr_username=get_param('bccr_username'),
             bccr_email=get_param('bccr_email'),
             bccr_token=get_param('bccr_token'),
-            exchange_source=get_param('exchange_source'),
+            exchange_source=get_param('exchange_source') or 'disabled',
         )
         return res
 
