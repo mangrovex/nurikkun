@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "major": 20,
+  "skills": {
+    "odoo-20": "3dddafd734f3b84b1b2c15956b17c11ab173d4c05269fe74cbccd54e2ea192e8",
+    "odoo-git": "a74f011f39809c8edb656179e4e7faa9a9ee8e33b9bf29f2372de01d15d73c4d",
+    "odoo-guidelines": "7ca6b1e4e2183f6ddfda615ef490e8ab71aae79e944c94475f36663c52dc6bec",
+    "odoo-module-naming": "58d4a28317d50dd7daf0d321ca6050f3189d53b83925ffee46fda8e6a7a2a1ae",
+    "odoo-review": "df0333ee0d62ccdfb66691c4d72f0f11384e9a5c6e0efc5580c13739e991ae71",
+    "odoo-security": "03673b64efbd9c9006b21bc0c438b79a5cf3143f2cb705d21205c30d9003dd2a",
+    "odoo-stable-policy": "21b62e98218d2be632952fbb811f929bb37ee99adb65a5eb604b007d68a14480",
+    "odoo-web-guidelines": "c39108602feed06831823c5aa8301fcc816316ed7fc13d5e366f6973b473e9a5",
+    "openspec-sdd-odoo": "06ae7628f1478668f87d1518033c4a034b53a723583196479c8a799cc3cc8905"
+  }
+}

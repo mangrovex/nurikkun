@@ -1,0 +1,66 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* trapemn_connector
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 19:21+0000\n"
+"PO-Revision-Date: 2026-12-25 19:21+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: trapemn_connector
+#: model:ir.model,name:trapemn_connector.model_res_company
+msgid "Company"
+msgstr ""
+
+#. module: trapemn_connector
+#: model:ir.module.module,summary:base.module_trapemn_connector
+msgid "Configure Trapemn access by company"
+msgstr ""
+
+#. module: trapemn_connector
+#: model:ir.model.fields,field_description:trapemn_connector.field_res_company__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: trapemn_connector
+#: model:ir.model.fields,field_description:trapemn_connector.field_res_company__t_active
+msgid "Estado"
+msgstr ""
+
+#. module: trapemn_connector
+#: model:ir.model.fields,field_description:trapemn_connector.field_res_company__id
+msgid "ID"
+msgstr ""
+
+#. module: trapemn_connector
+#: model:ir.model.fields,field_description:trapemn_connector.field_res_company__t_api_token
+msgid "T Api Token"
+msgstr ""
+
+#. module: trapemn_connector
+#: model:ir.model.fields,field_description:trapemn_connector.field_res_company__t_description
+msgid "T Description"
+msgstr ""
+
+#. module: trapemn_connector
+#: model:ir.model.fields,field_description:trapemn_connector.field_res_company__t_url
+msgid "T Url"
+msgstr ""
+
+#. module: trapemn_connector
+#: model_terms:ir.ui.view,arch_db:trapemn_connector.res_company_view_form
+msgid "TRAPEMN"
+msgstr ""
+
+#. module: trapemn_connector
+#: model:ir.module.module,shortdesc:base.module_trapemn_connector
+msgid "Trapemn Connector"
+msgstr ""

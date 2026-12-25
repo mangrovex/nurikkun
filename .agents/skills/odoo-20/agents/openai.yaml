@@ -1,0 +1,4 @@
+interface:
+  display_name: "Odoo 20 CE y EE"
+  short_description: "Desarrollo, seguridad y pruebas de Odoo 20 CE y EE"
+  default_prompt: "Usa $odoo-20 para revisar el código local y comprobar la compatibilidad y seguridad por edición."

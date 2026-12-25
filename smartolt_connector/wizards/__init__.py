@@ -1,1 +1,0 @@
-from . import smartolt_test

@@ -1,0 +1,16 @@
+{
+    "name": "Manexware Odoo API GTI",
+    "version": "20.0.1.0.0",
+    "license": "LGPL-3",
+    "category": "Extra Tools",
+    "author": "Manexware",
+    "website": "https://www.manexware.com",
+    "images": ["static/description/cover.png", "static/description/icon.png"],
+    "depends": ["account"],
+    "data": ["security/security.xml"],
+    "installable": True,
+    "maintainer": "Manexware",
+    "application": False,
+    "auto_install": False,
+    "summary": "Consulta y cobro de facturas mediante GTI",
+}

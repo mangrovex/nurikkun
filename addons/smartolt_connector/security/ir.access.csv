@@ -1,0 +1,2 @@
+id,name,model_id,group_id/id,operation,domain
+access_smartolt_test_wizard,access.smartolt.test.wizard,smartolt.test.wizard,base.group_system,crud,

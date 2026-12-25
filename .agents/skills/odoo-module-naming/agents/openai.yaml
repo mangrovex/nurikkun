@@ -1,0 +1,8 @@
+interface:
+  display_name: "Odoo Module Naming"
+  short_description: "Apply the Manexware Odoo addon naming policy"
+  default_prompt: "Use $odoo-module-naming to propose and validate a technical name for this Odoo addon."
+
+policy:
+  allow_implicit_invocation: true
+

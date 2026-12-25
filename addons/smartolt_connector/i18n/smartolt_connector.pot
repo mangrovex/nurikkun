@@ -1,0 +1,249 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* smartolt_connector
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 19:20+0000\n"
+"PO-Revision-Date: 2026-12-25 19:20+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: smartolt_connector
+#: model_terms:ir.ui.view,arch_db:smartolt_connector.smartolt_test_wizard_form
+msgid "All ONU Status"
+msgstr ""
+
+#. module: smartolt_connector
+#: model:ir.model.fields,field_description:smartolt_connector.field_smartolt_test_wizard__authorize
+msgid "Authorize"
+msgstr ""
+
+#. module: smartolt_connector
+#: model_terms:ir.ui.view,arch_db:smartolt_connector.smartolt_test_wizard_form
+msgid "Billing Details"
+msgstr ""
+
+#. module: smartolt_connector
+#: model_terms:ir.ui.view,arch_db:smartolt_connector.smartolt_test_wizard_form
+msgid "CATV Disable"
+msgstr ""
+
+#. module: smartolt_connector
+#: model_terms:ir.ui.view,arch_db:smartolt_connector.smartolt_test_wizard_form
+msgid "CATV Enable"
+msgstr ""
+
+#. module: smartolt_connector
+#: model_terms:ir.ui.view,arch_db:smartolt_connector.smartolt_test_wizard_form
+msgid "Cancelar"
+msgstr ""
+
+#. module: smartolt_connector
+#: model:ir.model,name:smartolt_connector.model_res_company
+msgid "Company"
+msgstr ""
+
+#. module: smartolt_connector
+#: model:ir.module.module,summary:base.module_smartolt_connector
+msgid "Configure SmartOLT access and test ONU operations"
+msgstr ""
+
+#. module: smartolt_connector
+#: model:ir.model.fields,field_description:smartolt_connector.field_smartolt_test_wizard__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: smartolt_connector
+#: model:ir.model.fields,field_description:smartolt_connector.field_smartolt_test_wizard__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: smartolt_connector
+#: model_terms:ir.ui.view,arch_db:smartolt_connector.smartolt_test_wizard_form
+msgid "Credenciales"
+msgstr ""
+
+#. module: smartolt_connector
+#: model:ir.model.fields,field_description:smartolt_connector.field_res_company__display_name
+#: model:ir.model.fields,field_description:smartolt_connector.field_smartolt_test_wizard__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: smartolt_connector
+#: model:ir.model.fields,field_description:smartolt_connector.field_res_company__id
+#: model:ir.model.fields,field_description:smartolt_connector.field_smartolt_test_wizard__id
+msgid "ID"
+msgstr ""
+
+#. module: smartolt_connector
+#: model:ir.model.fields,field_description:smartolt_connector.field_smartolt_test_wizard__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: smartolt_connector
+#: model:ir.model.fields,field_description:smartolt_connector.field_smartolt_test_wizard__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: smartolt_connector
+#: model:ir.model.fields,field_description:smartolt_connector.field_smartolt_test_wizard__message
+msgid "Message"
+msgstr ""
+
+#. module: smartolt_connector
+#: model_terms:ir.ui.view,arch_db:smartolt_connector.smartolt_test_wizard_form
+msgid "ODBs"
+msgstr ""
+
+#. module: smartolt_connector
+#: model:ir.model.fields,field_description:smartolt_connector.field_smartolt_test_wizard__olt_id
+msgid "OLT ID"
+msgstr ""
+
+#. module: smartolt_connector
+#: model_terms:ir.ui.view,arch_db:smartolt_connector.smartolt_test_wizard_form
+msgid "OLTs"
+msgstr ""
+
+#. module: smartolt_connector
+#: model_terms:ir.ui.view,arch_db:smartolt_connector.smartolt_test_wizard_form
+msgid "ONU Authorize"
+msgstr ""
+
+#. module: smartolt_connector
+#: model_terms:ir.ui.view,arch_db:smartolt_connector.smartolt_test_wizard_form
+msgid "ONU Detalle"
+msgstr ""
+
+#. module: smartolt_connector
+#: model_terms:ir.ui.view,arch_db:smartolt_connector.smartolt_test_wizard_form
+msgid "ONU Detalle SN"
+msgstr ""
+
+#. module: smartolt_connector
+#: model_terms:ir.ui.view,arch_db:smartolt_connector.smartolt_test_wizard_form
+msgid "ONU Disable"
+msgstr ""
+
+#. module: smartolt_connector
+#: model_terms:ir.ui.view,arch_db:smartolt_connector.smartolt_test_wizard_form
+msgid "ONU Enable"
+msgstr ""
+
+#. module: smartolt_connector
+#: model:ir.model.fields,field_description:smartolt_connector.field_smartolt_test_wizard__external_id
+msgid "ONU External ID"
+msgstr ""
+
+#. module: smartolt_connector
+#: model:ir.model.fields,field_description:smartolt_connector.field_smartolt_test_wizard__serial
+msgid "ONU SN"
+msgstr ""
+
+#. module: smartolt_connector
+#: model_terms:ir.ui.view,arch_db:smartolt_connector.smartolt_test_wizard_form
+msgid "ONU Status"
+msgstr ""
+
+#. module: smartolt_connector
+#: model_terms:ir.ui.view,arch_db:smartolt_connector.smartolt_test_wizard_form
+msgid "ONUs GPS"
+msgstr ""
+
+#. module: smartolt_connector
+#: model_terms:ir.ui.view,arch_db:smartolt_connector.smartolt_test_wizard_form
+msgid "ONUs types"
+msgstr ""
+
+#. module: smartolt_connector
+#: model:ir.model.fields,field_description:smartolt_connector.field_smartolt_test_wizard__payload_authorize
+msgid "Payload Authorize"
+msgstr ""
+
+#. module: smartolt_connector
+#: model:ir.ui.menu,name:smartolt_connector.menu_smartolt_test
+msgid "Pruebas"
+msgstr ""
+
+#. module: smartolt_connector
+#: model:ir.model,name:smartolt_connector.model_smartolt_test_wizard
+msgid "Pruebas SmartOLT"
+msgstr ""
+
+#. module: smartolt_connector
+#: model:ir.actions.act_window,name:smartolt_connector.action_smartolt_test_wizard
+msgid "Pruebas SmartOLT\""
+msgstr ""
+
+#. module: smartolt_connector
+#: model:ir.module.module,shortdesc:base.module_smartolt_connector
+msgid "Smart OLT Connector"
+msgstr ""
+
+#. module: smartolt_connector
+#: model:ir.ui.menu,name:smartolt_connector.menu_smartolt_root
+#: model_terms:ir.ui.view,arch_db:smartolt_connector.res_company__view_form
+msgid "SmartOLT"
+msgstr ""
+
+#. module: smartolt_connector
+#: model:ir.model.fields,field_description:smartolt_connector.field_res_company__smartolt_api_key
+msgid "SmartOLT API key"
+msgstr ""
+
+#. module: smartolt_connector
+#: model:ir.model.fields,field_description:smartolt_connector.field_res_company__smartolt_url
+msgid "SmartOLT URL"
+msgstr ""
+
+#. module: smartolt_connector
+#: model_terms:ir.ui.view,arch_db:smartolt_connector.smartolt_test_wizard_form
+msgid "Speed profiles"
+msgstr ""
+
+#. module: smartolt_connector
+#: model:ir.model.fields,field_description:smartolt_connector.field_smartolt_test_wizard__token
+msgid "Token"
+msgstr ""
+
+#. module: smartolt_connector
+#: model:ir.model.fields,field_description:smartolt_connector.field_smartolt_test_wizard__url
+msgid "URL"
+msgstr ""
+
+#. module: smartolt_connector
+#: model_terms:ir.ui.view,arch_db:smartolt_connector.smartolt_test_wizard_form
+msgid "Unconfigured ONUs"
+msgstr ""
+
+#. module: smartolt_connector
+#: model_terms:ir.ui.view,arch_db:smartolt_connector.smartolt_test_wizard_form
+msgid "Unconfigured ONUs by OLT"
+msgstr ""
+
+#. module: smartolt_connector
+#: model_terms:ir.ui.view,arch_db:smartolt_connector.smartolt_test_wizard_form
+msgid "VLANs"
+msgstr ""
+
+#. module: smartolt_connector
+#: model:ir.model.fields,field_description:smartolt_connector.field_smartolt_test_wizard__zone_id
+msgid "Zone ID"
+msgstr ""
+
+#. module: smartolt_connector
+#: model_terms:ir.ui.view,arch_db:smartolt_connector.smartolt_test_wizard_form
+msgid "Zones"
+msgstr ""
+
+#. module: smartolt_connector
+#: model_terms:ir.ui.view,arch_db:smartolt_connector.smartolt_test_wizard_form
+msgid "_form"
+msgstr ""
