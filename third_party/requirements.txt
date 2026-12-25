@@ -1,0 +1,6 @@
+# Install after the Odoo 20 requirements, in the same virtual environment.
+# CABYS needs a newer openpyxl than the version pinned by Odoo 20.
+-r l10n_cr/requirements.txt
+
+# OCA report_xlsx and report_xlsx_helper
+XlsxWriter>=3.1.9
