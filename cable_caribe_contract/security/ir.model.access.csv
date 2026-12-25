@@ -1,6 +1,0 @@
-id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_cable_caribe_sample_user,access.cable.caribe.sample.user,model_cable_caribe_sample,base.group_user,1,1,1,1
-access_cable_caribe_plan,access.cable.caribe.plan.user,model_cable_caribe_plan,base.group_user,1,1,1,1
-access_cable_caribe_quintil,access.cable.caribe.quintil.user,model_cable_caribe_quintil,base.group_user,1,1,1,1
-access_cable_caribe_taxes,access.cable.caribe.taxes.user,model_cable_caribe_taxes,base.group_user,1,1,1,1
-access_proration_contract,access.proration.contract,model_proration_contract,base.group_user,1,1,1,1
