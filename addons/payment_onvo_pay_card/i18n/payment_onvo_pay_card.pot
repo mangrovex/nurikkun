@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 20:03+0000\n"
-"PO-Revision-Date: 2026-12-25 20:03+0000\n"
+"POT-Creation-Date: 2026-12-25 20:13+0000\n"
+"PO-Revision-Date: 2026-12-25 20:13+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -52,8 +52,24 @@ msgid ""
 msgstr ""
 
 #. module: payment_onvo_pay_card
+#: model_terms:ir.ui.view,arch_db:payment_onvo_pay_card.payment_provider_form_onvopaycard
+msgid ""
+"Activa ONVO Checkout en Métodos de pago para que el comprador elija entre "
+"los medios habilitados por ONVO para el comercio, la moneda y el "
+"dispositivo."
+msgstr ""
+
+#. module: payment_onvo_pay_card
 #: model:payment.method,name:payment_onvo_pay_card.payment_method_amex
 msgid "American Express"
+msgstr ""
+
+#. module: payment_onvo_pay_card
+#: model_terms:ir.ui.view,arch_db:payment_onvo_pay_card.payment_provider_form_onvopaycard
+msgid ""
+"Apple Pay y Google Pay requieren activación en ONVO y un dispositivo "
+"compatible. La opción alojada puede ofrecer otros medios aunque sus botones "
+"individuales estén desactivados en Odoo."
 msgstr ""
 
 #. module: payment_onvo_pay_card
@@ -69,6 +85,11 @@ msgstr ""
 #. module: payment_onvo_pay_card
 #: model_terms:ir.ui.view,arch_db:payment_onvo_pay_card.payment_provider_form_onvopaycard
 msgid "Avisos"
+msgstr ""
+
+#. module: payment_onvo_pay_card
+#: model:ir.model.fields.selection,name:payment_onvo_pay_card.selection__onvo_checkout_test__currency__crc
+msgid "CRC 1.000,00"
 msgstr ""
 
 #. module: payment_onvo_pay_card
@@ -109,14 +130,14 @@ msgid "Cargos automáticos ONVOPAY (Tarjetas)"
 msgstr ""
 
 #. module: payment_onvo_pay_card
-#. odoo-python
-#: code:addons/payment_onvo_pay_card/models/checkout.py:0
-msgid "Check the ONVO mode and webhook configuration."
+#: model_terms:ir.ui.view,arch_db:payment_onvo_pay_card.onvo_checkout_test_view_form
+msgid "Cerrar"
 msgstr ""
 
 #. module: payment_onvo_pay_card
-#: model:ir.module.module,summary:base.module_payment_onvo_pay_card
-msgid "Cobros con tarjetas Visa, Mastercard y American Express mediante ONVO"
+#. odoo-python
+#: code:addons/payment_onvo_pay_card/models/payment_transaction.py:0
+msgid "Check the ONVO mode and webhook configuration."
 msgstr ""
 
 #. module: payment_onvo_pay_card
@@ -130,8 +151,29 @@ msgid "Company"
 msgstr ""
 
 #. module: payment_onvo_pay_card
+#: model_terms:ir.ui.view,arch_db:payment_onvo_pay_card.onvo_checkout_test_view_form
+msgid "Consultar resultado"
+msgstr ""
+
+#. module: payment_onvo_pay_card
+#: model_terms:ir.ui.view,arch_db:payment_onvo_pay_card.onvo_checkout_test_view_form
+msgid "Crear enlace de prueba"
+msgstr ""
+
+#. module: payment_onvo_pay_card
+#: model:ir.model.fields,field_description:payment_onvo_pay_card.field_onvo_checkout_test__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: payment_onvo_pay_card
+#: model:ir.model.fields,field_description:payment_onvo_pay_card.field_onvo_checkout_test__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: payment_onvo_pay_card
 #: model:ir.model.fields,field_description:payment_onvo_pay_card.field_account_move__display_name
 #: model:ir.model.fields,field_description:payment_onvo_pay_card.field_account_payment_method__display_name
+#: model:ir.model.fields,field_description:payment_onvo_pay_card.field_onvo_checkout_test__display_name
 #: model:ir.model.fields,field_description:payment_onvo_pay_card.field_payment_provider__display_name
 #: model:ir.model.fields,field_description:payment_onvo_pay_card.field_payment_token__display_name
 #: model:ir.model.fields,field_description:payment_onvo_pay_card.field_payment_transaction__display_name
@@ -150,6 +192,11 @@ msgid "El pago ha sido cancelado."
 msgstr ""
 
 #. module: payment_onvo_pay_card
+#: model:ir.model.fields,field_description:payment_onvo_pay_card.field_onvo_checkout_test__checkout_url
+msgid "Enlace de prueba"
+msgstr ""
+
+#. module: payment_onvo_pay_card
 #: model:ir.model.fields,field_description:payment_onvo_pay_card.field_payment_provider__onvopaycard_enviar_mensaje_fallido
 msgid "Enviar mensaje si falla el cargo luego de todos los intentos"
 msgstr ""
@@ -160,6 +207,14 @@ msgid "Enviar mensaje si falla el intento de cargo"
 msgstr ""
 
 #. module: payment_onvo_pay_card
+#: model_terms:ir.ui.view,arch_db:payment_onvo_pay_card.onvo_checkout_test_view_form
+msgid ""
+"Esta prueba no genera facturas ni pagos contables. Abre el enlace en un "
+"dispositivo compatible y consulta el resultado después de pagar en el "
+"entorno de prueba."
+msgstr ""
+
+#. module: payment_onvo_pay_card
 #: model:ir.model.fields,field_description:payment_onvo_pay_card.field_payment_provider__auto_pay_retry_hours
 msgid "Horas entre intentos"
 msgstr ""
@@ -167,6 +222,7 @@ msgstr ""
 #. module: payment_onvo_pay_card
 #: model:ir.model.fields,field_description:payment_onvo_pay_card.field_account_move__id
 #: model:ir.model.fields,field_description:payment_onvo_pay_card.field_account_payment_method__id
+#: model:ir.model.fields,field_description:payment_onvo_pay_card.field_onvo_checkout_test__id
 #: model:ir.model.fields,field_description:payment_onvo_pay_card.field_payment_provider__id
 #: model:ir.model.fields,field_description:payment_onvo_pay_card.field_payment_token__id
 #: model:ir.model.fields,field_description:payment_onvo_pay_card.field_payment_transaction__id
@@ -177,6 +233,11 @@ msgstr ""
 #. module: payment_onvo_pay_card
 #: model:ir.model.fields,field_description:payment_onvo_pay_card.field_payment_transaction__onvopaycard_txnid
 msgid "ID de pago ONVO"
+msgstr ""
+
+#. module: payment_onvo_pay_card
+#: model:ir.model.fields,field_description:payment_onvo_pay_card.field_onvo_checkout_test__currency
+msgid "Importe de prueba"
 msgstr ""
 
 #. module: payment_onvo_pay_card
@@ -193,6 +254,16 @@ msgstr ""
 #. module: payment_onvo_pay_card
 #: model:ir.model,name:payment_onvo_pay_card.model_account_move
 msgid "Journal Entry"
+msgstr ""
+
+#. module: payment_onvo_pay_card
+#: model:ir.model.fields,field_description:payment_onvo_pay_card.field_onvo_checkout_test__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: payment_onvo_pay_card
+#: model:ir.model.fields,field_description:payment_onvo_pay_card.field_onvo_checkout_test__write_date
+msgid "Last Updated on"
 msgstr ""
 
 #. module: payment_onvo_pay_card
@@ -222,13 +293,19 @@ msgid "Máximo de intentos por factura"
 msgstr ""
 
 #. module: payment_onvo_pay_card
+#: model:payment.method,name:payment_onvo_pay_card.payment_method_checkout
+#: model_terms:ir.ui.view,arch_db:payment_onvo_pay_card.payment_provider_form_onvopaycard
+msgid "ONVO Checkout"
+msgstr ""
+
+#. module: payment_onvo_pay_card
 #: model:ir.module.module,shortdesc:base.module_payment_onvo_pay_card
 msgid "ONVO PAY - Tarjetas (Costa Rica)"
 msgstr ""
 
 #. module: payment_onvo_pay_card
 #. odoo-python
-#: code:addons/payment_onvo_pay_card/models/checkout.py:0
+#: code:addons/payment_onvo_pay_card/models/payment_transaction.py:0
 msgid "ONVO provider mode changed."
 msgstr ""
 
@@ -273,6 +350,7 @@ msgid "Onvo PAY Tarjetas"
 msgstr ""
 
 #. module: payment_onvo_pay_card
+#: model:ir.model.fields,field_description:payment_onvo_pay_card.field_onvo_checkout_test__onvo_session_id
 #: model:ir.model.fields,field_description:payment_onvo_pay_card.field_payment_transaction__onvo_session_id
 msgid "Onvo Session"
 msgstr ""
@@ -293,9 +371,21 @@ msgid "Pago automático pendiente para la factura {{ object.name }}"
 msgstr ""
 
 #. module: payment_onvo_pay_card
+#: model:ir.model.fields.selection,name:payment_onvo_pay_card.selection__onvo_checkout_test__result__paid
+msgid "Pago de prueba verificado"
+msgstr ""
+
+#. module: payment_onvo_pay_card
 #. odoo-python
 #: code:addons/payment_onvo_pay_card/models/payment_transaction.py:0
 msgid "Pago declinado"
+msgstr ""
+
+#. module: payment_onvo_pay_card
+#: model_terms:ir.ui.view,arch_db:payment_onvo_pay_card.payment_provider_form_onvopaycard
+msgid ""
+"Para limitar el pago a tarjeta o SINPE Móvil, desactiva ONVO Checkout y "
+"utiliza los métodos individuales."
 msgstr ""
 
 #. module: payment_onvo_pay_card
@@ -319,6 +409,35 @@ msgid "Payment Transaction"
 msgstr ""
 
 #. module: payment_onvo_pay_card
+#: model:ir.model.fields.selection,name:payment_onvo_pay_card.selection__onvo_checkout_test__result__pending
+msgid "Pendiente de confirmación"
+msgstr ""
+
+#. module: payment_onvo_pay_card
+#. odoo-python
+#: code:addons/payment_onvo_pay_card/wizard/onvo_checkout_test.py:0
+#: model:ir.actions.act_window,name:payment_onvo_pay_card.onvo_checkout_test_action
+#: model_terms:ir.ui.view,arch_db:payment_onvo_pay_card.onvo_checkout_test_view_form
+#: model_terms:ir.ui.view,arch_db:payment_onvo_pay_card.payment_provider_form_onvopaycard
+msgid "Probar ONVO Checkout"
+msgstr ""
+
+#. module: payment_onvo_pay_card
+#: model_terms:ir.ui.view,arch_db:payment_onvo_pay_card.onvo_checkout_test_view_form
+msgid "Proveedor"
+msgstr ""
+
+#. module: payment_onvo_pay_card
+#: model:ir.model.fields,field_description:payment_onvo_pay_card.field_onvo_checkout_test__provider_id
+msgid "Provider"
+msgstr ""
+
+#. module: payment_onvo_pay_card
+#: model:ir.model,name:payment_onvo_pay_card.model_onvo_checkout_test
+msgid "Prueba de ONVO Checkout"
+msgstr ""
+
+#. module: payment_onvo_pay_card
 #: model:mail.template,subject:payment_onvo_pay_card.onvopaycard_payment_received
 msgid "Recibo de pago {{ object.name }}"
 msgstr ""
@@ -336,8 +455,30 @@ msgid "Reintento de pago de la factura {{ object.name }}"
 msgstr ""
 
 #. module: payment_onvo_pay_card
+#: model:ir.model.fields,field_description:payment_onvo_pay_card.field_onvo_checkout_test__result
+msgid "Resultado"
+msgstr ""
+
+#. module: payment_onvo_pay_card
 #: model:ir.model.fields,field_description:payment_onvo_pay_card.field_payment_provider__onvopaycard_webhook_secret
 msgid "Secreto del webhook ONVO"
+msgstr ""
+
+#. module: payment_onvo_pay_card
+#. odoo-python
+#: code:addons/payment_onvo_pay_card/wizard/onvo_checkout_test.py:0
+msgid "Seleccione un proveedor ONVO activo en modo de prueba."
+msgstr ""
+
+#. module: payment_onvo_pay_card
+#: model:ir.model.fields.selection,name:payment_onvo_pay_card.selection__onvo_checkout_test__result__expired
+msgid "Sesión vencida"
+msgstr ""
+
+#. module: payment_onvo_pay_card
+#. odoo-python
+#: code:addons/payment_onvo_pay_card/wizard/onvo_checkout_test.py:0
+msgid "Solo los administradores pueden probar ONVO."
 msgstr ""
 
 #. module: payment_onvo_pay_card
@@ -353,13 +494,18 @@ msgid "Su transacción de pago se ha completado con éxito. ¡Gracias!"
 msgstr ""
 
 #. module: payment_onvo_pay_card
+#: model:ir.module.module,summary:base.module_payment_onvo_pay_card
+msgid "Tarjetas, checkout alojado y pruebas de pago con ONVO"
+msgstr ""
+
+#. module: payment_onvo_pay_card
 #: model:ir.model.fields,help:payment_onvo_pay_card.field_payment_provider__code
 msgid "The technical code of this payment provider."
 msgstr ""
 
 #. module: payment_onvo_pay_card
 #. odoo-python
-#: code:addons/payment_onvo_pay_card/models/checkout.py:0
+#: code:addons/payment_onvo_pay_card/models/payment_transaction.py:0
 msgid "This transaction already has a checkout."
 msgstr ""
 
@@ -371,6 +517,11 @@ msgstr ""
 #. module: payment_onvo_pay_card
 #: model_terms:ir.ui.view,arch_db:payment_onvo_pay_card.payment_provider_form_onvopaycard
 msgid "URL del webhook"
+msgstr ""
+
+#. module: payment_onvo_pay_card
+#: model:ir.model.fields.selection,name:payment_onvo_pay_card.selection__onvo_checkout_test__currency__usd
+msgid "USD 1,00"
 msgstr ""
 
 #. module: payment_onvo_pay_card

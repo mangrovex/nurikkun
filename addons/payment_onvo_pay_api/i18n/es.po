@@ -36,6 +36,17 @@ msgstr "El método de pago de ONVO no es válido."
 
 #. module: payment_onvo_pay_api
 #. odoo-python
+#: code:addons/payment_onvo_pay_api/models/onvo_checkout_mixin.py:0
+msgid "Missing ONVO checkout reference."
+msgstr "Falta la referencia de la sesión de pago de ONVO."
+
+#. module: payment_onvo_pay_api
+#: model:ir.model,name:payment_onvo_pay_api.model_onvo_checkout_mixin
+msgid "ONVO Checkout Session"
+msgstr "Sesión de pago de ONVO"
+
+#. module: payment_onvo_pay_api
+#. odoo-python
 #: code:addons/payment_onvo_pay_api/services/client.py:0
 msgid "ONVO did not return a valid response. Check the payment status."
 msgstr "ONVO no devolvió una respuesta válida. Revisa el estado del pago."
@@ -59,6 +70,17 @@ msgid "ONVO requires an HTTPS site URL."
 msgstr "La URL del sitio debe usar HTTPS para aceptar pagos con ONVO."
 
 #. module: payment_onvo_pay_api
+#: model:ir.model.fields,field_description:payment_onvo_pay_api.field_onvo_checkout_mixin__onvo_session_id
+msgid "Onvo Session"
+msgstr "Sesión de ONVO"
+
+#. module: payment_onvo_pay_api
+#. odoo-python
+#: code:addons/payment_onvo_pay_api/services/client.py:0
+msgid "Test checkouts cannot use live credentials."
+msgstr "Las sesiones de prueba requieren credenciales de prueba."
+
+#. module: payment_onvo_pay_api
 #. odoo-python
 #: code:addons/payment_onvo_pay_api/services/client.py:0
 msgid "The ONVO secret key does not match the payment mode."
@@ -69,6 +91,12 @@ msgstr "La clave secreta de ONVO no corresponde al entorno de pago."
 #: code:addons/payment_onvo_pay_api/services/client.py:0
 msgid "The amount is below the ONVO minimum."
 msgstr "El importe es inferior al mínimo permitido por ONVO."
+
+#. module: payment_onvo_pay_api
+#. odoo-python
+#: code:addons/payment_onvo_pay_api/models/onvo_checkout_mixin.py:0
+msgid "This transaction already has a checkout."
+msgstr "Esta transacción ya tiene una sesión de pago."
 
 #. module: payment_onvo_pay_api
 #. odoo-python

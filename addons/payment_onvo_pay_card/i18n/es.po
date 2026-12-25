@@ -18,7 +18,7 @@ msgstr ""
 
 #. module: payment_onvo_pay_card
 #. odoo-python
-#: code:addons/payment_onvo_pay_card/models/checkout.py:0
+#: code:addons/payment_onvo_pay_card/models/payment_transaction.py:0
 msgid "Check the ONVO mode and webhook configuration."
 msgstr "Revisa el entorno y la configuración del webhook de ONVO."
 
@@ -41,7 +41,7 @@ msgstr "Los cobros reales de ONVO están desactivados."
 
 #. module: payment_onvo_pay_card
 #. odoo-python
-#: code:addons/payment_onvo_pay_card/models/checkout.py:0
+#: code:addons/payment_onvo_pay_card/models/payment_transaction.py:0
 msgid "ONVO provider mode changed."
 msgstr "Cambió el entorno de pago de ONVO."
 
@@ -51,6 +51,7 @@ msgid "Onvo Checked At"
 msgstr "Última consulta a ONVO"
 
 #. module: payment_onvo_pay_card
+#: model:ir.model.fields,field_description:payment_onvo_pay_card.field_onvo_checkout_test__onvo_session_id
 #: model:ir.model.fields,field_description:payment_onvo_pay_card.field_payment_transaction__onvo_session_id
 msgid "Onvo Session"
 msgstr "Sesión de ONVO"
@@ -62,6 +63,6 @@ msgstr "URL del webhook de ONVO"
 
 #. module: payment_onvo_pay_card
 #. odoo-python
-#: code:addons/payment_onvo_pay_card/models/checkout.py:0
+#: code:addons/payment_onvo_pay_card/models/payment_transaction.py:0
 msgid "This transaction already has a checkout."
 msgstr "Esta transacción ya tiene una sesión de pago."

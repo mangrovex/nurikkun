@@ -2,7 +2,10 @@
 from odoo import api, fields, models
 from odoo.exceptions import ValidationError
 
-from odoo.addons.payment_onvo_pay_api.services.client import Client, SUPPORTED_CURRENCIES
+from odoo.addons.payment_onvo_pay_api.services.client import (
+    Client,
+    SUPPORTED_CURRENCIES,
+)
 
 
 def _context_mail_templates(env):
@@ -92,6 +95,12 @@ class PaymentProvider(models.Model):
         return Client(self.onvopaycard_secret_key, self.is_live)
 
     def _onvo_methods(self, currency, method):
+        if (
+            method.active
+            and method.provider_id == self
+            and method.code == "onvo_checkout"
+        ):
+            return None
         if not method.active or method.provider_id != self or method.code != "card":
             raise ValidationError(self.env._("Invalid ONVO payment method."))
         return ["card"]
@@ -101,3 +110,18 @@ class PaymentProvider(models.Model):
         if self.code == "onvopaycard":
             return currencies.filtered(lambda c: c.name in SUPPORTED_CURRENCIES)
         return currencies
+
+    @api.model
+    def _onvo_ensure_hosted_method(self):
+        self._onvo_register_method("payment_onvo_pay_card.payment_method_checkout")
+
+    @api.model
+    def _onvo_register_method(self, xmlid):
+        """Backfill existing providers without overriding their activation settings."""
+        template = self.env.ref(xmlid)
+        providers = self.with_context(active_test=False).search(
+            [("code", "=", "onvopaycard")]
+        )
+        for provider in providers:
+            if template.code not in provider.payment_method_ids.mapped("code"):
+                template.copy({"provider_id": provider.id, "active": False})

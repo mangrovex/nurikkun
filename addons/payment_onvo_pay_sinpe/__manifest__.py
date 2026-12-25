@@ -1,6 +1,6 @@
 {
     "name": "ONVO · SINPE Móvil en Checkout",
-    "version": "20.0.1.1.0",
+    "version": "20.0.1.2.0",
     "summary": "Añade SINPE Móvil al proveedor ONVO para cobrar en colones",
     "author": "mangrovex",
     "maintainer": "mangrovex",

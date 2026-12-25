@@ -1,6 +1,6 @@
 {
     "name": "ONVO · Cliente API y Checkout",
-    "version": "20.0.1.1.0",
+    "version": "20.0.1.2.0",
     "summary": "Cliente técnico para crear sesiones de ONVO, verificar pagos y validar firmas",
     "author": "mangrovex",
     "maintainer": "mangrovex",

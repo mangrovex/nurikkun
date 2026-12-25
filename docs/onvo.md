@@ -14,9 +14,13 @@ La [ficha de Odoo 20](https://apps.odoo.com/apps/modules/20.0/payment_onvo) sirv
 
 ## Dónde encontrar cada función
 
-El cliente API es una biblioteca técnica. Instalarlo solo requiere el módulo base de Odoo y la biblioteca Python `requests`. No crea un menú ni un proveedor de pago. Tarjetas añade el proveedor y utiliza el cliente para crear sesiones, comprobar intenciones y verificar notificaciones.
+La API aporta el modelo abstracto `onvo.checkout.mixin` en `models/`. Las transacciones y el asistente de prueba lo usan para crear y consultar sesiones. El cliente HTTP se trasladó a `payment_onvo_pay_api.services.client`. Actualiza las importaciones externas que usaban `payment_onvo_pay_api.client`. Instalarlo solo requiere el módulo base de Odoo y la biblioteca Python `requests`. No crea un menú ni un proveedor de pago. Tarjetas añade el proveedor y utiliza el cliente para crear sesiones, comprobar intenciones y verificar notificaciones.
 
-En **Proveedores de pago → ONVO → Métodos de pago**, la extensión de SINPE añade una fila llamada **SINPE Móvil**. Se crea desactivada en cada proveedor de ONVO, incluso si ya existían copias antes de instalar la extensión. La actualización respeta las activaciones existentes. Para verla al pagar, activa la fila y usa una operación en CRC. En USD solo se ofrece tarjeta. Si el proveedor se archiva, revisa los métodos al reactivarlo.
+En **Proveedores de pago → ONVO → Métodos de pago**, la extensión de SINPE añade una fila llamada **SINPE Móvil**. Se crea desactivada en cada proveedor de ONVO, incluso si ya existían copias antes de instalar la extensión. La actualización respeta las activaciones existentes. Para verla al pagar, activa la fila y usa una operación en CRC. En USD se oculta la opción directa de SINPE Móvil. Si el proveedor se archiva, revisa los métodos al reactivarlo.
+
+En esa misma lista, **ONVO Checkout** viene desactivado. Actívalo si quieres que ONVO elija los métodos que muestra según la cuenta, moneda y dispositivo. Esta opción omite `paymentMethodTypes`. ONVO podría mostrar SINPE aunque hayas desactivado su botón en Odoo. Si necesitas limitar el cobro a tarjeta, deja desactivado el método general y usa el de tarjeta.
+
+Para probar el checkout como administrador, activa el proveedor en modo de prueba con su clave de prueba y un sitio HTTPS en el puerto 443. En **ONVO Checkout → Probar ONVO Checkout**, elige CRC 1.000 o USD 1, crea el enlace, completa la simulación y vuelve al asistente para **Consultar resultado**. La prueba no genera facturas, transacciones contables ni pedidos.
 
 En **Configuración** se registran las claves. La pestaña **Cargos automáticos** solo corresponde a las tarjetas autorizadas previamente.
 
@@ -31,10 +35,12 @@ En **Configuración** se registran las claves. La pestaña **Cargos automáticos
 
 ## Operación
 
-Odoo envía la referencia, el importe, la moneda, el método y las URL de retorno. ONVO recoge los datos del comprador. El regreso a `/payment/status` no acredita el pago. El servidor coteja sesión, modo, intención, importe y moneda con ONVO antes de enviar el resultado a la cola de Odoo. Los eventos repetidos no deben crear dos pagos. La tarea de consulta revisa hasta 20 operaciones por lote cada cinco minutos. Una sesión abandonada permanece abierta hasta que ONVO confirme que expiró sin pago.
+Odoo envía la referencia, el importe, la moneda, el método cuando se elige uno específico y las URL de retorno. ONVO recoge los datos del comprador. El regreso a `/payment/status` no acredita el pago. El servidor coteja sesión, modo, intención, importe y moneda con ONVO antes de enviar el resultado a la cola de Odoo. Los eventos repetidos no deben crear dos pagos. La tarea de consulta revisa hasta 20 operaciones por lote cada cinco minutos. Una sesión abandonada permanece abierta hasta que ONVO confirme que expiró sin pago.
 
 La tarea de cargos automáticos se entrega desactivada. Solo se deben usar tokens anteriores con autorización vigente. Una confirmación incierta queda pendiente de consulta. Revisa en ONVO cualquier operación sin resolver antes de reintentar. El checkout nuevo no registra tarjetas para futuros cargos.
 
-El alcance no incluye terminales de punto de venta, reembolsos, suscripciones nuevas en ONVO ni integración específica con Apple Pay o Google Pay. Las pruebas locales simulan la API y no certifican la habilitación comercial, el dispositivo ni el flujo bancario real.
+Para el punto de venta usa `pos_online_payment` de Odoo. Publica el proveedor ONVO y selecciónalo en el método de pago en línea del punto de venta. La prueba automatizada comprueba la disponibilidad del proveedor y del método. Antes de operar, valida un pedido completo en tu caja.
+
+El alcance no incluye terminales físicos, reembolsos, suscripciones nuevas en ONVO ni botones propios de Apple Pay o Google Pay. Las pruebas locales simulan la API y no certifican la habilitación comercial, el dispositivo ni el flujo bancario real.
 
 Las plantillas de correo de instalaciones nuevas usan QWeb. Al actualizar se conservan las plantillas existentes para proteger personalizaciones. Antes de activar avisos, revisa las plantillas de reintento, fallo y recibo. Si contienen expresiones antiguas como `${object.number}`, guarda tus cambios y restablece las plantillas predeterminadas de Odoo 20.

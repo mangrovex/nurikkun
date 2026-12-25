@@ -76,3 +76,39 @@ class TestApi(TransactionCase):
         ):
             self.assertIsNone(client.payment_status(1500, "CRC", session_id="s1"))
             intent.assert_not_called()
+
+    def test_session_total_must_match(self):
+        client = Client("onvo_test_secret_key_dummy", False)
+        session = dict(
+            id="s1",
+            mode="test",
+            status="complete",
+            paymentStatus="paid",
+            paymentIntentId="i1",
+        )
+        for change in ({"amountTotal": 2}, {"currency": "USD"}):
+            with (
+                patch.object(client, "session", return_value=session | change),
+                patch.object(client, "intent") as intent,
+                self.assertRaises(ValidationError),
+            ):
+                client.payment_status(1000, "CRC", session_id="s1")
+            intent.assert_not_called()
+
+    def test_preview_rejects_live_and_insecure_urls(self):
+        for live, site in [
+            (True, "https://isp.example"),
+            (False, "http://isp.example"),
+            (False, "https://isp.example:8080"),
+            (False, "https://"),
+        ]:
+            client = Client(
+                "onvo_live_secret_key_dummy" if live else "onvo_test_secret_key_dummy",
+                live,
+            )
+            with (
+                patch.object(client, "_request") as call,
+                self.assertRaises(ValidationError),
+            ):
+                client.checkout("test", 1, "USD", None, site, preview=True)
+            call.assert_not_called()
