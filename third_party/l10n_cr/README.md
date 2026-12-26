@@ -37,7 +37,8 @@ Comprueba que el catálogo `cabys` para 20.0 esté disponible en la ruta de
 complementos y que cuentes con la licencia correspondiente.
 
 ```sh
-python -m pip install -r "$ODOO_ROOT/requirements.txt" -r third_party/l10n_cr/requirements.txt
+python -m pip install -r "$ODOO_ROOT/requirements.txt"
+python -m pip install -r third_party/l10n_cr/requirements.txt
 export CR_PATH="$ODOO_ROOT/addons,$PWD/third_party/l10n_cr,$PWD/addons"
 python "$ODOO_ROOT/odoo-bin" -d "$DB" --addons-path="$CR_PATH" --stop-after-init -i cr_electronic_invoice_install
 ```

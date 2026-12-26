@@ -78,6 +78,17 @@ TEST_DB=scratch_nuri_ee bash scripts/test-odoo20.sh
 ODOO_EDITION=community TEST_DB=scratch_nuri_ce bash scripts/test-odoo20.sh
 ```
 
+## Actualización de las dependencias
+
+El [flujo de GitHub Actions](.github/workflows/nurikkun-readmes.yml) genera las dependencias junto con los README al integrar cambios en `20.0`. Actualiza `external_dependencies.python` en los manifiestos de los módulos instalables. Usa nombres de distribuciones de Python y especificadores PEP 508 sin URL. Los ejecutables de `bin` se instalan por separado.
+
+- `requirements.txt` reúne las dependencias de `addons`.
+- `third_party/requirements.txt` reúne las de OCA e incluye `third_party/l10n_cr/requirements.txt`, generado para la instalación independiente de Costa Rica.
+
+Los archivos se regeneran completos. Mantén los límites de versión adicionales en `BOUNDS` de [generate_requirements.py](sites/nurikkun-cr/generate_requirements.py). Se aplican junto con las restricciones del manifiesto mientras algún módulo requiera el paquete. El flujo valida la sintaxis y muestra las diferencias en los PR. No instala los paquetes declarados por los módulos.
+
+Para reproducir la generación en un entorno virtual de desarrollo, instala `python3 -m pip install packaging==25.0` y ejecuta `python3 sites/nurikkun-cr/generate_requirements.py`. Añade `--check` para detectar diferencias sin escribir.
+
 ## Actualización de los README
 
 El [flujo de los README](.github/workflows/nurikkun-readmes.yml) valida los catálogos en los PR. Al integrar cambios en los manifiestos, los generadores, los textos o los README en `20.0`, GitHub Actions guarda los cambios de los cuatro catálogos en un único commit si hay diferencias. También puedes ejecutar el flujo manualmente sobre `20.0`.
