@@ -80,9 +80,9 @@ ODOO_EDITION=community TEST_DB=scratch_nuri_ce bash scripts/test-odoo20.sh
 
 ## Actualización de los README
 
-El [flujo de los README](.github/workflows/nurikkun-readmes.yml) valida los catálogos en los PR. Al integrar cambios en los manifiestos, los generadores, los textos o los README en `20.0`, GitHub Actions guarda ambos catálogos en un único commit si hay diferencias. También puedes ejecutar el flujo manualmente sobre `20.0`.
+El [flujo de los README](.github/workflows/nurikkun-readmes.yml) valida los catálogos en los PR. Al integrar cambios en los manifiestos, los generadores, los textos o los README en `20.0`, GitHub Actions guarda los cambios de los cuatro catálogos en un único commit si hay diferencias. También puedes ejecutar el flujo manualmente sobre `20.0`.
 
-Desde la raíz, ejecuta `python3 sites/nurikkun-cr/generate_readmes.py` para regenerarlos o añade `--check` para comprobarlos sin escribir. Mantén el texto manual fuera de los marcadores del catálogo. Ambos archivos comparten con el sitio las reglas de selección y edición mínima. El detalle de funciones usa la introducción en español de `editorial.json` cuando existe y, en su defecto, el resumen o nombre del manifiesto.
+Desde la raíz, ejecuta `python3 sites/nurikkun-cr/generate_readmes.py` para regenerarlos o añade `--check` para comprobarlos sin escribir. Mantén el texto manual fuera de los marcadores del catálogo. El README principal y el de `addons` incluyen todos los grupos. Los de [Costa Rica](third_party/l10n_cr/README.md) y [OCA](third_party/oca/README.md) incluyen solo sus módulos y generan la lista para los comandos de cada guía. Los cuatro archivos comparten con el sitio las reglas de selección y edición mínima. El detalle de funciones usa la introducción en español de `editorial.json` cuando existe y, en su defecto, el resumen o nombre del manifiesto.
 
 ## Publicación del sitio
 

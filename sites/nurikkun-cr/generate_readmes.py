@@ -1,4 +1,4 @@
-"""Refresh only the catalog blocks in the two Nurikkun README files."""
+"""Refresh only the catalog blocks in the Nurikkun README files."""
 
 import argparse
 import json
@@ -17,29 +17,52 @@ def cell(value):
     return re.sub(r"([\\|`*_\[\]~])", r"\\\1", text)
 
 
-def catalog(modules, enterprise, editorial, directory):
-    lines = [
-        f"**{len(modules)} módulos instalables** · "
-        f"{len(modules) - len(enterprise)} compatibles con Community · "
-        f"{len(enterprise)} requieren Enterprise.",
-    ]
+def oca_origin(manifest):
+    url = (manifest.get("website") or "").rstrip("/")
+    match = re.fullmatch(r"https://github.com/OCA/([A-Za-z0-9_.-]+)", url)
+    return f"[{cell(match[1])}]({url})" if match else "—"
+
+
+def catalog(modules, enterprise, editorial, directory, scope=None):
+    if scope:
+        modules = {name: data for name, data in modules.items() if data[0] == scope}
+        if not modules:
+            return "No hay módulos instalables en este directorio."
+        lines = [
+            "**1 módulo instalable**"
+            if len(modules) == 1
+            else f"**{len(modules)} módulos instalables**"
+        ]
+    else:
+        lines = [
+            f"**{len(modules)} módulos instalables** · "
+            f"{len(modules) - len(enterprise)} compatibles con Community · "
+            f"{len(enterprise)} requieren Enterprise.",
+        ]
     for group, (folder, title, _) in GROUPS.items():
+        if scope and group != scope:
+            continue
         names = sorted(k for k, (key, _) in modules.items() if key == group)
         if group == "oca":
             title += " (OCA)"
         path = os.path.relpath(folder, directory).replace(os.sep, "/")
-        lines.extend(["", f"### [{title}]({path}/) ({len(names)})", ""])
+        if not scope:
+            lines.extend(["", f"### [{title}]({path}/) ({len(names)})"])
+        columns = ["Módulo"]
         if directory == ".":
-            lines.extend(
-                ["| Módulo | Nombre en Odoo | Edición mínima |", "| --- | --- | --- |"]
-            )
+            columns.append("Nombre en Odoo")
         else:
-            lines.extend(
-                [
-                    "| Módulo | Función | Versión | Licencia | Edición mínima |",
-                    "| --- | --- | --- | --- | --- |",
-                ]
-            )
+            columns.extend(["Función", "Versión", "Licencia"])
+        columns.append("Edición mínima")
+        if scope == "oca":
+            columns.append("Origen")
+        lines.extend(
+            [
+                "",
+                "| " + " | ".join(columns) + " |",
+                "| " + " | ".join(["---"] * len(columns)) + " |",
+            ]
+        )
         for name in names:
             manifest = modules[name][1]
             edition = "Enterprise" if name in enterprise else "Community"
@@ -55,7 +78,25 @@ def catalog(modules, enterprise, editorial, directory):
                         cell(manifest.get("license", "LGPL-3")),
                     ]
                 )
-            lines.append("| " + " | ".join([*fields, edition]) + " |")
+            fields.append(edition)
+            if scope == "oca":
+                fields.append(oca_origin(manifest))
+            lines.append("| " + " | ".join(fields) + " |")
+        if scope:
+            lines.extend(
+                [
+                    "",
+                    "Antes de ejecutar los comandos de esta guía, define la lista de módulos en la misma terminal.",
+                    "",
+                    "```sh",
+                    f"export {scope.upper()}_MODULES={','.join(names)}",
+                ]
+            )
+            if scope == "oca":
+                lines.append(
+                    "export OCA_TEST_TAGS=" + ",".join(f"/{name}" for name in names)
+                )
+            lines.append("```")
     return "\n".join(lines)
 
 
@@ -63,7 +104,13 @@ def update(root, editorial, check=False):
     modules = read_modules(root)
     enterprise = enterprise_modules(modules)
     changes = {}
-    for directory in (".", "addons"):
+    targets = {
+        ".": None,
+        "addons": None,
+        "third_party/l10n_cr": "cr",
+        "third_party/oca": "oca",
+    }
+    for directory, scope in targets.items():
         path = root / directory / "README.md"
         if path.is_symlink():
             raise ValueError(f"Unexpected symlink: {path}")
@@ -74,7 +121,7 @@ def update(root, editorial, check=False):
             or original.index(START) > original.index(END)
         ):
             raise ValueError(f"Invalid catalog markers: {path}")
-        body = catalog(modules, enterprise, editorial, directory)
+        body = catalog(modules, enterprise, editorial, directory, scope)
         result = (
             original.partition(START)[0]
             + f"{START}\n\n{body}\n\n{END}"
