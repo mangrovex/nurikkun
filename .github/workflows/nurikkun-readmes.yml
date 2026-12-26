@@ -1,4 +1,4 @@
-name: Actualizar los README de Nurikkun
+name: Actualizar los README y las dependencias de Nurikkun
 
 on:
   push:
@@ -9,6 +9,9 @@ on:
       - "third_party/oca/*/__manifest__.py"
       - "sites/nurikkun-cr/*generate*.py"
       - "sites/nurikkun-cr/editorial.json"
+      - "requirements.txt"
+      - "third_party/requirements.txt"
+      - "third_party/l10n_cr/requirements.txt"
       - "README.md"
       - "addons/README.md"
       - "third_party/l10n_cr/README.md"
@@ -24,21 +27,29 @@ permissions:
 
 jobs:
   validate:
-    name: Validar los catálogos de los README
+    name: Validar catálogos y dependencias
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - &packaging
+        name: Preparar el lector de dependencias
+        run: |
+          python3 -m venv "$RUNNER_TEMP/generators"
+          "$RUNNER_TEMP/generators/bin/python" -m pip install --only-binary=:all: packaging==25.0
+          echo "$RUNNER_TEMP/generators/bin" >> "$GITHUB_PATH"
       - working-directory: sites/nurikkun-cr
         run: |
-          python3 -m unittest -v test_generate_readmes
+          python3 -m unittest -v test_generate_readmes test_generate_requirements
           python3 generate_readmes.py
           python3 generate_readmes.py --check
-          git -C ../.. diff -- README.md addons/README.md third_party/l10n_cr/README.md third_party/oca/README.md
+          python3 generate_requirements.py
+          python3 generate_requirements.py --check
+          git -C ../.. diff
 
   sync:
-    name: Guardar los catálogos en 20.0
+    name: Guardar catálogos y dependencias en 20.0
     needs: validate
     if: github.ref == 'refs/heads/20.0' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
@@ -49,15 +60,18 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: "20.0"
-      - name: Actualizar únicamente los cuatro README
+      - *packaging
+      - name: Actualizar los README y los archivos de dependencias
         run: |
           python3 sites/nurikkun-cr/generate_readmes.py
+          python3 sites/nurikkun-cr/generate_requirements.py
+          git add -- requirements.txt third_party/requirements.txt third_party/l10n_cr/requirements.txt
           git add -- README.md addons/README.md third_party/l10n_cr/README.md third_party/oca/README.md
           if git diff --cached --quiet; then
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "[IMP] docs: sync README catalogs from addon manifests" \
-            -m "Keep all four module lists aligned with the Odoo 20 catalog."
+          git commit -m "[IMP] base: sync catalogs and requirements from addon manifests" \
+            -m "Keep installation requirements and documentation aligned with Odoo 20 addons."
           git push origin HEAD:refs/heads/20.0
