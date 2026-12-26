@@ -21,41 +21,41 @@ case "$edition" in
     *) echo "Edición desconocida: $edition" >&2; exit 2 ;;
 esac
 
-modules=()
-for directory in "${paths[@]}"; do
-    for manifest in "$directory"/*/__manifest__.py; do
-        [[ -f $manifest ]] || { echo "Sin módulos en $directory" >&2; exit 1; }
-        path=${manifest%/*}
-        name=${path##*/}
-        case "$edition/$name" in
-            community/sale_subscription_isp_plan|community/project_isp_equipment) continue ;;
-        esac
-        version=$("$python_bin" -c 'import ast, sys
-from pathlib import Path
-print(ast.literal_eval(Path(sys.argv[1]).read_text())["version"])' "$manifest")
-        if [[ $version != 20.0.* ]]; then
-            echo "Versión incompatible en $manifest ($version)" >&2
-            exit 1
-        fi
-        modules+=("$name")
-    done
-done
+# Share the catalog's installability and transitive Enterprise dependency rules.
+names=$("$python_bin" - "$root/sites/nurikkun-cr" "$edition" <<'PYTHON'
+import sys
+sys.path.insert(0, sys.argv[1])
+from generate import ROOT, GROUPS, enterprise_modules, read_modules
 
-names="${modules[*]}"
+modules = read_modules(ROOT)
+missing = set(GROUPS) - {group for group, _ in modules.values()}
+if missing:
+    raise SystemExit(f"Sin módulos instalables en {sorted(missing)}")
+excluded = enterprise_modules(modules) if sys.argv[2] == "community" else set()
+print(",".join(sorted(set(modules) - excluded)))
+PYTHON
+)
+[[ -n $names ]] || { echo "Sin módulos para $edition" >&2; exit 1; }
 args=(-c "$ODOO_CONF" -d "$TEST_DB" "--addons-path=$addons_path")
 test_args=(--without-demo --stop-after-init --max-cron-threads=0
     --http-interface=127.0.0.1 "--http-port=${TEST_PORT:-58549}" "--test-tags=/${names//,/,/}")
 
 verify_modules() {
     # Odoo can skip unavailable modules without returning a failing exit code.
-    NURI_PATHS="${paths[*]}" NURI_MODULES="$names" \
+    NURI_PATHS="${paths[*]}" NURI_MODULES="$names" NURI_EDITION="$edition" \
         "$python_bin" "$ODOO_ROOT/odoo-bin" shell "${args[@]}" --no-http <<'PY'
 import os
 from pathlib import Path
+from odoo import release
 from odoo.modules.module import get_module_path
 
 paths = [Path(p) for p in os.environ["NURI_PATHS"].split(",")]
 names = os.environ["NURI_MODULES"].split(",")
+if release.version_info[:2] != (20, 0):
+    raise SystemExit(f"Versión de Odoo incorrecta: {release.version}")
+enterprise = env["ir.module.module"].search_count([("name", "=", "web_enterprise"), ("state", "=", "installed")])
+if bool(enterprise) != (os.environ["NURI_EDITION"] == "enterprise"):
+    raise SystemExit("La edición instalada no corresponde a la solicitada")
 records = env["ir.module.module"].search([("name", "in", names)])
 installed = {m.name: m for m in records if m.state == "installed"}
 for name in names:

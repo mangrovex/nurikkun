@@ -78,6 +78,21 @@ TEST_DB=scratch_nuri_ee bash scripts/test-odoo20.sh
 ODOO_EDITION=community TEST_DB=scratch_nuri_ce bash scripts/test-odoo20.sh
 ```
 
+### Pruebas en GitHub Actions
+
+El [flujo de Odoo 20](.github/workflows/odoo20-tests.yml) ejecuta Community en los PR contra `20.0`, en cada push a esa rama y desde [Run workflow](https://github.com/mangrovex/nurikkun/actions/workflows/odoo20-tests.yml). Enterprise se ejecuta una vez habilitado, solo con un push a `20.0` o una ejecución manual sobre esa rama. Los PR no reciben acceso al código privado.
+
+Cada edición usa un runner independiente con PostgreSQL 16, Python 3.12 y Chrome. El flujo obtiene las fuentes de la rama `20.0` de Odoo, regenera las dependencias en el runner y ejecuta el mismo lanzador que las pruebas locales. Instala en una base vacía, actualiza en esa misma base y exige que se ejecuten pruebas en ambas fases. Comprueba la edición, el estado, la versión y la ruta de cada módulo. El resumen muestra los resultados de ambas fases. No se publican bases de datos ni archivos de Enterprise.
+
+La selección de módulos sigue el catálogo del sitio. Community excluye los que requieren Enterprise directa o indirectamente. Al incorporar una nueva dependencia externa de Enterprise, actualiza `ENTERPRISE_DEPS` en [generate.py](sites/nurikkun-cr/generate.py).
+
+#### Activar Enterprise
+
+1. En **Settings → Environments**, crea el entorno `odoo-enterprise`. En **Deployment branches and tags**, selecciona **Selected branches and tags** y permite únicamente la rama `20.0`.
+2. Añade al entorno el secreto `ODOO_ENTERPRISE_TOKEN` con una credencial autorizada para leer el contenido de `odoo/enterprise`. Usa acceso de solo lectura limitado a ese repositorio. Mantén la credencial fuera del código y de los secretos generales del repositorio.
+3. En **Settings → Secrets and variables → Actions → Variables**, crea la variable de repositorio `ODOO_ENTERPRISE_ENABLED` con el valor `true`. El flujo consulta esta variable antes de acceder al entorno.
+4. Ejecuta **Run workflow** sobre `20.0` y revisa los dos resultados. Mientras la variable esté desactivada, Enterprise figurará como omitido. Si la activas y la credencial falta o caducó, fallará la descarga privada.
+
 ## Actualización de las dependencias
 
 El [flujo de GitHub Actions](.github/workflows/nurikkun-readmes.yml) genera las dependencias junto con los README al integrar cambios en `20.0`. Actualiza `external_dependencies.python` en los manifiestos de los módulos instalables. Usa nombres de distribuciones de Python y especificadores PEP 508 sin URL. Los ejecutables de `bin` se instalan por separado.

@@ -1,0 +1,114 @@
+name: Instalación y actualización en Odoo 20
+
+on:
+  pull_request:
+    branches: ["20.0"]
+  push:
+    branches: ["20.0"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: odoo20-tests-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  community:
+    name: Odoo 20 Community
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    services: &database
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: ephemeral
+        ports:
+          - 5432/tcp
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+    steps:
+      - &project
+        name: Obtener Nurikkun
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - &odoo
+        name: Obtener Odoo Community
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: odoo/odoo
+          ref: "20.0"
+          path: sources/odoo
+          persist-credentials: false
+      - &prepare
+        name: Preparar Python, Chrome y PostgreSQL
+        env:
+          PGPORT: ${{ job.services.postgres.ports['5432'] }}
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends python3-venv python3-dev libldap2-dev libsasl2-dev libpq-dev libmagic1 postgresql-client
+          google-chrome --version
+          /usr/bin/python3 -m venv "$RUNNER_TEMP/venv"
+          export PYTHON="$RUNNER_TEMP/venv/bin/python"
+          "$PYTHON" -m pip install packaging==25.0
+          "$PYTHON" sites/nurikkun-cr/generate_requirements.py
+          "$PYTHON" -m pip install -r sources/odoo/requirements.txt -r requirements.txt websocket-client
+          "$PYTHON" -m pip install -r third_party/requirements.txt
+          "$PYTHON" -m pip check
+          PGPASSWORD=ephemeral psql -h 127.0.0.1 -U postgres -v ON_ERROR_STOP=1 \
+            -c "CREATE ROLE nurikkun LOGIN CREATEDB PASSWORD 'local_test'"
+          cat > "$RUNNER_TEMP/odoo.conf" <<EOF
+          [options]
+          db_host = 127.0.0.1
+          db_port = $PGPORT
+          db_user = nurikkun
+          db_password = local_test
+          data_dir = $RUNNER_TEMP/odoo-data
+          EOF
+      - &test
+        name: Instalar, verificar, actualizar y volver a verificar
+        env:
+          ODOO_EDITION: ${{ github.job }}
+          ODOO_ROOT: ${{ github.workspace }}/sources/odoo
+          ODOO_ENTERPRISE: ${{ github.workspace }}/sources/enterprise
+          ODOO_CONF: ${{ runner.temp }}/odoo.conf
+          PYTHON: ${{ runner.temp }}/venv/bin/python
+          TEST_DB: scratch_nuri_${{ github.job }}
+        run: |
+          log="$RUNNER_TEMP/odoo.log"
+          status=0
+          bash scripts/test-odoo20.sh > "$log" 2>&1 || status=$?
+          grep -E '^Odoo 20 |módulos verificados en |odoo.tests.result:' "$log" | tee -a "$GITHUB_STEP_SUMMARY" || true
+          if (( status != 0 )); then
+            if [[ "$ODOO_EDITION" == community ]]; then
+              grep -A 25 -E ' ERROR | CRITICAL ' "$log" | tail -150 || true
+              tail -60 "$log"
+            fi
+            exit "$status"
+          fi
+          test "$(grep -c 'módulos verificados en ' "$log")" -eq 2
+          test "$(grep -Ec 'odoo.tests.result: 0 failed, 0 error\(s\) of [1-9][0-9]* tests' "$log")" -eq 2
+
+  enterprise:
+    name: Odoo 20 Enterprise
+    if: github.ref == 'refs/heads/20.0' && github.event_name != 'pull_request' && vars.ODOO_ENTERPRISE_ENABLED == 'true'
+    environment: odoo-enterprise
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    services: *database
+    steps:
+      - *project
+      - *odoo
+      - *prepare
+      - name: Obtener Odoo Enterprise
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: odoo/enterprise
+          ref: "20.0"
+          path: sources/enterprise
+          token: ${{ secrets.ODOO_ENTERPRISE_TOKEN }}
+          persist-credentials: false
+      - *test
