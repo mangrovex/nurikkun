@@ -1,22 +1,57 @@
 # Nurikkun · Odoo 20 para ISP en Costa Rica
 
-[Nurikkun](https://mangrovex.github.io/nurikkun) reúne diez módulos mantenidos por mangrovex para proveedores de servicios de internet en Costa Rica. La rama `20.0` incluye integraciones de red, gestión de suscripciones y equipos, mensajería y cobros.
+[Nurikkun](https://mangrovex.github.io/nurikkun) reúne módulos propios y de terceros para proveedores de servicios de internet en Costa Rica. La rama `20.0` incluye integraciones de red, gestión de suscripciones y equipos, mensajería y cobros.
 
-| Área | Módulos | Edición mínima |
+## Catálogo de módulos
+
+<!-- catalog:start -->
+
+**22 módulos instalables** · 20 compatibles con Community · 2 requieren Enterprise.
+
+### [Módulos propios](addons/) (10)
+
+| Módulo | Nombre en Odoo | Edición mínima |
 | --- | --- | --- |
-| Red y clientes | `connector_smartolt`, `connector_trapemn` | Community |
-| SMS | `erabu_iap`, `sms_sngcr_gateway` | Community |
-| Cobros GTI | `l10n_cr_gti_collection` | Community |
-| Pagos ONVO | `payment_onvo_pay_api`, `payment_onvo_pay_card`, `payment_onvo_pay_sinpe` | Community |
-| Planes e instalaciones | `sale_subscription_isp_plan`, `project_isp_equipment` | Enterprise |
+| [`connector_smartolt`](addons/connector_smartolt/) | SmartOLT · Gestión de redes ópticas | Community |
+| [`connector_trapemn`](addons/connector_trapemn/) | Trapemn · Gestión de clientes | Community |
+| [`erabu_iap`](addons/erabu_iap/) | IAP Alternative Provider | Community |
+| [`l10n_cr_gti_collection`](addons/l10n_cr_gti_collection/) | Costa Rica · Cobros GTI | Community |
+| [`payment_onvo_pay_api`](addons/payment_onvo_pay_api/) | ONVO · Cliente API y Checkout | Community |
+| [`payment_onvo_pay_card`](addons/payment_onvo_pay_card/) | ONVO PAY - Tarjetas (Costa Rica) | Community |
+| [`payment_onvo_pay_sinpe`](addons/payment_onvo_pay_sinpe/) | ONVO · SINPE Móvil en Checkout | Community |
+| [`project_isp_equipment`](addons/project_isp_equipment/) | Instalaciones · Equipos de internet | Enterprise |
+| [`sale_subscription_isp_plan`](addons/sale_subscription_isp_plan/) | Suscripciones · Planes de internet | Enterprise |
+| [`sms_sngcr_gateway`](addons/sms_sngcr_gateway/) | Costa Rica · SMS con SNGCR | Community |
 
-El conjunto completo incluye también ocho módulos de [localización de Costa Rica](third_party/l10n_cr/README.md) y cuatro de [informes de OCA](third_party/oca/README.md).
+### [Localización de Costa Rica](third_party/l10n_cr/) (8)
 
-Consulta el [catálogo de módulos](addons/README.md) y la [guía de ONVO](docs/onvo.md) para elegir qué instalar.
+| Módulo | Nombre en Odoo | Edición mínima |
+| --- | --- | --- |
+| [`cabys`](third_party/l10n_cr/cabys/) | Catálogo de bienes y servicios para uso tributario y Cuentas Nacionales | Community |
+| [`cr_electronic_invoice`](third_party/l10n_cr/cr_electronic_invoice/) | Facturación electrónica Costa Rica | Community |
+| [`cr_electronic_invoice_install`](third_party/l10n_cr/cr_electronic_invoice_install/) | Instalador de FE CR | Community |
+| [`cr_electronic_invoice_pos`](third_party/l10n_cr/cr_electronic_invoice_pos/) | Facturación electrónica Costa Rica POS | Community |
+| [`cr_import_vendor_bills`](third_party/l10n_cr/cr_import_vendor_bills/) | Importador de Facturas de Proveedores | Community |
+| [`l10n_cr_country_codes`](third_party/l10n_cr/l10n_cr_country_codes/) | Códigos País para Facturación electrónica Costa Rica | Community |
+| [`l10n_cr_hacienda_info_query`](third_party/l10n_cr/l10n_cr_hacienda_info_query/) | Consultar Información de Clientes en Hacienda Costa Rica | Community |
+| [`res_currency_cr_adapter`](third_party/l10n_cr/res_currency_cr_adapter/) | Costa Rica Currency Adapter | Community |
+
+### [Odoo Community Association (OCA)](third_party/oca/) (4)
+
+| Módulo | Nombre en Odoo | Edición mínima |
+| --- | --- | --- |
+| [`account_financial_report`](third_party/oca/account_financial_report/) | Account Financial Reports | Community |
+| [`date_range`](third_party/oca/date_range/) | Date Range | Community |
+| [`report_xlsx`](third_party/oca/report_xlsx/) | Base report xlsx | Community |
+| [`report_xlsx_helper`](third_party/oca/report_xlsx_helper/) | Report xlsx helpers | Community |
+
+<!-- catalog:end -->
+
+Consulta el [detalle de funciones, versiones y licencias](addons/README.md) y la [guía de ONVO](docs/onvo.md) para elegir qué instalar.
 
 ## Instalación nueva
 
-1. Prepara Odoo 20 Community y PostgreSQL. Para instalar los 22 módulos, añade también las fuentes de Enterprise 20. Define `ODOO_ROOT` como la ruta del repositorio Community y activa su entorno virtual.
+1. Prepara Odoo 20 Community y PostgreSQL. Para instalar el catálogo completo, añade también las fuentes de Enterprise 20. Define `ODOO_ROOT` como la ruta del repositorio Community y activa su entorno virtual.
 2. Desde la raíz de Nurikkun, instala las dependencias de Odoo y del proyecto en el mismo entorno.
 
    ```bash
@@ -36,12 +71,18 @@ Con FE-CR instalado, GTI exige facturas publicadas con `state_tributacion = acep
 
 ## Pruebas
 
-El [lanzador de pruebas](scripts/test-odoo20.sh) instala y actualiza los 22 módulos en Enterprise o los 20 compatibles con Community. Comprueba el estado, la versión y la ruta de cada módulo tras ambas fases. Usa bases desechables distintas con prefijo `scratch_nuri` y un filestore aislado. Define `ODOO_ROOT`, `ODOO_CONF` y, para Enterprise, `ODOO_ENTERPRISE`. Las pruebas web requieren Chrome y `websocket-client`.
+El [lanzador de pruebas](scripts/test-odoo20.sh) instala y actualiza el conjunto completo en Enterprise o los módulos compatibles con Community. Comprueba el estado, la versión y la ruta de cada módulo tras ambas fases. Usa bases desechables distintas con prefijo `scratch_nuri` y un filestore aislado. Define `ODOO_ROOT`, `ODOO_CONF` y, para Enterprise, `ODOO_ENTERPRISE`. Las pruebas web requieren Chrome y `websocket-client`.
 
 ```bash
 TEST_DB=scratch_nuri_ee bash scripts/test-odoo20.sh
 ODOO_EDITION=community TEST_DB=scratch_nuri_ce bash scripts/test-odoo20.sh
 ```
+
+## Actualización de los README
+
+El [flujo de los README](.github/workflows/nurikkun-readmes.yml) valida los catálogos en los PR. Al integrar cambios en los manifiestos, los generadores, los textos o los README en `20.0`, GitHub Actions guarda ambos catálogos en un único commit si hay diferencias. También puedes ejecutar el flujo manualmente sobre `20.0`.
+
+Desde la raíz, ejecuta `python3 sites/nurikkun-cr/generate_readmes.py` para regenerarlos o añade `--check` para comprobarlos sin escribir. Mantén el texto manual fuera de los marcadores del catálogo. Ambos archivos comparten con el sitio las reglas de selección y edición mínima. El detalle de funciones usa la introducción en español de `editorial.json` cuando existe y, en su defecto, el resumen o nombre del manifiesto.
 
 ## Publicación del sitio
 
