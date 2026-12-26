@@ -11,6 +11,8 @@ on:
       - "sites/nurikkun-cr/editorial.json"
       - "README.md"
       - "addons/README.md"
+      - "third_party/l10n_cr/README.md"
+      - "third_party/oca/README.md"
       - ".github/workflows/nurikkun-readmes.yml"
   pull_request:
     branches: ["20.0"]
@@ -33,7 +35,7 @@ jobs:
           python3 -m unittest -v test_generate_readmes
           python3 generate_readmes.py
           python3 generate_readmes.py --check
-          git diff -- ../../README.md ../../addons/README.md
+          git -C ../.. diff -- README.md addons/README.md third_party/l10n_cr/README.md third_party/oca/README.md
 
   sync:
     name: Guardar los catálogos en 20.0
@@ -47,15 +49,15 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: "20.0"
-      - name: Actualizar únicamente los dos README
+      - name: Actualizar únicamente los cuatro README
         run: |
           python3 sites/nurikkun-cr/generate_readmes.py
-          git add -- README.md addons/README.md
+          git add -- README.md addons/README.md third_party/l10n_cr/README.md third_party/oca/README.md
           if git diff --cached --quiet; then
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "[IMP] docs: sync README catalogs from addon manifests" \
-            -m "Keep both module lists aligned with the Odoo 20 catalog."
+            -m "Keep all four module lists aligned with the Odoo 20 catalog."
           git push origin HEAD:refs/heads/20.0

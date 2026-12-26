@@ -4,6 +4,31 @@ Adaptación de [FE-CR](https://github.com/OdooFeCR/FE-CR) para Nurikkun.
 Conserva los nombres técnicos de la versión 18. Odoo aporta el módulo
 contable oficial `l10n_cr`. Este directorio contiene sus extensiones.
 
+## Catálogo de módulos
+
+<!-- catalog:start -->
+
+**8 módulos instalables**
+
+| Módulo | Función | Versión | Licencia | Edición mínima |
+| --- | --- | --- | --- | --- |
+| [`cabys`](./cabys/) | Asigna a los productos y servicios los códigos tributarios que se usan en las facturas. | 20.0.1.0.0 | OPL-1 | Community |
+| [`cr_electronic_invoice`](./cr_electronic_invoice/) | Genera comprobantes electrónicos y consulta su estado ante Hacienda. | 20.0.1.0.0 | AGPL-3 | Community |
+| [`cr_electronic_invoice_install`](./cr_electronic_invoice_install/) | Instala en conjunto los componentes de facturación electrónica de Costa Rica. | 20.0.1.0.0 | AGPL-3 | Community |
+| [`cr_electronic_invoice_pos`](./cr_electronic_invoice_pos/) | Emite tiquetes y facturas electrónicas desde el punto de venta de Odoo. | 20.0.1.0.0 | AGPL-3 | Community |
+| [`cr_import_vendor_bills`](./cr_import_vendor_bills/) | Crea borradores a partir de comprobantes XML recibidos por correo. | 20.0.1.0.1 | AGPL-3 | Community |
+| [`l10n_cr_country_codes`](./l10n_cr_country_codes/) | Organiza las direcciones por provincia, cantón, distrito y barrio. | 20.0.1.0.0 | AGPL-3 | Community |
+| [`l10n_cr_hacienda_info_query`](./l10n_cr_hacienda_info_query/) | Consulta los datos fiscales de un cliente o proveedor mediante su identificación. | 20.0.1.0.0 | AGPL-3 | Community |
+| [`res_currency_cr_adapter`](./res_currency_cr_adapter/) | Consulta los tipos de cambio de compra y venta del BCCR o de Hacienda. | 20.0.1.0.1 | AGPL-3 | Community |
+
+Antes de ejecutar los comandos de esta guía, define la lista de módulos en la misma terminal.
+
+```sh
+export CR_MODULES=cabys,cr_electronic_invoice,cr_electronic_invoice_install,cr_electronic_invoice_pos,cr_import_vendor_bills,l10n_cr_country_codes,l10n_cr_hacienda_info_query,res_currency_cr_adapter
+```
+
+<!-- catalog:end -->
+
 ## Instalación
 
 En el entorno virtual de Odoo, desde la raíz del proyecto, define
@@ -18,17 +43,8 @@ python "$ODOO_ROOT/odoo-bin" -d "$DB" --addons-path="$CR_PATH" --stop-after-init
 ```
 
 Conserva también las rutas de Enterprise y otros módulos de tu instancia.
-El instalador reúne siete módulos, incluido él mismo.
-
-| Módulo | Función |
-| --- | --- |
-| cr_electronic_invoice_install | Instalación conjunta sin exigir informes opcionales de OCA |
-| cr_electronic_invoice | Comprobantes, impuestos, XML y estados de Hacienda |
-| cabys | Catálogo de bienes y servicios |
-| cr_import_vendor_bills | Recepción de facturas de proveedores |
-| l10n_cr_country_codes | Provincias, cantones, distritos y barrios |
-| l10n_cr_hacienda_info_query | Consulta de identificación fiscal |
-| res_currency_cr_adapter | Tipos de cambio de compra y venta |
+El instalador incluye sus dependencias de facturación electrónica sin
+exigir los informes opcionales de OCA.
 
 Para punto de venta instala además `cr_electronic_invoice_pos`. El servidor
 asigna el consecutivo fiscal al contabilizar. Revisa los diarios, las
@@ -39,11 +55,11 @@ secuencias, el cliente predeterminado y la correspondencia de medios de pago.
 Haz una copia de la base y del filestore. Para pasar desde 18.0, migra
 primero la base con el proceso de actualización de Odoo. El siguiente
 comando actualiza los módulos ya instalados en una copia de Odoo 20.
-Omite el punto de venta si no lo utilizas.
+Ajusta `CR_MODULES` a tu instalación y omite el punto de venta si no lo utilizas.
 
 ```sh
 python "$ODOO_ROOT/odoo-bin" -d "$DB" --addons-path="$CR_PATH" --stop-after-init \
-  -u cabys,l10n_cr_country_codes,l10n_cr_hacienda_info_query,res_currency_cr_adapter,cr_electronic_invoice,cr_import_vendor_bills,cr_electronic_invoice_install,cr_electronic_invoice_pos
+  -u "$CR_MODULES"
 ```
 
 - Mantén deshabilitado el envío durante la migración. Revisa impuestos,
